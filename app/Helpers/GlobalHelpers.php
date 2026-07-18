@@ -53,3 +53,45 @@ if (!function_exists('arabicNumbers')) {
         return str_replace($western_arabic, $eastern_arabic, $string);
     }
 }
+
+if (!function_exists('userHasRole')) {
+    function userHasRole($role)
+    {
+        return auth()->check() && auth()->user()->hasRole($role);
+    }
+}
+
+if (!function_exists('userHasPermission')) {
+    function userHasPermission($permission)
+    {
+        return auth()->check() && auth()->user()->hasPermissionTo($permission);
+    }
+}
+
+if (!function_exists('isAdmin')) {
+    function isAdmin()
+    {
+        return auth()->check() && (auth()->user()->hasRole('super_admin') || auth()->user()->hasRole('admin'));
+    }
+}
+
+if (!function_exists('isTeacher')) {
+    function isTeacher()
+    {
+        return auth()->check() && auth()->user()->hasRole('teacher');
+    }
+}
+
+if (!function_exists('isStudent')) {
+    function isStudent()
+    {
+        return auth()->check() && auth()->user()->hasRole('student');
+    }
+}
+
+if (!function_exists('canManage')) {
+    function canManage()
+    {
+        return auth()->check() && (isAdmin() || auth()->user()->hasRole('content_manager') || auth()->user()->hasRole('support'));
+    }
+}
