@@ -9,4 +9,10 @@ class AssignmentSubmission extends Model
 {
     /** @use HasFactory<\Database\Factories\AssignmentSubmissionFactory> */
     use HasFactory;
+
+    protected $fillable = ['assignment_id', 'student_id', 'file', 'grade', 'feedback', 'submitted_at'];
+    protected $casts = ['submitted_at' => 'datetime'];
+    public function assignment() { return $this->belongsTo(Assignment::class); }
+    public function student() { return $this->belongsTo(Student::class); }
+    
 }

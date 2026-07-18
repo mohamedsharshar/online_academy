@@ -9,4 +9,8 @@ class Announcement extends Model
 {
     /** @use HasFactory<\Database\Factories\AnnouncementFactory> */
     use HasFactory;
+
+    protected $fillable = ['title', 'content', 'start_date', 'end_date', 'status'];
+    protected $casts = ['start_date' => 'datetime', 'end_date' => 'datetime'];
+    
 }

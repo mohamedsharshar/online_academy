@@ -9,4 +9,9 @@ class Role extends Model
 {
     /** @use HasFactory<\Database\Factories\RoleFactory> */
     use HasFactory;
+
+    protected $fillable = ['name', 'slug', 'description'];
+    public function users() { return $this->belongsToMany(User::class); }
+    public function permissions() { return $this->belongsToMany(Permission::class); }
+    
 }

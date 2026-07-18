@@ -9,4 +9,9 @@ class OrderItem extends Model
 {
     /** @use HasFactory<\Database\Factories\OrderItemFactory> */
     use HasFactory;
+
+    protected $fillable = ['order_id', 'course_id', 'price', 'discount'];
+    public function order() { return $this->belongsTo(Order::class); }
+    public function course() { return $this->belongsTo(Course::class); }
+    
 }

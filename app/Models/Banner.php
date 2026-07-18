@@ -9,4 +9,7 @@ class Banner extends Model
 {
     /** @use HasFactory<\Database\Factories\BannerFactory> */
     use HasFactory;
+
+    protected $fillable = ['title', 'image', 'link', 'position', 'status'];
+    
 }

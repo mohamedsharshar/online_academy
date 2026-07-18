@@ -15,11 +15,44 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            RoleSeeder::class,
+            PermissionSeeder::class,
+            GradeSeeder::class,
+            SubjectSeeder::class,
+            CategorySeeder::class,
+            TeacherSeeder::class,
+            StudentSeeder::class,
+            CourseSeeder::class,
+            CourseSectionSeeder::class,
+            LessonSeeder::class,
+            VideoSeeder::class,
+            PdfSeeder::class,
+            FileSeeder::class,
+            EnrollmentSeeder::class,
+            LessonProgressSeeder::class,
+            QuizSeeder::class,
+            QuestionSeeder::class,
+            QuestionOptionSeeder::class,
+            QuizAttemptSeeder::class,
+            AssignmentSeeder::class,
+            AssignmentSubmissionSeeder::class,
+            OrderSeeder::class,
+            OrderItemSeeder::class,
+            PaymentSeeder::class,
+            CouponSeeder::class,
+            CertificateSeeder::class,
+            ReviewSeeder::class,
+            WishlistSeeder::class,
+            FavoriteSeeder::class,
+            MessageSeeder::class,
+            NotificationSeeder::class,
+            AnnouncementSeeder::class,
+            BlogSeeder::class,
+            FaqSeeder::class,
+            SettingSeeder::class,
+            BannerSeeder::class,
+            ActivityLogSeeder::class,
         ]);
     }
 }

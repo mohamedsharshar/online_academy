@@ -9,4 +9,9 @@ class Review extends Model
 {
     /** @use HasFactory<\Database\Factories\ReviewFactory> */
     use HasFactory;
+
+    protected $fillable = ['student_id', 'course_id', 'rating', 'comment'];
+    public function student() { return $this->belongsTo(Student::class); }
+    public function course() { return $this->belongsTo(Course::class); }
+    
 }

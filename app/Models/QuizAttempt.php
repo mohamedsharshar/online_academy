@@ -9,4 +9,10 @@ class QuizAttempt extends Model
 {
     /** @use HasFactory<\Database\Factories\QuizAttemptFactory> */
     use HasFactory;
+
+    protected $fillable = ['student_id', 'quiz_id', 'score', 'status', 'started_at', 'finished_at'];
+    protected $casts = ['started_at' => 'datetime', 'finished_at' => 'datetime'];
+    public function student() { return $this->belongsTo(Student::class); }
+    public function quiz() { return $this->belongsTo(Quiz::class); }
+    
 }

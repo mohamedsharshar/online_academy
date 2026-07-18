@@ -9,4 +9,11 @@ class Quiz extends Model
 {
     /** @use HasFactory<\Database\Factories\QuizFactory> */
     use HasFactory;
+
+    protected $fillable = ['course_id', 'lesson_id', 'title', 'description', 'duration', 'passing_score', 'status'];
+    public function course() { return $this->belongsTo(Course::class); }
+    public function lesson() { return $this->belongsTo(Lesson::class); }
+    public function questions() { return $this->hasMany(Question::class); }
+    public function attempts() { return $this->hasMany(QuizAttempt::class); }
+    
 }

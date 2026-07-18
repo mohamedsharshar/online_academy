@@ -9,4 +9,7 @@ class Faq extends Model
 {
     /** @use HasFactory<\Database\Factories\FaqFactory> */
     use HasFactory;
+
+    protected $fillable = ['question', 'answer', 'sort_order', 'status'];
+    
 }
