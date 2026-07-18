@@ -59,3 +59,27 @@ Use eager loading (avoid N+1). Use Caching, Queues, Indexes.
 - **Tests**: Feature Tests, Unit Tests, Factories, Seeders.
 - **Docs**: Architecture Notes, Folder Structure, File Explanations.
 - **Comments**: Write meaningful comments. Never comment obvious code.
+
+## 12. API Standards & Architecture
+- **Versioning**: Strict URI versioning (`/api/v1/`, `/api/v2/`). Endpoints must never break previous versions.
+- **Structure**: `routes/api_v1.php`, `app/Http/Controllers/Api/V1/`.
+- **Format**: Every response MUST strictly follow the JSend-inspired schema: Success (`success`, `message`, `data`, `meta`, `errors`), Error (`success`, `message`, `errors`).
+- **Resources**: NEVER return Eloquent Models directly. ALWAYS use Laravel API Resources (`UserResource`, `CourseResource`).
+- **Validation & Errors**: Validation must ONLY occur inside Form Requests. Errors must be caught globally and returned as JSON matching the standard format.
+- **Filtering & Pagination**: APIs must support standard `meta.links`, `current_page`, `last_page`. Queries must support dynamic filtering (search, sort, date, relationship).
+- **Security & OpenAPI**: Implement Rate Limiting, Throttling, Input Sanitization, Sanctum/JWT support. All endpoints must be strictly prepared for OpenAPI/Swagger documentation.
+
+## 13. Media Architecture & File Management
+- **Storage**: Must support Cloud (S3 API) for production. Split into `storage/app/public` (Avatars, Covers) and `storage/app/private` (Videos, PDFs, Assignments).
+- **File Naming**: Never overwrite. Use UUID or Timestamp hashes.
+- **Security**: Premium assets (Videos/PDFs) MUST be served via Temporary Signed URLs. No direct paths. Implement MIME and Size validation strictly.
+- **Processing**: Video chunking, Image resizing (WebP), and Thumbnail extraction MUST happen in Queues (Jobs), never blocking the HTTP request.
+- **Database**: All media must store JSON metadata (original_name, size, mime, duration, dimensions) in a centralized polymorphic Media schema.
+- **Services**: Use `MediaService`, `VideoService`, `ImageService`, `StorageService`. Controllers should never process file streams directly.
+
+## 14. Event-Driven Architecture & Queues
+- **Decoupling**: Controllers must NEVER handle heavy downstream tasks (Emails, PDFs, External API calls). They must fire an `Event` or dispatch a `Job`.
+- **Queues**: All Jobs and Mailable classes must implement `ShouldQueue`. Configure priority queues (`high`, `default`, `low`).
+- **Resilience**: Jobs must include retry logic (`$tries = 3`) and exponential backoff.
+- **Notifications**: Centralized through multi-channel Notification classes (Database, Mail, Broadcast).
+- **Realtime**: WebSockets enabled via Laravel Reverb. Use `ShouldBroadcast` for live frontend updates.

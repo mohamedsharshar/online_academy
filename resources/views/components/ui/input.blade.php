@@ -1,16 +1,23 @@
 @props([
-    'disabled' => false,
-    'error' => false,
+    'disabled' => false, 
+    'error' => false, 
+    'icon' => null
 ])
 
 @php
-    $baseClasses = 'block w-full rounded-xl border bg-white dark:bg-bg-elevated px-4 py-2 text-text-base placeholder:text-text-muted transition-colors focus:outline-none focus:ring-2 sm:text-sm';
-    
-    $stateClasses = $error 
-        ? 'border-red-300 focus:border-red-500 focus:ring-red-500/20'
-        : 'border-border-base focus:border-primary-500 focus:ring-primary-500/20';
-        
-    $classes = $baseClasses . ' ' . $stateClasses;
+    $baseClasses = 'w-full rounded-xl border bg-transparent px-3 py-2 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-bg-surface';
+    $errorClasses = $error ? 'border-danger-500 focus-visible:ring-danger-500' : 'border-border-base focus-visible:ring-primary-500 placeholder:text-text-muted';
+    $iconClasses = $icon ? 'pl-10' : '';
 @endphp
 
-<input {{ $disabled ? 'disabled' : '' }} {!! $attributes->merge(['class' => $classes]) !!}>
+<div class="relative flex items-center">
+    @if($icon)
+        <div class="absolute left-3 text-text-muted">
+            <i data-lucide="{{ $icon }}" class="w-4 h-4"></i>
+        </div>
+    @endif
+    <input {{ $disabled ? 'disabled' : '' }} {!! $attributes->merge(['class' => "$baseClasses $errorClasses $iconClasses"]) !!}>
+</div>
+@if($error)
+    <p class="mt-1 text-xs text-danger-500">{{ $error }}</p>
+@endif

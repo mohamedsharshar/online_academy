@@ -1,21 +1,19 @@
-@props([
-    'variant' => 'info',
-])
+@props(['variant' => 'neutral'])
 
 @php
-    $baseClasses = 'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium';
+    $baseClasses = 'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2';
     
-    $variants = [
-        'info' => 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300',
-        'success' => 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
-        'warning' => 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300',
-        'danger' => 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300',
-        'gray' => 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300',
-    ];
-
-    $classes = $baseClasses . ' ' . $variants[$variant];
+    $variantClasses = match($variant) {
+        'primary' => 'border-transparent bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-100',
+        'secondary' => 'border-transparent bg-secondary-100 text-secondary-800 dark:bg-secondary-900 dark:text-secondary-100',
+        'danger' => 'border-transparent bg-danger-100 text-danger-800 dark:bg-danger-900 dark:text-danger-100',
+        'success' => 'border-transparent bg-success-100 text-success-800 dark:bg-success-900 dark:text-success-100',
+        'warning' => 'border-transparent bg-warning-100 text-warning-800 dark:bg-warning-900 dark:text-warning-100',
+        'outline' => 'text-text-base border-border-base',
+        default => 'border-transparent bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-100',
+    };
 @endphp
 
-<span {{ $attributes->merge(['class' => $classes]) }}>
+<div {{ $attributes->merge(['class' => "$baseClasses $variantClasses"]) }}>
     {{ $slot }}
-</span>
+</div>
