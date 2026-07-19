@@ -4,16 +4,60 @@
     <div class="hidden md:flex md:w-[45%] relative overflow-hidden"
          style="background: linear-gradient(160deg, #4CC9D4 0%, #29A9B8 40%, #1A8FA0 100%);">
 
-        {{-- Decorative blobs (original, not copied) --}}
-        <div class="absolute top-8 left-8 w-28 h-14 bg-white/30 rounded-full blur-sm"></div>
-        <div class="absolute top-16 left-6 w-20 h-10 bg-white/20 rounded-full blur-sm"></div>
-        <div class="absolute bottom-36 right-6 w-36 h-12 bg-white/25 rounded-full blur-sm"></div>
-        <div class="absolute bottom-44 right-12 w-24 h-10 bg-white/20 rounded-full blur-sm"></div>
-        <div class="absolute top-1/2 left-2 w-16 h-8 bg-white/20 rounded-full blur-sm"></div>
+        {{-- Floating educational icons --}}
+        {{-- Top-left: Book --}}
+        <div class="absolute top-10 left-8 z-10 animate-bounce"
+             style="animation-duration: 3s; animation-delay: 0s;">
+            <div class="w-11 h-11 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl
+                        flex items-center justify-center shadow-lg">
+                <i data-lucide="book-open" class="w-5 h-5 text-white"></i>
+            </div>
+        </div>
 
-        {{-- Subtle background circle --}}
-        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full opacity-10"
-             style="background: white;"></div>
+        {{-- Top-right area: Star --}}
+        <div class="absolute top-16 right-10 z-10 animate-bounce"
+             style="animation-duration: 2.5s; animation-delay: 0.4s;">
+            <div class="w-10 h-10 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl
+                        flex items-center justify-center shadow-lg">
+                <i data-lucide="star" class="w-5 h-5 text-amber-300"></i>
+            </div>
+        </div>
+
+        {{-- Middle-left: Pencil --}}
+        <div class="absolute top-1/3 left-6 z-10 animate-bounce"
+             style="animation-duration: 3.5s; animation-delay: 0.8s;">
+            <div class="w-10 h-10 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl
+                        flex items-center justify-center shadow-lg">
+                <i data-lucide="pencil" class="w-4 h-4 text-white"></i>
+            </div>
+        </div>
+
+        {{-- Middle-right: Award --}}
+        <div class="absolute top-2/5 right-8 z-10 animate-bounce"
+             style="animation-duration: 4s; animation-delay: 1.2s;">
+            <div class="w-10 h-10 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl
+                        flex items-center justify-center shadow-lg">
+                <i data-lucide="award" class="w-5 h-5 text-yellow-300"></i>
+            </div>
+        </div>
+
+        {{-- Lower-left: Lightbulb --}}
+        <div class="absolute bottom-48 left-8 z-10 animate-bounce"
+             style="animation-duration: 3.2s; animation-delay: 0.6s;">
+            <div class="w-10 h-10 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl
+                        flex items-center justify-center shadow-lg">
+                <i data-lucide="lightbulb" class="w-4 h-4 text-yellow-200"></i>
+            </div>
+        </div>
+
+        {{-- Lower-right: Graduation --}}
+        <div class="absolute bottom-56 right-6 z-10 animate-bounce"
+             style="animation-duration: 2.8s; animation-delay: 1.5s;">
+            <div class="w-11 h-11 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl
+                        flex items-center justify-center shadow-lg">
+                <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+            </div>
+        </div>
 
         {{-- Big title --}}
         <div class="absolute top-14 right-0 left-0 text-center z-10 px-6">
