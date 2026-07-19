@@ -7,14 +7,28 @@ use Illuminate\Database\Eloquent\Model;
 
 class Lesson extends Model
 {
-    /** @use HasFactory<\Database\Factories\LessonFactory> */
     use HasFactory;
 
-    protected $fillable = ['section_id', 'title', 'slug', 'lesson_type', 'duration', 'preview', 'sort_order'];
-    public function section() { return $this->belongsTo(CourseSection::class, 'section_id'); }
-    public function video() { return $this->hasOne(Video::class); }
-    public function pdfs() { return $this->hasMany(Pdf::class); }
-    public function files() { return $this->hasMany(File::class); }
-    public function progress() { return $this->hasMany(LessonProgress::class); }
-    
+    protected $fillable = [
+        'course_id', 'section_id', 'title', 'slug', 'lesson_type', 
+        'duration', 'preview', 'sort_order', 'description', 
+        'short_description', 'status', 'published_at', 
+        'scheduled_publish', 'seo_title', 'seo_description'
+    ];
+
+    protected $casts = [
+        'preview' => 'boolean',
+        'published_at' => 'datetime',
+        'scheduled_publish' => 'datetime',
+    ];
+
+    public function course()
+    {
+        return $this->belongsTo(Course::class);
+    }
+
+    public function section()
+    {
+        return $this->belongsTo(CourseSection::class);
+    }
 }

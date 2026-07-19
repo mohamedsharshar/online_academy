@@ -1,77 +1,157 @@
-<div class="min-h-[calc(100vh-80px)] bg-white dark:bg-[#080C14] flex flex-col md:flex-row" dir="rtl">
-    
-    <!-- Right Side (Image & Title) -->
-    <div class="hidden md:flex w-1/2 relative bg-sky-50 dark:bg-slate-900 items-center justify-center overflow-hidden">
-        <!-- Decorative Clouds -->
-        <div class="absolute top-20 right-10 w-32 h-12 bg-white/80 dark:bg-slate-800/80 rounded-full blur-md"></div>
-        <div class="absolute bottom-40 left-10 w-48 h-16 bg-white/80 dark:bg-slate-800/80 rounded-full blur-md"></div>
-        
-        <div class="relative z-10 text-center">
-            <h1 class="text-5xl md:text-7xl font-black text-white drop-shadow-lg" style="-webkit-text-stroke: 2px #2A6074; text-stroke: 2px #2A6074;">تسجيل الدخول</h1>
-            <div class="mt-8 relative">
-                <!-- Placeholder for the student image -->
-                <img src="https://placehold.co/400x500/B8E1E9/2A6074?text=Student+Image" alt="Student" class="mx-auto rounded-3xl shadow-2xl object-cover h-[500px]" />
-            </div>
+<div class="w-full min-h-[calc(100vh-64px)] flex" dir="rtl">
+
+    {{-- ===== Right Panel – Image & Title ===== --}}
+    <div class="hidden md:flex md:w-[45%] relative overflow-hidden"
+         style="background: linear-gradient(160deg, #4CC9D4 0%, #29A9B8 40%, #1A8FA0 100%);">
+
+        {{-- Clouds SVG top-right --}}
+        <svg class="absolute top-6 left-4 opacity-90" width="120" height="60" viewBox="0 0 120 60" fill="none">
+            <ellipse cx="60" cy="40" rx="55" ry="22" fill="white" fill-opacity="0.85"/>
+            <ellipse cx="35" cy="32" rx="28" ry="16" fill="white" fill-opacity="0.85"/>
+            <ellipse cx="85" cy="30" rx="32" ry="18" fill="white" fill-opacity="0.85"/>
+        </svg>
+        <svg class="absolute bottom-24 right-4 opacity-80" width="100" height="50" viewBox="0 0 100 50" fill="none">
+            <ellipse cx="50" cy="34" rx="46" ry="18" fill="white" fill-opacity="0.80"/>
+            <ellipse cx="28" cy="26" rx="24" ry="14" fill="white" fill-opacity="0.80"/>
+            <ellipse cx="73" cy="24" rx="26" ry="15" fill="white" fill-opacity="0.80"/>
+        </svg>
+        <svg class="absolute top-1/3 right-2 opacity-60" width="70" height="35" viewBox="0 0 70 35" fill="none">
+            <ellipse cx="35" cy="24" rx="32" ry="13" fill="white" fill-opacity="0.75"/>
+            <ellipse cx="20" cy="18" rx="18" ry="10" fill="white" fill-opacity="0.75"/>
+            <ellipse cx="52" cy="17" rx="20" ry="11" fill="white" fill-opacity="0.75"/>
+        </svg>
+
+        {{-- Big title --}}
+        <div class="absolute top-14 right-0 left-0 text-center z-10 px-6">
+            <h1 class="font-black text-white leading-tight"
+                style="font-size: clamp(2.5rem, 5vw, 4.5rem); text-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+                تسجيل الدخول
+            </h1>
+        </div>
+
+        {{-- Student image --}}
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full flex justify-center">
+            <img src="{{ asset('images/student-hero.png') }}"
+                 alt="طالب"
+                 class="object-contain object-bottom"
+                 style="height: 72%; max-height: 480px; filter: drop-shadow(0 8px 32px rgba(0,0,0,0.18));" />
         </div>
     </div>
 
-    <!-- Left Side (Form) -->
-    <div class="w-full md:w-1/2 flex items-center justify-center p-8 lg:p-24">
-        <div class="w-full max-w-md space-y-8">
-            <div class="text-center md:text-right flex items-center gap-2 mb-8">
-                <i data-lucide="log-in" class="w-6 h-6 text-sahaba-dark dark:text-sahaba-light"></i>
-                <h2 class="text-2xl font-bold text-sahaba-dark dark:text-white">تسجيل الدخول :</h2>
-            </div>
-            
-            <p class="text-sm text-slate-500 dark:text-slate-400 text-center md:text-right mb-8">
-                ادخل على حسابك بإدخال البريد الإلكتروني وكلمة المرور المسجل بهم من قبل
-            </p>
+    {{-- ===== Left Panel – Form ===== --}}
+    <div class="w-full md:w-[55%] flex items-center justify-center px-8 py-12
+                bg-white dark:bg-[#0D1117] transition-colors duration-300">
+        <div class="w-full max-w-md space-y-7">
 
-            <form wire:submit.prevent="login" class="space-y-6">
-                <!-- Email Input -->
+            {{-- Header --}}
+            <div>
+                <div class="flex items-center gap-2 mb-3">
+                    <i data-lucide="log-in" class="w-5 h-5 text-sahaba-dark dark:text-sky-400"></i>
+                    <h2 class="text-xl font-bold text-slate-800 dark:text-white">تسجيل الدخول :</h2>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                    ادخل على حسابك بإدخال رقم الهاتف وكلمة المرور المسجل بهم من قبل
+                </p>
+            </div>
+
+            @if(session('status'))
+                <div class="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-emerald-700 dark:text-emerald-400 text-sm flex items-center gap-2">
+                    <i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0"></i>
+                    {{ session('status') }}
+                </div>
+            @endif
+
+            <form wire:submit.prevent="login" class="space-y-8">
+
+                {{-- Phone / Email --}}
                 <div class="relative">
                     <div class="flex items-center gap-2 mb-2 justify-end">
-                        <label for="email" class="text-sm font-medium text-sahaba-dark dark:text-slate-300">البريد الإلكتروني</label>
-                        <i data-lucide="mail" class="w-4 h-4 text-sahaba-dark dark:text-sahaba-light"></i>
+                        <label for="email" class="text-sm font-medium text-slate-700 dark:text-slate-300">
+                            البريد الإلكتروني
+                        </label>
+                        <i data-lucide="mail" class="w-4 h-4 text-sahaba-dark dark:text-sky-400"></i>
                     </div>
-                    <input wire:model.defer="email" id="email" type="email" required autofocus 
-                           class="w-full bg-transparent border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:ring-0 focus:border-sahaba-dark dark:focus:border-sahaba-light px-0 py-2 text-slate-900 dark:text-white transition-colors" dir="ltr" />
-                    @error('email') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+                    <input wire:model.defer="email"
+                           id="email" type="email" required autofocus autocomplete="email" dir="ltr"
+                           class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
+                                  focus:ring-0 focus:border-sahaba-dark dark:focus:border-sky-400
+                                  py-2 px-0 text-slate-900 dark:text-white transition-colors text-sm
+                                  placeholder-slate-400 dark:placeholder-slate-600"
+                           placeholder="example@email.com" />
+                    @error('email')
+                        <span class="text-rose-500 text-xs mt-1 block">{{ $message }}</span>
+                    @enderror
                 </div>
 
-                <!-- Password Input -->
-                <div class="relative mt-8">
+                {{-- Password --}}
+                <div class="relative" x-data="{ show: false }">
                     <div class="flex items-center gap-2 mb-2 justify-end">
-                        <label for="password" class="text-sm font-medium text-sahaba-dark dark:text-slate-300">كلمة السر</label>
-                        <i data-lucide="lock" class="w-4 h-4 text-sahaba-dark dark:text-sahaba-light"></i>
+                        <label for="password" class="text-sm font-medium text-slate-700 dark:text-slate-300">
+                            كلمة السر
+                        </label>
+                        <i data-lucide="lock" class="w-4 h-4 text-sahaba-dark dark:text-sky-400"></i>
                     </div>
-                    <input wire:model.defer="password" id="password" type="password" required 
-                           class="w-full bg-transparent border-0 border-b-2 border-slate-200 dark:border-slate-700 focus:ring-0 focus:border-sahaba-dark dark:focus:border-sahaba-light px-0 py-2 text-slate-900 dark:text-white transition-colors" dir="ltr" />
-                    @error('password') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+                    <div class="relative">
+                        <input wire:model.defer="password"
+                               id="password" :type="show ? 'text' : 'password'" required
+                               class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
+                                      focus:ring-0 focus:border-sahaba-dark dark:focus:border-sky-400
+                                      py-2 px-0 pl-7 text-slate-900 dark:text-white transition-colors text-sm
+                                      placeholder-slate-400 dark:placeholder-slate-600"
+                               placeholder="••••••••" />
+                        <button type="button" @click="show = !show"
+                                class="absolute left-0 bottom-2 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 transition-colors">
+                            <i data-lucide="eye"     class="w-4 h-4" x-show="!show"></i>
+                            <i data-lucide="eye-off" class="w-4 h-4" x-show="show" style="display:none;"></i>
+                        </button>
+                    </div>
+                    @error('password')
+                        <span class="text-rose-500 text-xs mt-1 block">{{ $message }}</span>
+                    @enderror
                 </div>
 
-                <div class="flex items-center justify-between mt-4">
-                    <a href="{{ route('password.request') }}" class="text-sm text-slate-500 hover:text-sahaba-dark dark:text-slate-400 dark:hover:text-white transition-colors">نسيت كلمة السر؟</a>
+                {{-- Remember + forgot --}}
+                <div class="flex items-center justify-between">
+                    <a href="{{ route('password.request') }}"
+                       class="text-sm text-slate-500 dark:text-slate-400 hover:text-sahaba-dark dark:hover:text-sky-400 transition-colors">
+                        نسيت كلمة السر؟
+                    </a>
                     <div class="flex items-center gap-2">
-                        <label for="remember" class="text-sm text-slate-600 dark:text-slate-400">تذكرني</label>
-                        <input wire:model.defer="remember" id="remember" type="checkbox" class="rounded border-slate-300 text-sahaba-dark shadow-sm focus:ring-sahaba-dark">
+                        <label for="remember" class="text-sm text-slate-600 dark:text-slate-400 cursor-pointer">تذكّرني</label>
+                        <input wire:model.defer="remember" id="remember" type="checkbox"
+                               class="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-sahaba-dark
+                                      dark:bg-slate-800 focus:ring-sahaba-dark focus:ring-offset-0 cursor-pointer" />
                     </div>
                 </div>
 
-                <div class="pt-6">
-                    <button type="submit" class="w-full py-3 px-4 bg-sahaba-dark hover:bg-[#1f4a5a] text-white rounded-xl font-bold transition-colors flex justify-center items-center gap-2 shadow-lg shadow-sahaba-dark/30">
-                        <span wire:loading.remove wire:target="login">تسجيل الدخول</span>
-                        <span wire:loading wire:target="login">جاري الدخول...</span>
-                        <i data-lucide="arrow-left" class="w-5 h-5 rtl:hidden" wire:loading.remove wire:target="login"></i>
-                        <i data-lucide="arrow-right" class="w-5 h-5 hidden rtl:block" wire:loading.remove wire:target="login"></i>
-                    </button>
-                </div>
+                {{-- Submit --}}
+                <button type="submit"
+                        class="w-full py-3 px-6 bg-sahaba-dark hover:bg-[#1f4a5a]
+                               dark:bg-sky-600 dark:hover:bg-sky-700
+                               text-white rounded-xl font-bold transition-all duration-200
+                               flex justify-center items-center gap-2
+                               shadow-lg shadow-sahaba-dark/20 hover:-translate-y-0.5
+                               focus:outline-none focus:ring-2 focus:ring-sahaba-dark/40
+                               dark:focus:ring-sky-500/40 focus:ring-offset-2 dark:focus:ring-offset-[#0D1117]">
+                    <span wire:loading.remove wire:target="login">تسجيل الدخول</span>
+                    <span wire:loading wire:target="login" class="flex items-center gap-2">
+                        <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
+                        جاري الدخول...
+                    </span>
+                </button>
             </form>
-            
-            <div class="mt-8 text-center text-sm text-slate-600 dark:text-slate-400">
-                لا يوجد لديك حساب؟ 
-                <a href="{{ route('register') }}" class="font-bold text-amber-500 hover:text-amber-600 transition-colors">أنشئ حسابك الآن !</a>
-            </div>
+
+            {{-- Sign up --}}
+            <p class="text-center text-sm text-slate-500 dark:text-slate-400">
+                لا يوجد لديك حساب؟
+                <a href="{{ route('register') }}"
+                   class="font-bold text-amber-500 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+                    أنشئ حسابك الآن!
+                </a>
+            </p>
         </div>
     </div>
 </div>

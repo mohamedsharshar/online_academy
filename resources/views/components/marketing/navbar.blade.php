@@ -70,11 +70,20 @@
                         <i data-lucide="search" class="w-5 h-5"></i>
                     </button>
 
+                    {{-- Pill Dark Mode Toggle (sahaba-edu style) --}}
                     <button @click="darkMode = !darkMode"
-                            class="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                            class="relative flex items-center gap-1 p-1 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:border-sky-400 transition-all duration-200"
                             aria-label="Toggle Theme">
-                        <i data-lucide="moon" class="w-5 h-5" x-show="!darkMode"></i>
-                        <i data-lucide="sun"  class="w-5 h-5" x-show="darkMode" style="display:none;"></i>
+                        {{-- Sun icon --}}
+                        <span class="flex items-center justify-center w-6 h-6 rounded-full transition-all duration-200"
+                              :class="darkMode ? 'text-slate-400' : 'bg-white text-amber-500 shadow-sm'">
+                            <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                        </span>
+                        {{-- Moon icon --}}
+                        <span class="flex items-center justify-center w-6 h-6 rounded-full transition-all duration-200"
+                              :class="darkMode ? 'bg-slate-600 text-sky-300 shadow-sm' : 'text-slate-400'">
+                            <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+                        </span>
                     </button>
 
                     <button class="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors font-medium text-xs px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
