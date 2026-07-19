@@ -25,7 +25,10 @@ return new class extends Migration
             $table->enum('status', ['active', 'inactive', 'banned'])->default('active');
             $table->string('language')->default('en');
             $table->string('theme')->default('light');
+            $table->string('timezone')->default('UTC');
+            $table->text('bio')->nullable();
             $table->timestamp('last_login_at')->nullable();
+            $table->string('login_ip', 45)->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
