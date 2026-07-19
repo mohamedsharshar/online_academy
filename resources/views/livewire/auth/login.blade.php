@@ -4,22 +4,16 @@
     <div class="hidden md:flex md:w-[45%] relative overflow-hidden"
          style="background: linear-gradient(160deg, #4CC9D4 0%, #29A9B8 40%, #1A8FA0 100%);">
 
-        {{-- Clouds SVG top-right --}}
-        <svg class="absolute top-6 left-4 opacity-90" width="120" height="60" viewBox="0 0 120 60" fill="none">
-            <ellipse cx="60" cy="40" rx="55" ry="22" fill="white" fill-opacity="0.85"/>
-            <ellipse cx="35" cy="32" rx="28" ry="16" fill="white" fill-opacity="0.85"/>
-            <ellipse cx="85" cy="30" rx="32" ry="18" fill="white" fill-opacity="0.85"/>
-        </svg>
-        <svg class="absolute bottom-24 right-4 opacity-80" width="100" height="50" viewBox="0 0 100 50" fill="none">
-            <ellipse cx="50" cy="34" rx="46" ry="18" fill="white" fill-opacity="0.80"/>
-            <ellipse cx="28" cy="26" rx="24" ry="14" fill="white" fill-opacity="0.80"/>
-            <ellipse cx="73" cy="24" rx="26" ry="15" fill="white" fill-opacity="0.80"/>
-        </svg>
-        <svg class="absolute top-1/3 right-2 opacity-60" width="70" height="35" viewBox="0 0 70 35" fill="none">
-            <ellipse cx="35" cy="24" rx="32" ry="13" fill="white" fill-opacity="0.75"/>
-            <ellipse cx="20" cy="18" rx="18" ry="10" fill="white" fill-opacity="0.75"/>
-            <ellipse cx="52" cy="17" rx="20" ry="11" fill="white" fill-opacity="0.75"/>
-        </svg>
+        {{-- Decorative blobs (original, not copied) --}}
+        <div class="absolute top-8 left-8 w-28 h-14 bg-white/30 rounded-full blur-sm"></div>
+        <div class="absolute top-16 left-6 w-20 h-10 bg-white/20 rounded-full blur-sm"></div>
+        <div class="absolute bottom-36 right-6 w-36 h-12 bg-white/25 rounded-full blur-sm"></div>
+        <div class="absolute bottom-44 right-12 w-24 h-10 bg-white/20 rounded-full blur-sm"></div>
+        <div class="absolute top-1/2 left-2 w-16 h-8 bg-white/20 rounded-full blur-sm"></div>
+
+        {{-- Subtle background circle --}}
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full opacity-10"
+             style="background: white;"></div>
 
         {{-- Big title --}}
         <div class="absolute top-14 right-0 left-0 text-center z-10 px-6">
@@ -33,8 +27,9 @@
         <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full flex justify-center">
             <img src="{{ asset('images/student-hero.png') }}"
                  alt="طالب"
-                 class="object-contain object-bottom"
-                 style="height: 72%; max-height: 480px; filter: drop-shadow(0 8px 32px rgba(0,0,0,0.18));" />
+                 class="object-contain object-bottom select-none"
+                 style="height: 85%; max-height: 560px;
+                        filter: drop-shadow(-4px 0 20px rgba(0,100,140,0.4));" />
         </div>
     </div>
 
@@ -74,7 +69,7 @@
                     <input wire:model.defer="email"
                            id="email" type="email" required autofocus autocomplete="email" dir="ltr"
                            class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
-                                  focus:ring-0 focus:border-sahaba-dark dark:focus:border-sky-400
+                                  outline-none focus:ring-0 focus:border-sahaba-dark dark:focus:border-sky-400
                                   py-2 px-0 text-slate-900 dark:text-white transition-colors text-sm
                                   placeholder-slate-400 dark:placeholder-slate-600"
                            placeholder="example@email.com" />
@@ -95,7 +90,7 @@
                         <input wire:model.defer="password"
                                id="password" :type="show ? 'text' : 'password'" required
                                class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
-                                      focus:ring-0 focus:border-sahaba-dark dark:focus:border-sky-400
+                                      outline-none focus:ring-0 focus:border-sahaba-dark dark:focus:border-sky-400
                                       py-2 px-0 pl-7 text-slate-900 dark:text-white transition-colors text-sm
                                       placeholder-slate-400 dark:placeholder-slate-600"
                                placeholder="••••••••" />
