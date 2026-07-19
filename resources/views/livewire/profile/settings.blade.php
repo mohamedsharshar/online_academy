@@ -1,7 +1,7 @@
 <div class="max-w-4xl mx-auto py-10 sm:px-6 lg:px-8 space-y-10">
     <x-ui.card>
         <x-slot name="header">
-            <h3 class="text-lg font-medium leading-6 text-slate-900 dark:text-slate-100">Profile Information</h3>
+            <h3 class="text-lg font-medium leading-6 text-slate-900 dark:text-white">Profile Information</h3>
         </x-slot>
         <form wire:submit.prevent="updateProfile" class="space-y-4">
             @if (session()->has('profile_message'))
@@ -21,7 +21,7 @@
                 </div>
                 <div>
                     <x-ui.label for="timezone" value="Timezone" />
-                    <select wire:model.defer="timezone" class="mt-1 block w-full border-slate-300 dark:border-slate-700 dark:bg-slate-900 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                    <select wire:model.defer="timezone" class="mt-1 block w-full border-slate-300 focus:border-sky-500 focus:ring-sky-500 rounded-md shadow-sm">
                         <option value="UTC">UTC</option>
                         <option value="America/New_York">Eastern Time</option>
                         <option value="Europe/London">London</option>
@@ -29,7 +29,7 @@
                 </div>
                 <div>
                     <x-ui.label for="language" value="Language" />
-                    <select wire:model.defer="language" class="mt-1 block w-full border-slate-300 dark:border-slate-700 dark:bg-slate-900 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                    <select wire:model.defer="language" class="mt-1 block w-full border-slate-300 focus:border-sky-500 focus:ring-sky-500 rounded-md shadow-sm">
                         <option value="en">English</option>
                         <option value="ar">Arabic</option>
                     </select>
@@ -38,7 +38,7 @@
             
             <div>
                 <x-ui.label for="bio" value="Bio" />
-                <textarea wire:model.defer="bio" id="bio" class="mt-1 block w-full border-slate-300 dark:border-slate-700 dark:bg-slate-900 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" rows="3"></textarea>
+                <textarea wire:model.defer="bio" id="bio" class="mt-1 block w-full border-slate-300 focus:border-sky-500 focus:ring-sky-500 rounded-md shadow-sm" rows="3"></textarea>
             </div>
 
             <x-ui.button type="submit">Save Profile</x-ui.button>
@@ -47,7 +47,7 @@
 
     <x-ui.card>
         <x-slot name="header">
-            <h3 class="text-lg font-medium leading-6 text-slate-900 dark:text-slate-100">Update Password</h3>
+            <h3 class="text-lg font-medium leading-6 text-slate-900 dark:text-white">Update Password</h3>
         </x-slot>
         <form wire:submit.prevent="updatePassword" class="space-y-4">
             @if (session()->has('password_message'))

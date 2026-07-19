@@ -2,7 +2,7 @@
     <h2 class="text-2xl font-bold text-center mb-6">Reset Password</h2>
     
     @if ($status)
-        <div class="mb-4 font-medium text-sm text-emerald-600 dark:text-emerald-400">
+        <div class="mb-4 font-medium text-sm text-emerald-600">
             {{ $status }}
         </div>
     @endif

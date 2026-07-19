@@ -102,7 +102,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <x-ui.card hover="true" class="p-6">
                         <div class="flex items-center space-x-4">
-                            <div class="p-3 bg-primary-50 dark:bg-primary-900/30 rounded-xl text-primary-600 dark:text-primary-400">
+                            <div class="p-3 bg-primary-50 rounded-xl text-primary-600">
                                 <i data-lucide="book-open" class="w-6 h-6"></i>
                             </div>
                             <div>

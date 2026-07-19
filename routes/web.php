@@ -6,12 +6,21 @@ use App\Livewire\Auth\Register;
 use App\Livewire\Auth\ForgotPassword;
 use App\Livewire\Auth\ResetPassword;
 use App\Livewire\Profile\Settings;
+use App\Http\Controllers\MarketingController;
 
-Route::get('/', function () {
-    return view('landing.index');
-})->name('home');
+// Marketing Routes
+Route::get('/', [MarketingController::class, 'home'])->name('home');
+Route::get('/about', [MarketingController::class, 'about'])->name('about');
+Route::get('/teachers', [MarketingController::class, 'teachers'])->name('teachers');
+Route::get('/courses', [MarketingController::class, 'courses'])->name('courses');
+Route::get('/pricing', [MarketingController::class, 'pricing'])->name('pricing');
+Route::get('/faq', [MarketingController::class, 'faq'])->name('faq');
+Route::get('/blog', [MarketingController::class, 'blog'])->name('blog');
+Route::get('/contact', [MarketingController::class, 'contact'])->name('contact');
+Route::get('/terms', [MarketingController::class, 'terms'])->name('terms');
+Route::get('/privacy', [MarketingController::class, 'privacy'])->name('privacy');
 
-Route::view('/ui-kit-demo', 'ui-kit-demo')->name('ui-kit-demo');
+Route::view('/ui-kit-demo', 'landing.index')->name('ui-kit-demo');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', Login::class)->name('login');

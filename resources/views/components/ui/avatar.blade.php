@@ -10,10 +10,10 @@
     };
 @endphp
 
-<div {{ $attributes->merge(['class' => "relative inline-flex items-center justify-center overflow-hidden rounded-full bg-primary-100 dark:bg-primary-900/50 $sizeClasses"]) }}>
+<div {{ $attributes->merge(['class' => "relative inline-flex items-center justify-center overflow-hidden rounded-full bg-primary-100 $sizeClasses"]) }}>
     @if($src)
         <img src="{{ $src }}" alt="Avatar" class="object-cover w-full h-full">
     @else
-        <span class="font-medium text-primary-600 dark:text-primary-400">{{ strtoupper($initials) }}</span>
+        <span class="font-medium text-primary-600">{{ strtoupper($initials) }}</span>
     @endif
 </div>

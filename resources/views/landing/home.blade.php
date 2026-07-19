@@ -1,0 +1,11 @@
+<x-marketing-layout>
+    @include('landing.partials.hero')
+    @include('landing.partials.stats')
+    @include('landing.partials.partners')
+    @include('landing.partials.features')
+    @include('landing.partials.popular-courses')
+    @include('landing.partials.featured-teachers')
+    @include('landing.partials.learning-journey')
+    @include('landing.partials.testimonials')
+    @include('landing.partials.cta')
+</x-marketing-layout>

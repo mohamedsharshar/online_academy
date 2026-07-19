@@ -1,1 +1,1 @@
-<div {{ $attributes->merge(['class' => 'animate-pulse bg-neutral-200 dark:bg-neutral-800 rounded-md']) }}></div>
+<div {{ $attributes->merge(['class' => 'animate-pulse bg-neutral-200 rounded-md']) }}></div>

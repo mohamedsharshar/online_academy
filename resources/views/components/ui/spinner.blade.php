@@ -4,7 +4,7 @@
 ])
 
 @php
-    $baseClasses = 'animate-spin inline-block rounded-full border-[3px] border-current border-t-transparent text-primary-600 dark:text-primary-500';
+    $baseClasses = 'animate-spin inline-block rounded-full border-[3px] border-current border-t-transparent text-primary-600';
     
     $sizes = [
         'sm' => 'w-4 h-4',

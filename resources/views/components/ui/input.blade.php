@@ -5,7 +5,7 @@
 ])
 
 @php
-    $baseClasses = 'w-full rounded-xl border bg-transparent px-3 py-2 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-offset-bg-surface';
+    $baseClasses = 'w-full rounded-xl border bg-transparent px-3 py-2 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50:ring-offset-bg-surface';
     $errorClasses = $error ? 'border-danger-500 focus-visible:ring-danger-500' : 'border-border-base focus-visible:ring-primary-500 placeholder:text-text-muted';
     $iconClasses = $icon ? 'pl-10' : '';
 @endphp

@@ -1,7 +1,7 @@
 @props(['title', 'image', 'category', 'price', 'rating' => 0, 'reviews' => 0])
 
 <x-ui.card hover="true" class="flex flex-col h-full group">
-    <div class="relative w-full h-48 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
+    <div class="relative w-full h-48 overflow-hidden bg-neutral-100">
         @if($image)
             <img src="{{ $image }}" alt="{{ $title }}" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105">
         @else
@@ -10,7 +10,7 @@
             </div>
         @endif
         <div class="absolute top-3 right-3">
-            <x-ui.badge variant="neutral" class="bg-white/90 dark:bg-black/80 backdrop-blur-md">{{ $category }}</x-ui.badge>
+            <x-ui.badge variant="neutral" class="bg-white dark:bg-[#080C14]/90 backdrop-blur-md">{{ $category }}</x-ui.badge>
         </div>
     </div>
     <div class="p-5 flex flex-col flex-grow">
@@ -21,7 +21,7 @@
             <span class="text-sm text-text-muted">({{ $reviews }})</span>
         </div>
         <div class="mt-auto flex items-center justify-between">
-            <span class="text-xl font-bold text-primary-600 dark:text-primary-400">${{ number_format($price, 2) }}</span>
+            <span class="text-xl font-bold text-primary-600">${{ number_format($price, 2) }}</span>
             <x-ui.button variant="primary" size="sm">Enroll</x-ui.button>
         </div>
     </div>
