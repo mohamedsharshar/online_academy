@@ -19,7 +19,7 @@ class SubjectManager extends Component
         $subjects = $subjectService->getAll();
         $grades = $gradeService->getAll();
         return view('livewire.admin.subjects.subject-manager', compact('subjects', 'grades'))
-               ->layout('layouts.app');
+               ->layout('layouts.admin');
     }
 
     public function openModal()

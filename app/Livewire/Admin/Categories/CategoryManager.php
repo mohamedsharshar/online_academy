@@ -17,7 +17,7 @@ class CategoryManager extends Component
     {
         $categories = $categoryService->getAll();
         return view('livewire.admin.categories.category-manager', compact('categories'))
-               ->layout('layouts.app');
+               ->layout('layouts.admin');
     }
 
     public function openModal()

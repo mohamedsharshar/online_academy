@@ -17,7 +17,7 @@ class GradeManager extends Component
     {
         $grades = $gradeService->getAll();
         return view('livewire.admin.grades.grade-manager', compact('grades'))
-               ->layout('layouts.app');
+               ->layout('layouts.admin');
     }
 
     public function openModal()
