@@ -102,6 +102,18 @@
 
             <form wire:submit.prevent="login" class="space-y-8">
 
+                {{-- Global Error Toast --}}
+                @if ($errors->any())
+                    <div class="absolute top-4 right-4 bg-white dark:bg-slate-800 shadow-xl rounded-lg border-t-4 border-rose-500 p-4 z-50 flex items-center gap-3 animate-bounce"
+                         x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)">
+                        <i data-lucide="alert-circle" class="w-5 h-5 text-rose-500"></i>
+                        <span class="text-slate-800 dark:text-white text-sm font-medium">The given data was invalid.</span>
+                        <button type="button" @click="show = false" class="text-slate-400 hover:text-slate-600 outline-none">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                @endif
+
                 {{-- Phone / Email --}}
                 <div class="relative">
                     <div class="flex items-center gap-2 mb-2 justify-end">
@@ -118,7 +130,7 @@
                                   placeholder-slate-400 dark:placeholder-slate-600"
                            placeholder="example@email.com" />
                     @error('email')
-                        <span class="text-rose-500 text-xs mt-1 block">{{ $message }}</span>
+                        <div class="bg-rose-500 text-white text-xs px-3 py-1.5 rounded mt-2 text-center w-full shadow-sm">- {{ str_replace('email', 'البريد الإلكتروني', $message) }} -</div>
                     @enderror
                 </div>
 
@@ -145,7 +157,7 @@
                         </button>
                     </div>
                     @error('password')
-                        <span class="text-rose-500 text-xs mt-1 block">{{ $message }}</span>
+                        <div class="bg-rose-500 text-white text-xs px-3 py-1.5 rounded mt-2 text-center w-full shadow-sm">- {{ str_replace('password', 'كلمة السر', $message) }} -</div>
                     @enderror
                 </div>
 

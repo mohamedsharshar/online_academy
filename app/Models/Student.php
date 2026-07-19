@@ -10,7 +10,7 @@ class Student extends Model
     /** @use HasFactory<\Database\Factories\StudentFactory> */
     use HasFactory;
 
-    protected $fillable = ['user_id', 'grade_id', 'school', 'parent_name', 'parent_phone', 'points', 'level'];
+    protected $fillable = ['user_id', 'grade_id', 'stream', 'school', 'parent_name', 'parent_phone', 'points', 'level'];
     public function user() { return $this->belongsTo(User::class); }
     public function grade() { return $this->belongsTo(Grade::class); }
     public function enrollments() { return $this->hasMany(Enrollment::class); }

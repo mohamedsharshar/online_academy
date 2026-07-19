@@ -15,10 +15,24 @@ class AuthService
         $data['password'] = Hash::make($data['password']);
         $data['uuid'] = (string) Str::uuid();
         
-        $user = User::create($data);
+        $user = User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'phone' => $data['phone'] ?? null,
+            'governorate' => $data['governorate'] ?? null,
+            'password' => $data['password'],
+            'uuid' => $data['uuid'],
+        ]);
         
         // Assign default role based on some logic, typically 'student'
         $user->assignRole('student');
+
+        // Create student record
+        $user->student()->create([
+            'grade_id' => $data['grade_id'] ?? null,
+            'parent_phone' => $data['parent_phone'] ?? null,
+            'stream' => $data['stream'] ?? 'general',
+        ]);
 
         event(new Registered($user));
 

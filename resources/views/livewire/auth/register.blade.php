@@ -95,30 +95,45 @@
 
             <form wire:submit.prevent="register" class="space-y-6">
 
+                {{-- Global Error Toast --}}
+                @if ($errors->any())
+                    <div class="absolute top-4 right-4 bg-white dark:bg-slate-800 shadow-xl rounded-lg border-t-4 border-rose-500 p-4 z-50 flex items-center gap-3 animate-bounce"
+                         x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)">
+                        <i data-lucide="alert-circle" class="w-5 h-5 text-rose-500"></i>
+                        <span class="text-slate-800 dark:text-white text-sm font-medium">The given data was invalid.</span>
+                        <button type="button" @click="show = false" class="text-slate-400 hover:text-slate-600 outline-none">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                @endif
+
                 {{-- Name row --}}
                 <div class="grid grid-cols-2 gap-6">
                     <div class="relative">
                         <div class="flex items-center gap-2 mb-2 justify-end">
-                            <label for="name" class="text-sm font-medium text-slate-700 dark:text-slate-300">الاسم الأول</label>
+                            <label for="first_name" class="text-sm font-medium text-slate-700 dark:text-slate-300">الاسم الأول</label>
                             <i data-lucide="user" class="w-4 h-4 text-sahaba-dark dark:text-sky-400"></i>
                         </div>
-                        <input wire:model.defer="name" id="name" type="text" required autofocus
+                        <input wire:model.defer="first_name" id="first_name" type="text" required autofocus
                                class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
                                       outline-none focus:ring-0 focus:border-sahaba-dark dark:focus:border-sky-400
                                       py-2 px-0 text-slate-900 dark:text-white transition-colors text-sm text-right" />
-                        @error('name')
-                            <span class="text-rose-500 text-xs mt-1 block">{{ $message }}</span>
+                        @error('first_name')
+                            <div class="bg-rose-500 text-white text-xs px-3 py-1.5 rounded mt-2 text-center w-full shadow-sm">- {{ str_replace('first name', 'الاسم الأول', $message) }} -</div>
                         @enderror
                     </div>
                     <div class="relative">
                         <div class="flex items-center gap-2 mb-2 justify-end">
-                            <label for="lastName" class="text-sm font-medium text-slate-700 dark:text-slate-300">الاسم الأخير</label>
+                            <label for="last_name" class="text-sm font-medium text-slate-700 dark:text-slate-300">الاسم الأخير</label>
                             <i data-lucide="user" class="w-4 h-4 text-sahaba-dark dark:text-sky-400"></i>
                         </div>
-                        <input id="lastName" type="text"
+                        <input wire:model.defer="last_name" id="last_name" type="text" required
                                class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
                                       outline-none focus:ring-0 focus:border-sahaba-dark dark:focus:border-sky-400
                                       py-2 px-0 text-slate-900 dark:text-white transition-colors text-sm text-right" />
+                        @error('last_name')
+                            <div class="bg-rose-500 text-white text-xs px-3 py-1.5 rounded mt-2 text-center w-full shadow-sm">- {{ str_replace('last name', 'الاسم الأخير', $message) }} -</div>
+                        @enderror
                     </div>
                 </div>
 
@@ -129,52 +144,76 @@
                             <label for="phone" class="text-sm font-medium text-slate-700 dark:text-slate-300">رقم الهاتف</label>
                             <i data-lucide="smartphone" class="w-4 h-4 text-sahaba-dark dark:text-sky-400"></i>
                         </div>
-                        <input id="phone" type="tel" dir="ltr"
+                        <input wire:model.defer="phone" id="phone" type="tel" dir="ltr" required
                                class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
                                       outline-none focus:ring-0 focus:border-sahaba-dark dark:focus:border-sky-400
                                       py-2 px-0 text-slate-900 dark:text-white transition-colors text-sm text-right" />
+                        @error('phone')
+                            <div class="bg-rose-500 text-white text-xs px-3 py-1.5 rounded mt-2 text-center w-full shadow-sm">- {{ str_replace('phone', 'رقم الهاتف', $message) }} -</div>
+                        @enderror
                     </div>
                     <div class="relative">
                         <div class="flex items-center gap-2 mb-2 justify-end">
-                            <label for="parentPhone" class="text-sm font-medium text-slate-700 dark:text-slate-300">رقم هاتف ولي الأمر</label>
+                            <label for="parent_phone" class="text-sm font-medium text-slate-700 dark:text-slate-300">رقم هاتف ولي الأمر</label>
                             <i data-lucide="phone" class="w-4 h-4 text-sahaba-dark dark:text-sky-400"></i>
                         </div>
-                        <input id="parentPhone" type="tel" dir="ltr"
+                        <input wire:model.defer="parent_phone" id="parent_phone" type="tel" dir="ltr" required
                                class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
                                       outline-none focus:ring-0 focus:border-sahaba-dark dark:focus:border-sky-400
                                       py-2 px-0 text-slate-900 dark:text-white transition-colors text-sm text-right" />
+                        @error('parent_phone')
+                            <div class="bg-rose-500 text-white text-xs px-3 py-1.5 rounded mt-2 text-center w-full shadow-sm">- {{ str_replace('parent phone', 'رقم هاتف ولي الأمر', $message) }} -</div>
+                        @enderror
                     </div>
                 </div>
 
                 {{-- Selects --}}
                 <div class="space-y-4">
                     <div class="relative">
-                        <select class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
+                        <select wire:model.defer="governorate" required class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
                                        focus:ring-0 focus:border-sahaba-dark dark:focus:border-sky-400
                                        py-2 px-0 text-slate-600 dark:text-slate-400 transition-colors text-sm
                                        appearance-none cursor-pointer">
                             <option value="" class="dark:bg-[#0D1117]">المحافظة</option>
+                            <option value="Cairo" class="dark:bg-[#0D1117]">القاهرة</option>
+                            <option value="Giza" class="dark:bg-[#0D1117]">الجيزة</option>
+                            <option value="Alexandria" class="dark:bg-[#0D1117]">الإسكندرية</option>
+                            <option value="Suez" class="dark:bg-[#0D1117]">السويس</option>
                         </select>
                         <i data-lucide="chevron-down" class="absolute left-0 bottom-2.5 w-4 h-4 text-slate-400 pointer-events-none"></i>
+                        @error('governorate')
+                            <div class="bg-rose-500 text-white text-xs px-3 py-1.5 rounded mt-2 text-center w-full shadow-sm">- {{ str_replace('governorate', 'المحافظة', $message) }} -</div>
+                        @enderror
                     </div>
                     <div class="relative">
-                        <select class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
+                        <select wire:model.defer="grade_id" required class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
                                        focus:ring-0 focus:border-sahaba-dark dark:focus:border-sky-400
                                        py-2 px-0 text-slate-600 dark:text-slate-400 transition-colors text-sm
                                        appearance-none cursor-pointer">
-                            <option value="" class="dark:bg-[#0D1117]">الصف الثالث الثانوي</option>
+                            <option value="" class="dark:bg-[#0D1117]">المرحلة الدراسية</option>
+                            @foreach($grades as $grade)
+                                <option value="{{ $grade->id }}" class="dark:bg-[#0D1117]">{{ $grade->name }}</option>
+                            @endforeach
                         </select>
                         <i data-lucide="chevron-down" class="absolute left-0 bottom-2.5 w-4 h-4 text-slate-400 pointer-events-none"></i>
+                        @error('grade_id')
+                            <div class="bg-rose-500 text-white text-xs px-3 py-1.5 rounded mt-2 text-center w-full shadow-sm">- {{ str_replace('grade id', 'المرحلة الدراسية', $message) }} -</div>
+                        @enderror
                     </div>
                     <div class="relative">
-                        <select class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
+                        <select wire:model.defer="stream" required class="w-full bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600
                                        focus:ring-0 focus:border-sahaba-dark dark:focus:border-sky-400
                                        py-2 px-0 text-slate-600 dark:text-slate-400 transition-colors text-sm
                                        appearance-none cursor-pointer">
-                            <option value="" class="dark:bg-[#0D1117]">أدبي</option>
-                            <option value="science" class="dark:bg-[#0D1117]">علمي</option>
+                            <option value="" class="dark:bg-[#0D1117]">الشعبة (علمي/أدبي)</option>
+                            <option value="literary" class="dark:bg-[#0D1117]">أدبي</option>
+                            <option value="scientific" class="dark:bg-[#0D1117]">علمي</option>
+                            <option value="general" class="dark:bg-[#0D1117]">عام</option>
                         </select>
                         <i data-lucide="chevron-down" class="absolute left-0 bottom-2.5 w-4 h-4 text-slate-400 pointer-events-none"></i>
+                        @error('stream')
+                            <div class="bg-rose-500 text-white text-xs px-3 py-1.5 rounded mt-2 text-center w-full shadow-sm">- {{ str_replace('stream', 'الشعبة', $message) }} -</div>
+                        @enderror
                     </div>
                 </div>
 
@@ -190,7 +229,7 @@
                                   py-2 px-0 text-slate-900 dark:text-white transition-colors text-sm"
                            placeholder="example@email.com" />
                     @error('email')
-                        <span class="text-rose-500 text-xs mt-1 block">{{ $message }}</span>
+                        <div class="bg-rose-500 text-white text-xs px-3 py-1.5 rounded mt-2 text-center w-full shadow-sm">- {{ str_replace('email', 'البريد الإلكتروني', $message) }} -</div>
                     @enderror
                 </div>
 
@@ -214,7 +253,7 @@
                             </button>
                         </div>
                         @error('password')
-                            <span class="text-rose-500 text-xs mt-1 block">{{ $message }}</span>
+                            <div class="bg-rose-500 text-white text-xs px-3 py-1.5 rounded mt-2 text-center w-full shadow-sm">- {{ str_replace('password', 'كلمة السر', $message) }} -</div>
                         @enderror
                     </div>
                     <div class="relative" x-data="{ show: false }">
