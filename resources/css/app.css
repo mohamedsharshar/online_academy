@@ -98,12 +98,12 @@
     }
 
     .dark {
-        --bg-base: #080C14; /* Slate 950 */
-        --bg-surface: #0A101A; /* Slate 900 */
-        --bg-elevated: #1e293b; /* Slate 800 */
+        --bg-base: #080C14;
+        --bg-surface: #274452;
+        --bg-elevated: #274452;
         --text-base: var(--color-slate-50);
-        --text-muted: var(--color-slate-400);
-        --border-base: var(--color-slate-800);
+        --text-muted: var(--color-slate-300);
+        --border-base: rgba(255, 255, 255, 0.1);
     }
 
     body {

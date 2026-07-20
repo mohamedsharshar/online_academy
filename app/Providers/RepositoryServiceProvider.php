@@ -13,6 +13,7 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(\App\Repositories\Interfaces\CategoryRepositoryInterface::class, \App\Repositories\CategoryRepository::class);
         $this->app->bind(\App\Repositories\Interfaces\CourseRepositoryInterface::class, \App\Repositories\CourseRepository::class);
         $this->app->bind(\App\Repositories\Interfaces\CourseSectionRepositoryInterface::class, \App\Repositories\CourseSectionRepository::class);
+        $this->app->bind(\App\Repositories\Interfaces\ReportRepositoryInterface::class, \App\Repositories\ReportRepository::class);
     }
 
     public function boot(): void

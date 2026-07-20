@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="rtl" class="scroll-smooth">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="rtl" class="scroll-smooth {{ session('theme', 'light') === 'dark' ? 'dark' : '' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'منصة التعليم') }} - لوحة التحكم</title>
+    {!! SEO::generate() !!}
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body class="font-cairo text-slate-900 bg-slate-50 dark:bg-[#0A0D14] dark:text-slate-100 antialiased" x-data="{ sidebarOpen: false, darkMode: localStorage.getItem('theme') === 'dark' }" :class="{ 'dark': darkMode }">
+<body class="font-cairo text-slate-900 bg-slate-50 dark:bg-[#0A0D14] dark:text-slate-100 antialiased transition-colors duration-300" x-data="{ sidebarOpen: false }">
     
     <div class="min-h-screen flex">
         
@@ -80,10 +80,7 @@
                 
                 <div class="flex items-center gap-4">
                     {{-- Dark Mode Toggle --}}
-                    <button @click="darkMode = !darkMode; localStorage.setItem('theme', darkMode ? 'dark' : 'light')" class="p-2 text-slate-400 hover:text-slate-500 dark:hover:text-slate-300 rounded-lg">
-                        <i data-lucide="moon" class="w-5 h-5" x-show="!darkMode"></i>
-                        <i data-lucide="sun" class="w-5 h-5" x-show="darkMode" style="display: none;"></i>
-                    </button>
+                    <livewire:theme-toggle type="admin" />
 
                     {{-- Profile Dropdown Placeholder --}}
                     <div class="flex items-center gap-3">

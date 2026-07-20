@@ -53,4 +53,14 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
 
     Route::get('/profile', Settings::class)->name('profile.settings');
+
+    // Admin Reports & Analytics
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::get('/analytics', \App\Livewire\Admin\Analytics\Dashboard::class)->name('analytics');
+        Route::get('/reports/students', \App\Livewire\Admin\Reports\StudentReports::class)->name('reports.students');
+        Route::get('/reports/teachers', \App\Livewire\Admin\Reports\TeacherReports::class)->name('reports.teachers');
+        Route::get('/reports/courses', \App\Livewire\Admin\Reports\CourseReports::class)->name('reports.courses');
+        Route::get('/reports/payments', \App\Livewire\Admin\Reports\PaymentReports::class)->name('reports.payments');
+        Route::get('/system/health', \App\Livewire\Admin\SystemHealthDashboard::class)->name('system.health');
+    });
 });
