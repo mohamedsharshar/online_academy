@@ -32,11 +32,11 @@
                 </p>
                 
                 <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                    <a href="{{ route('courses') }}" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-8 py-4 bg-slate-900 text-white font-semibold rounded-xl hover:bg-slate-800:bg-slate-100 dark:bg-[#0D1522] transition-all hover:scale-105 active:scale-95 shadow-xl shadow-slate-900/20 group">
+                    <a href="{{ route('courses') }}" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-8 py-4 bg-slate-900 text-white font-semibold rounded-xl hover:bg-slate-800 dark:hover:bg-slate-100 dark:bg-[#0D1522] transition-all hover:scale-105 active:scale-95 shadow-xl shadow-slate-900/20 group">
                         ابدأ التعلم الآن
                         <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform"></i>
                     </a>
-                    <a href="{{ route('about') }}" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-8 py-4 bg-white dark:bg-[#080C14] text-sahaba-dark dark:text-white font-semibold rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:bg-[#0A101A]:bg-slate-700 transition-all">
+                    <a href="{{ route('about') }}" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-8 py-4 bg-white dark:bg-[#080C14] text-sahaba-dark dark:text-white font-semibold rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-[#0A101A] transition-all">
                         <i data-lucide="play-circle" class="w-5 h-5 text-sky-600"></i>
                         شاهد المقدمة
                     </a>

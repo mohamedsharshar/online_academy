@@ -29,7 +29,7 @@ class Register extends Component
             'parent_phone' => 'required|string|max:20',
             'governorate' => 'required|string|max:100',
             'grade_id' => 'required|exists:grades,id',
-            'stream' => 'required|in:scientific,literary,general',
+            'stream' => 'required|string|in:علمي علوم,علمي رياضه,ادبي,بكالوريا',
             'email' => 'required|email|unique:users',
             'password' => 'required|min:8|confirmed',
         ];

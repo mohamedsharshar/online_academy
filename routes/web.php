@@ -64,3 +64,19 @@ Route::middleware('auth')->group(function () {
         Route::get('/system/health', \App\Livewire\Admin\SystemHealthDashboard::class)->name('system.health');
     });
 });
+
+if (app()->environment('local')) {
+    Route::get('/_dev/ping', function () {
+        $latest = 0;
+        $viewsPath = resource_path('views');
+        if (is_dir($viewsPath)) {
+            $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($viewsPath));
+            foreach ($iterator as $fileinfo) {
+                if ($fileinfo->isFile() && $fileinfo->getExtension() === 'php' && $fileinfo->getMTime() > $latest) {
+                    $latest = $fileinfo->getMTime();
+                }
+            }
+        }
+        return response()->json(['timestamp' => $latest]);
+    });
+}

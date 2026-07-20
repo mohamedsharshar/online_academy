@@ -16,7 +16,7 @@ return new class extends Migration
         });
 
         Schema::table('students', function (Blueprint $table) {
-            $table->enum('stream', ['scientific', 'literary', 'general'])->default('general')->after('grade_id');
+            $table->string('stream')->nullable()->after('grade_id');
         });
     }
 

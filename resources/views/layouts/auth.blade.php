@@ -2,77 +2,191 @@
 <html
     lang="{{ str_replace('_', '-', app()->getLocale()) }}"
     dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}"
-    x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }"
-    x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val))"
-    :class="{ 'dark': darkMode }"
     class="scroll-smooth"
 >
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ config('app.name', 'مسارات') }} – {{ $title ?? 'تسجيل الدخول' }}</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @livewireStyles
-</head>
-<body class="font-sans antialiased bg-white dark:bg-[#0D1117] text-slate-900 dark:text-white
-             flex flex-col min-h-screen transition-colors duration-300">
+    <title>{{ config('app.name', 'مسارات') }} – {{ $title ?? 'تسجيل الدخول / إنشاء حساب' }}</title>
 
-    {{-- ===== Compact Auth Navbar ===== --}}
-    <header class="w-full border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0D1117]/95 backdrop-blur-sm">
-        <div class="max-w-screen-2xl mx-auto px-6 h-16 flex items-center justify-between" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        function applyTheme() {
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            }
+        }
+        applyTheme();
+        document.addEventListener('livewire:navigated', applyTheme);
+    </script>
+    
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-lightBg dark:bg-darkBg text-textColor dark:text-white transition-colors duration-300" style="font-family: 'Almarai', sans-serif; overflow: hidden;">
+
+    <div class="flex flex-col lg:flex-row h-screen w-full relative">
+
+        <header class="absolute top-0 left-0 right-0 z-50 p-6 flex justify-between items-center w-full pointer-events-none">
+            
+            {{-- Links and Toggle --}}
+            <div class="flex items-center gap-4 pointer-events-auto">
+                <div class="bg-white/20 dark:bg-darkSurface/50 backdrop-blur-md rounded-2xl p-1.5 border border-white/30 dark:border-darkBorder flex items-center">
+                    <a href="{{ route('login') }}" wire:navigate class="{{ request()->routeIs('login') ? 'px-6 py-2 rounded-xl text-sm font-bold transition-all bg-white text-primary shadow-sm' : 'px-6 py-2 rounded-xl text-sm font-bold transition-all text-white hover:text-white/80' }}">
+                        تسجيل دخول
+                        <svg class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
+                    </a>
+                    <a href="{{ route('register') }}" wire:navigate class="{{ request()->routeIs('register') ? 'px-6 py-2 rounded-xl text-sm font-bold transition-all bg-white text-primary shadow-sm' : 'px-6 py-2 rounded-xl text-sm font-bold transition-all text-white hover:text-white/80' }}">
+                        حساب جديد
+                        <svg class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                    </a>
+                </div>
+
+                {{-- Dark Mode Toggle using User's SVGs --}}
+                <button onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="relative flex items-center justify-center p-2 rounded-full bg-white/20 dark:bg-darkSurface/50 backdrop-blur-md border border-white/30 dark:border-darkBorder hover:bg-white/30 dark:hover:bg-darkSurface/70 transition-colors">
+                    {{-- Moon Icon (Hidden in dark mode) --}}
+                    <svg width="24" height="24" fill="none" class="flex-none transition duration-500 transform text-white dark:hidden opacity-100 scale-100">
+                        <path d="M18 15.63c-.977.52-1.945.481-3.13.481A6.981 6.981 0 0 1 7.89 9.13c0-1.185-.04-2.153.481-3.13C6.166 7.174 5 9.347 5 12.018A6.981 6.981 0 0 0 11.982 19c2.67 0 4.844-1.166 6.018-3.37ZM16 5c0 2.08-.96 4-3 4 2.04 0 3 .92 3 3 0-2.08.96-3 3-3-2.04 0-3-1.92-3-4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+
+                    {{-- Sun Icon (Hidden in light mode) --}}
+                    <svg width="24" height="24" fill="none" class="flex-none transition duration-500 transform text-yellow-300 hidden dark:block opacity-100 scale-100">
+                        <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M12 4v1M18 6l-1 1M20 12h-1M18 18l-1-1M12 19v1M7 17l-1 1M5 12H4M7 7 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+            </div>
 
             {{-- Logo --}}
-            <a href="{{ route('home') }}" class="flex items-center gap-2 group flex-shrink-0">
-                <div class="w-8 h-8 bg-sahaba-light dark:bg-sahaba-dark text-sahaba-dark dark:text-white rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-                </div>
-                <span class="font-black text-lg text-sahaba-dark dark:text-white tracking-tight">مسارات</span>
+            <a href="{{ route('home') }}" class="flex items-center gap-2 pointer-events-auto cursor-pointer">
+                <span class="text-2xl font-black text-textColor dark:text-white tracking-tight drop-shadow-sm">مسارات</span>
+                <svg class="w-8 h-8 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19l8-8 3 3 5-5"></path>
+                    <circle cx="4" cy="19" r="2" fill="currentColor"></circle>
+                    <circle cx="20" cy="9" r="2" fill="currentColor"></circle>
+                    <circle cx="12" cy="11" r="2" fill="currentColor"></circle>
+                </svg>
             </a>
+        </header>
 
-            {{-- Actions --}}
-            <div class="flex items-center gap-3">
-                {{-- Dark Mode Pill Toggle --}}
-                <button @click="darkMode = !darkMode"
-                        class="flex items-center gap-1 p-1 rounded-full border border-slate-200 dark:border-slate-700
-                               bg-slate-100 dark:bg-slate-800 hover:border-sky-400 transition-all duration-200"
-                        aria-label="Toggle Theme">
-                    <span class="flex items-center justify-center w-6 h-6 rounded-full transition-all duration-200"
-                          :class="darkMode ? 'text-slate-500' : 'bg-white text-amber-500 shadow-sm'">
-                        <i data-lucide="sun" class="w-3.5 h-3.5"></i>
-                    </span>
-                    <span class="flex items-center justify-center w-6 h-6 rounded-full transition-all duration-200"
-                          :class="darkMode ? 'bg-slate-600 text-sky-300 shadow-sm' : 'text-slate-400'">
-                        <i data-lucide="moon" class="w-3.5 h-3.5"></i>
-                    </span>
-                </button>
-
-                {{-- Login / Register buttons --}}
-                <a href="{{ route('login') }}"
-                   class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl
-                          border border-sahaba-dark dark:border-sky-500 text-sahaba-dark dark:text-sky-400
-                          hover:bg-sahaba-dark hover:text-white dark:hover:bg-sky-500 dark:hover:text-white
-                          transition-all duration-200">
-                    <i data-lucide="log-in" class="w-4 h-4"></i>
-                    تسجيل دخول
-                </a>
-                <a href="{{ route('register') }}"
-                   class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl
-                          bg-sahaba-dark dark:bg-sky-600 text-white
-                          hover:bg-[#1f4a5a] dark:hover:bg-sky-700
-                          transition-all duration-200 shadow-sm">
-                    <i data-lucide="user-plus" class="w-4 h-4"></i>
-                    حساب جديد
-                </a>
+        <div class="hidden lg:flex w-1/2 relative overflow-hidden"
+             style="background: linear-gradient(160deg, #4CC9D4 0%, #29A9B8 40%, #1A8FA0 100%);">
+    
+            {{-- Floating educational icons --}}
+            {{-- Top-left: Video --}}
+            <div class="absolute top-10 left-8 z-10 animate-bounce"
+                 style="animation-duration: 3s; animation-delay: 0s;">
+                <div class="w-11 h-11 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl
+                            flex items-center justify-center shadow-lg">
+                    <i data-lucide="video" class="w-5 h-5 text-white"></i>
+                </div>
+            </div>
+    
+            {{-- Top-right: Star --}}
+            <div class="absolute top-14 right-10 z-10 animate-bounce"
+                 style="animation-duration: 2.5s; animation-delay: 0.5s;">
+                <div class="w-10 h-10 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl
+                            flex items-center justify-center shadow-lg">
+                    <i data-lucide="star" class="w-5 h-5 text-amber-300"></i>
+                </div>
+            </div>
+    
+            {{-- Middle-left: Zap --}}
+            <div class="absolute top-1/3 left-6 z-10 animate-bounce"
+                 style="animation-duration: 3.8s; animation-delay: 0.9s;">
+                <div class="w-10 h-10 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl
+                            flex items-center justify-center shadow-lg">
+                    <i data-lucide="zap" class="w-4 h-4 text-yellow-200"></i>
+                </div>
+            </div>
+    
+            {{-- Middle-right: Target --}}
+            <div class="absolute top-2/5 right-8 z-10 animate-bounce"
+                 style="animation-duration: 4s; animation-delay: 1.2s;">
+                <div class="w-10 h-10 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl
+                            flex items-center justify-center shadow-lg">
+                    <i data-lucide="target" class="w-5 h-5 text-white"></i>
+                </div>
+            </div>
+    
+            {{-- Lower-left: Book --}}
+            <div class="absolute bottom-52 left-8 z-10 animate-bounce"
+                 style="animation-duration: 3.2s; animation-delay: 0.7s;">
+                <div class="w-10 h-10 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl
+                            flex items-center justify-center shadow-lg">
+                    <i data-lucide="book-open" class="w-4 h-4 text-white"></i>
+                </div>
+            </div>
+    
+            {{-- Lower-right: Trophy --}}
+            <div class="absolute bottom-60 right-6 z-10 animate-bounce"
+                 style="animation-duration: 2.8s; animation-delay: 1.6s;">
+                <div class="w-11 h-11 bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl
+                            flex items-center justify-center shadow-lg">
+                    <i data-lucide="trophy" class="w-5 h-5 text-yellow-300"></i>
+                </div>
+            </div>
+    
+            {{-- Big title --}}
+            <div class="absolute top-24 right-0 left-0 text-center z-10 px-6">
+                <h1 class="font-black text-white leading-tight"
+                    style="font-size: clamp(2.2rem, 4.5vw, 4rem); text-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+                    {{ request()->routeIs('login') ? 'تسجيل الدخول' : 'إنشاء حساب' }}
+                </h1>
+            </div>
+    
+            {{-- Student image --}}
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full flex justify-center">
+                <img src="{{ asset('images/student-hero.png') }}"
+                     alt="طالب"
+                     class="object-contain object-bottom select-none"
+                     style="height: 85%; max-height: 560px;
+                            filter: drop-shadow(-4px 0 20px rgba(0,100,140,0.4));" />
             </div>
         </div>
-    </header>
 
-    {{-- ===== Page Content ===== --}}
-    <main class="flex-1 flex">
-        {{ $slot }}
-    </main>
+        <div class="w-full lg:w-1/2 h-full relative overflow-hidden bg-lightBg dark:bg-darkBg">
+            <div class="bg-pattern"></div>
+            <div class="h-full w-full overflow-y-auto form-scrollbar px-6 sm:px-12 lg:px-20 relative z-10 flex flex-col">
+                <div class="shrink-0 h-28 lg:h-32 w-full"></div>
+                <div class="my-auto w-full pb-12">
+                    {{ $slot }}
+                </div>
+            </div>
+        </div>
+    </div>
 
-    @livewireScripts
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
+    <script>
+        function toggleTheme() {
+            const htmlElement = document.documentElement;
+            htmlElement.classList.toggle('dark');
+            htmlElement.classList.toggle('light');
+            localStorage.setItem('theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        // Synchronize dark mode across multiple open tabs
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'theme') {
+                const isDark = e.newValue === 'dark';
+                document.documentElement.classList.toggle('dark', isDark);
+                document.documentElement.classList.toggle('light', !isDark);
+            }
+        });
+    </script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
 </body>
 </html>

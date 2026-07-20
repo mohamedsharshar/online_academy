@@ -1,153 +1,99 @@
-<header x-data="{ mobileOpen: false }" class="sticky top-0 z-50 w-full backdrop-blur-xl bg-white/90 dark:bg-[#080C14]/90 border-b border-slate-200 dark:border-slate-800 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-16">
-
-            {{-- ===== Logo ===== --}}
-            <div class="flex-shrink-0 flex items-center">
-                <a href="{{ route('home') }}" class="flex items-center gap-2 group">
-                    <div class="bg-sahaba-light text-sahaba-dark dark:text-white font-bold hover:bg-sahaba-dark hover:text-white transition-all duration-300 p-2 rounded-xl group-hover:scale-105">
-                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
-                    </div>
-                    <span class="font-bold text-xl tracking-tight text-sahaba-dark dark:text-white">مسارات</span>
+    <!-- Navigation -->
+    <nav class="w-full py-3 sm:pt-6 sm:pb-4 z-50 sticky top-0 bg-lightBg/80 dark:bg-darkBg/80 backdrop-blur-md transition-colors duration-300">
+        <div class="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            
+            <!-- Right Side: Logo & Menu Links -->
+            <div class="flex items-center gap-6 lg:gap-10">
+                <!-- Logo -->
+                <a href="{{ route('home') }}" class="flex items-center gap-2 cursor-pointer shrink-0">
+                    <svg class="w-7 h-7 sm:w-8 sm:h-8 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19l8-8 3 3 5-5"></path>
+                        <circle cx="4" cy="19" r="2" fill="currentColor"></circle>
+                        <circle cx="20" cy="9" r="2" fill="currentColor"></circle>
+                        <circle cx="12" cy="11" r="2" fill="currentColor"></circle>
+                    </svg>
+                    <span class="text-2xl sm:text-3xl font-extrabold tracking-tight">مسارات</span>
                 </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-6 font-bold text-sm">
+                    <a href="{{ route('home') }}" class="text-primary hover:text-primaryHover transition-colors">الرئيسية</a>
+                    <a href="{{ route('courses') }}" class="text-slate-500 dark:text-slate-300 hover:text-primary transition-colors">الكورسات</a>
+                    <a href="{{ route('teachers') }}" class="text-slate-500 dark:text-slate-300 hover:text-primary transition-colors">المدرسين</a>
+                    <a href="#" class="text-slate-500 dark:text-slate-300 hover:text-primary transition-colors">المراجعات النهائية</a>
+                </div>
             </div>
 
-            {{-- ===== Desktop Navigation ===== --}}
-            <nav class="hidden md:flex items-center gap-6 rtl:flex-row-reverse" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
-                <a href="{{ route('home') }}"
-                   class="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 font-medium transition-colors text-sm">
-                    الرئيسية
-                </a>
+            <!-- Left Side: Theme & Auth Buttons -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="relative flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all overflow-hidden text-slate-600 dark:text-slate-300 group">
+                    {{-- Moon Icon (Visible in Light Mode) --}}
+                    <svg width="22" height="22" fill="none" class="absolute transition-all duration-500 transform text-slate-600 opacity-100 scale-100 group-hover:rotate-12 dark:opacity-0 dark:-rotate-90 dark:scale-50">
+                        <path d="M18 15.63c-.977.52-1.945.481-3.13.481A6.981 6.981 0 0 1 7.89 9.13c0-1.185-.04-2.153.481-3.13C6.166 7.174 5 9.347 5 12.018A6.981 6.981 0 0 0 11.982 19c2.67 0 4.844-1.166 6.018-3.37ZM16 5c0 2.08-.96 4-3 4 2.04 0 3 .92 3 3 0-2.08.96-3 3-3-2.04 0-3-1.92-3-4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
 
-                <a href="{{ route('about') }}"
-                   class="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 font-medium transition-colors text-sm">
-                    من نحن
-                </a>
-
-                {{-- Courses Mega Menu --}}
-                <div class="relative group">
-                    <button class="flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 font-medium transition-colors text-sm">
-                        الكورسات
-                        <i data-lucide="chevron-down" class="w-4 h-4 group-hover:rotate-180 transition-transform duration-300"></i>
-                    </button>
-
-                    {{-- Mega Dropdown --}}
-                    <div class="absolute top-full ltr:left-1/2 rtl:right-1/2 ltr:-translate-x-1/2 rtl:translate-x-1/2 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 w-[560px]">
-                        <div class="bg-white dark:bg-[#0D1424] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-6 grid grid-cols-2 gap-6 relative overflow-hidden">
-                            {{-- Background Accent --}}
-                            <div class="absolute top-0 right-0 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-
-                            <div class="relative z-10">
-                                <h3 class="text-xs font-semibold text-sahaba-dark dark:text-white mb-4 uppercase tracking-wider">أهم التصنيفات</h3>
-                                <ul class="space-y-3">
-                                    {{-- Categories populated dynamically --}}
-                                </ul>
-                            </div>
-
-                            <div class="relative z-10 bg-slate-50 dark:bg-[#0A101A] rounded-xl p-4 border border-slate-100 dark:border-slate-800 flex flex-col justify-center items-center text-center">
-                                <i data-lucide="star" class="w-8 h-8 text-amber-500 mb-2"></i>
-                                <h4 class="font-bold text-sahaba-dark dark:text-white">الاشتراك المميز</h4>
-                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-3">افتح جميع الكورسات باشتراك سنوي.</p>
-                                <x-ui.button href="{{ route('pricing') }}" size="sm" class="w-full justify-center">الأسعار</x-ui.button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="{{ route('teachers') }}"
-                   class="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 font-medium transition-colors text-sm">
-                    المعلمين
-                </a>
-            </nav>
-
-            {{-- ===== Desktop Actions ===== --}}
-            <div class="hidden md:flex items-center gap-3" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
-
-                {{-- Utility Icons --}}
-                <div class="flex items-center gap-2 pe-3 me-1 border-e border-slate-200 dark:border-slate-800">
-                    <button class="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
-                            aria-label="Search">
-                        <i data-lucide="search" class="w-5 h-5"></i>
-                    </button>
-
-                    {{-- Pill Dark Mode Toggle (sahaba-edu style) via Livewire --}}
-                    <livewire:theme-toggle type="marketing" />
-
-                    <button class="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors font-medium text-xs px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
-                            aria-label="Language">
-                        AR
-                    </button>
-                </div>
-
-                {{-- Auth Buttons --}}
-                @auth
-                    <a href="{{ route('dashboard') }}"
-                       class="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 font-medium transition-colors text-sm px-3 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-                        لوحة التحكم
-                    </a>
-                @else
-                    <a href="{{ route('login') }}"
-                       class="text-slate-600 dark:text-slate-400 hover:text-sahaba-dark dark:hover:text-sahaba-light font-medium transition-colors text-sm px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">
-                        تسجيل الدخول
-                    </a>
-                    <x-ui.button href="{{ route('register') }}">حساب جديد</x-ui.button>
-                @endauth
-            </div>
-
-            {{-- ===== Mobile Menu Button ===== --}}
-            <div class="md:hidden flex items-center">
-                <button @click="mobileOpen = !mobileOpen"
-                        class="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none"
-                        aria-label="Toggle Mobile Menu">
-                    <i data-lucide="menu" class="w-6 h-6" x-show="!mobileOpen"></i>
-                    <i data-lucide="x"    class="w-6 h-6" x-show="mobileOpen" style="display:none;"></i>
+                    {{-- Sun Icon (Visible in Dark Mode) --}}
+                    <svg width="22" height="22" fill="none" class="absolute transition-all duration-500 transform text-yellow-400 opacity-0 scale-50 rotate-90 dark:opacity-100 dark:scale-100 dark:rotate-0 group-hover:rotate-45">
+                        <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M12 4v1M18 6l-1 1M20 12h-1M18 18l-1-1M12 19v1M7 17l-1 1M5 12H4M7 7 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
                 </button>
+
+                <!-- Desktop Auth Buttons -->
+                <div class="hidden lg:flex items-center gap-3">
+                    @auth
+                        <a href="{{ route('dashboard') }}" class="flex items-center gap-2 border-2 border-primary text-primary hover:bg-primary/10 font-bold py-2.5 px-6 rounded-xl transition-all">
+                            لوحة التحكم
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}" class="flex items-center gap-2 border-2 border-primary text-primary hover:bg-primary/10 font-bold py-2 px-5 rounded-xl transition-all text-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
+                            سجل دخولك
+                        </a>
+                        <a href="{{ route('register') }}" class="flex items-center gap-2 bg-primary text-white hover:bg-primaryHover font-bold py-2 px-5 rounded-xl transition-all shadow-lg shadow-primary/30 text-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                            أنشئ حسابك
+                        </a>
+                    @endauth
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div x-data="{ open: false }" class="lg:hidden relative">
+                    <button @click="open = !open" class="text-textColor dark:text-white p-1">
+                        <svg x-show="!open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                        <svg x-show="open" x-cloak class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+
+                    <!-- Mobile Menu Dropdown -->
+                    <div x-show="open" 
+                         @click.away="open = false" 
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 -translate-y-2"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 translate-y-0"
+                         x-transition:leave-end="opacity-0 -translate-y-2"
+                         class="absolute top-14 left-0 right-auto sm:right-0 sm:left-auto bg-white dark:bg-darkSurface shadow-2xl rounded-2xl p-6 w-72 flex flex-col gap-1 z-50 border border-slate-100 dark:border-slate-800">
+                        
+                        <!-- Nav Links -->
+                        <a href="{{ route('home') }}" class="font-bold text-primary py-2.5 px-3 rounded-xl bg-primary/5">الرئيسية</a>
+                        <a href="{{ route('courses') }}" class="font-bold text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5 py-2.5 px-3 rounded-xl transition-colors">الكورسات</a>
+                        <a href="{{ route('teachers') }}" class="font-bold text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5 py-2.5 px-3 rounded-xl transition-colors">المدرسين</a>
+                        <a href="#" class="font-bold text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5 py-2.5 px-3 rounded-xl transition-colors">المراجعات النهائية</a>
+                        
+                        <hr class="my-3 border-slate-100 dark:border-slate-800">
+                        
+                        <!-- Auth Buttons in Mobile -->
+                        @auth
+                            <a href="{{ route('dashboard') }}" class="text-center font-bold bg-primary text-white py-2.5 px-5 rounded-xl">لوحة التحكم</a>
+                        @else
+                            <a href="{{ route('login') }}" class="text-center font-bold border-2 border-primary text-primary py-2.5 px-5 rounded-xl">سجل دخولك</a>
+                            <a href="{{ route('register') }}" class="text-center font-bold bg-primary text-white py-2.5 px-5 rounded-xl mt-2">أنشئ حسابك</a>
+                        @endauth
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-
-    {{-- ===== Mobile Menu ===== --}}
-    <div x-show="mobileOpen"
-         x-transition:enter="transition ease-out duration-200"
-         x-transition:enter-start="opacity-0 -translate-y-2"
-         x-transition:enter-end="opacity-100 translate-y-0"
-         x-transition:leave="transition ease-in duration-150"
-         x-transition:leave-start="opacity-100 translate-y-0"
-         x-transition:leave-end="opacity-0 -translate-y-2"
-         class="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#080C14]"
-         style="display:none;">
-        <div class="px-4 py-4 space-y-1" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
-            <a href="{{ route('home') }}"
-               class="block px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl font-medium transition-colors text-sm">
-                الرئيسية
-            </a>
-            <a href="{{ route('about') }}"
-               class="block px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl font-medium transition-colors text-sm">
-                من نحن
-            </a>
-            <a href="#"
-               class="block px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl font-medium transition-colors text-sm">
-                الكورسات
-            </a>
-            <a href="{{ route('teachers') }}"
-               class="block px-4 py-2.5 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl font-medium transition-colors text-sm">
-                المعلمين
-            </a>
-
-            <div class="pt-3 mt-3 border-t border-slate-200 dark:border-slate-800 flex items-center gap-3">
-                @auth
-                    <a href="{{ route('dashboard') }}" class="flex-1 text-center px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                        لوحة التحكم
-                    </a>
-                @else
-                    <a href="{{ route('login') }}" class="flex-1 text-center px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                        تسجيل الدخول
-                    </a>
-                    <a href="{{ route('register') }}" class="flex-1 text-center px-4 py-2.5 text-sm font-medium text-white bg-sky-600 hover:bg-sky-700 rounded-xl transition-colors">
-                        حساب جديد
-                    </a>
-                @endauth
-            </div>
-        </div>
-    </div>
-</header>
+    </nav>

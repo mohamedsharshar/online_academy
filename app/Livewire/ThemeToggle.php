@@ -15,17 +15,9 @@ class ThemeToggle extends Component
         $this->isDark = session('theme', 'light') === 'dark';
     }
 
-    public function toggle()
+    public function updatedIsDark($value)
     {
-        $this->isDark = !$this->isDark;
-        session(['theme' => $this->isDark ? 'dark' : 'light']);
-        
-        // Apply the class directly to the HTML document without requiring extra inline scripts
-        if ($this->isDark) {
-            $this->js("document.documentElement.classList.add('dark'); if(typeof lucide !== 'undefined') { setTimeout(() => lucide.createIcons(), 10); }");
-        } else {
-            $this->js("document.documentElement.classList.remove('dark'); if(typeof lucide !== 'undefined') { setTimeout(() => lucide.createIcons(), 10); }");
-        }
+        session(['theme' => $value ? 'dark' : 'light']);
     }
 
     public function render()

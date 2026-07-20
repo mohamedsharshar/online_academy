@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind v4 Dark Mode Test</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-sahaba-dark: #2A6074;
+        }
+        @custom-variant dark (&:is(.dark *));
+    </style>
+</head>
+<body class="bg-white dark:bg-black text-black dark:text-white flex items-center justify-center h-screen">
+    <h1 class="text-4xl font-bold">Dark mode is <span class="hidden dark:inline">ON</span><span class="dark:hidden">OFF</span>!</h1>
+    
+    <button onclick="document.documentElement.classList.toggle('dark')" class="ml-4 p-2 bg-blue-500 text-white rounded">Toggle</button>
+</body>
+</html>
