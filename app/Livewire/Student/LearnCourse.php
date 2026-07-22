@@ -38,6 +38,14 @@ class LearnCourse extends Component
         }
     }
 
+    public function setActiveLesson($lessonId)
+    {
+        $lesson = Lesson::with('video')->find($lessonId);
+        if ($lesson && $lesson->course_id === $this->course->id) {
+            $this->activeLesson = $lesson;
+        }
+    }
+
     public function markAsCompleted(Lesson $lesson)
     {
         $student = auth()->user()->student;

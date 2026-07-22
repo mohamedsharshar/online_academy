@@ -12,9 +12,9 @@
         </div>
 
         <div class="flex items-center gap-2 bg-white dark:bg-[#131E32] p-1.5 rounded-2xl border border-gray-100 dark:border-slate-800 shadow-sm">
-            <button type="button" wire:click="$set('filter', 'all')" class="px-6 py-2 rounded-xl text-sm font-bold transition-all {{ $filter === 'all' ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800' }}">الكل</button>
-            <button type="button" wire:click="$set('filter', 'active')" class="px-6 py-2 rounded-xl text-sm font-bold transition-all {{ $filter === 'active' ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800' }}">قيد الدراسة</button>
-            <button type="button" wire:click="$set('filter', 'completed')" class="px-6 py-2 rounded-xl text-sm font-bold transition-all {{ $filter === 'completed' ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800' }}">المكتملة</button>
+            <a href="{{ route('student.my-courses', ['filter' => 'all']) }}" wire:click.prevent="$set('filter', 'all')" class="px-6 py-2 rounded-xl text-sm font-bold transition-all {{ $filter === 'all' ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800' }}">الكل</a>
+            <a href="{{ route('student.my-courses', ['filter' => 'active']) }}" wire:click.prevent="$set('filter', 'active')" class="px-6 py-2 rounded-xl text-sm font-bold transition-all {{ $filter === 'active' ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800' }}">قيد الدراسة</a>
+            <a href="{{ route('student.my-courses', ['filter' => 'completed']) }}" wire:click.prevent="$set('filter', 'completed')" class="px-6 py-2 rounded-xl text-sm font-bold transition-all {{ $filter === 'completed' ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800' }}">المكتملة</a>
         </div>
     </div>
 
@@ -25,7 +25,7 @@
                 <!-- Thumbnail -->
                 <div class="h-48 bg-slate-200 dark:bg-slate-700 relative overflow-hidden shrink-0">
                     <img src="{{ $enrollment->course->thumbnail ? asset('storage/'.$enrollment->course->thumbnail) : 'https://placehold.co/600x400/1e293b/ffffff?text=Course+Cover' }}" alt="{{ $enrollment->course->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    
+
                     @if($enrollment->status === 'completed')
                         <div class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5">
                             <i class="fa-solid fa-check-circle"></i> مكتمل

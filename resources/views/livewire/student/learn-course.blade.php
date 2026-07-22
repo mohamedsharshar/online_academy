@@ -144,7 +144,7 @@
                 </button>
             </div>
             
-            <div class="flex-1 overflow-y-auto no-scrollbar">
+            <div class="flex-1 overflow-y-auto form-scrollbar">
                 @foreach($sections as $section)
                     <div x-data="{ expanded: true }" class="border-b border-gray-100 dark:border-darkBorder/50 last:border-0">
                         <button @click="expanded = !expanded" class="w-full flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/20 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors text-right">
@@ -162,7 +162,7 @@
                                         $isActive = $activeLesson && $activeLesson->id === $lesson->id;
                                         $isCompleted = in_array($lesson->id, $completedLessonIds);
                                     @endphp
-                                    <a href="#" wire:click.prevent="$set('activeLesson', {{ $lesson->id }})" class="flex items-start gap-3 py-3 px-4 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/40 relative {{ $isActive ? 'bg-primary/5 dark:bg-primary/10 before:absolute before:right-0 before:top-0 before:bottom-0 before:w-1 before:bg-primary' : '' }}">
+                                    <a href="#" wire:click.prevent="setActiveLesson({{ $lesson->id }})" class="flex items-start gap-3 py-3 px-4 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/40 relative {{ $isActive ? 'bg-primary/5 dark:bg-primary/10 before:absolute before:right-0 before:top-0 before:bottom-0 before:w-1 before:bg-primary' : '' }}">
                                         
                                         <!-- Status Icon -->
                                         <div class="shrink-0 mt-0.5">

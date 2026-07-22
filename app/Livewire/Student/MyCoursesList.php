@@ -4,16 +4,25 @@ namespace App\Livewire\Student;
 
 use Livewire\Component;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Url;
 
 #[Layout('layouts.student')]
 class MyCoursesList extends Component
 {
+    #[Url(as: 'filter')]
     public $filter = 'all'; // all, active, completed
+
+    public function mount(): void
+    {
+        if (! in_array($this->filter, ['all', 'active', 'completed'], true)) {
+            $this->filter = 'all';
+        }
+    }
 
     public function render()
     {
         $student = auth()->user()->student;
-        
+
         $query = $student->enrollments()->with(['course.subject']);
 
         if ($this->filter === 'active') {
