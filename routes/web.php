@@ -78,6 +78,9 @@ Route::middleware('auth')->group(function () {
             
             return view('student.dashboard', compact('completedCoursesCount', 'walletBalance', 'points', 'activeEnrollment'));
         })->name('dashboard');
+
+        Route::get('/my-courses', \App\Livewire\Student\MyCoursesList::class)->name('my-courses');
+        Route::get('/course/{course:slug}/learn/{lesson:slug?}', \App\Livewire\Student\LearnCourse::class)->name('course.learn');
     });
 
     Route::prefix('teacher')->name('teacher.')->middleware('teacher')->group(function () {

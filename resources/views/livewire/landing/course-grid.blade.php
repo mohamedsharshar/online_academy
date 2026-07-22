@@ -64,7 +64,7 @@
     <!-- Course Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         @forelse($courses as $course)
-        <div class="bg-white dark:bg-darkSurface rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 overflow-hidden group flex flex-col">
+        <div class="relative bg-white dark:bg-darkSurface rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 overflow-hidden group flex flex-col">
             <div class="relative h-52 bg-slate-200 dark:bg-slate-800 overflow-hidden">
                 <img src="{{ $course->thumbnail ?? 'https://placehold.co/600x400/1e293b/ffffff?text='.urlencode($course->title) }}" alt="{{ $course->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
                 @if($course->is_featured)

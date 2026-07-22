@@ -31,4 +31,9 @@ class Lesson extends Model
     {
         return $this->belongsTo(CourseSection::class);
     }
+
+    public function video()
+    {
+        return $this->hasOne(Video::class);
+    }
 }

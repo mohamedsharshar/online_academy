@@ -2,16 +2,27 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Grade;
 
 class GradeSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        $grades = [
+            'الصف الأول الإعدادي', 'الصف الثاني الإعدادي', 'الصف الثالث الإعدادي',
+            'الصف الأول الثانوي', 'الصف الثاني الثانوي', 'الصف الثالث الثانوي'
+        ];
+        
+        foreach($grades as $index => $grade) {
+            Grade::firstOrCreate(
+                ['name' => $grade],
+                [
+                    'description' => $grade,
+                    'slug' => 'grade-'.($index+1),
+                    'status' => 'active'
+                ]
+            );
+        }
     }
 }

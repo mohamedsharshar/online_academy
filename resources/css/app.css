@@ -21,6 +21,8 @@
     --color-primaryDark: #3A9CAA;
     --color-darkBg: #080C14;
     --color-darkCard: #131E32;
+    --color-darkSurface: #1A273C;
+    --color-darkBorder: rgba(255, 255, 255, 0.1);
     --color-primaryHover: #3A9CAA;
     --color-secondaryBtn: #1A3644;
     --color-accentOrange: #F59E0B;

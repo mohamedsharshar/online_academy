@@ -16,7 +16,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
     
     <!-- Scripts -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
@@ -84,16 +83,8 @@
         }
     </style>
 
-    <!-- Theme Initialization Script (Prevents FOUC) -->
-    <script>
-        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches) || document.documentElement.classList.contains('dark')) {
-            document.documentElement.classList.add('dark');
-            document.documentElement.classList.remove('light');
-        } else {
-            document.documentElement.classList.add('light');
-            document.documentElement.classList.remove('dark');
-        }
-    </script>
+
+    @livewireStyles
 </head>
 <body class="bg-gray-50 dark:bg-[#080C14] text-slate-800 dark:text-slate-200 transition-colors duration-300 overflow-hidden" 
       x-data="{ 
@@ -143,28 +134,74 @@
             </div>
 
             <!-- Navigation Links -->
-            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
-                <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white font-bold shadow-md shadow-primary/20 transition-all">
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1.5 custom-scrollbar">
+                
+                <!-- التعلم -->
+                <div class="px-4 pb-2 pt-2">
+                    <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">التعلم</p>
+                </div>
+                
+                <a href="{{ route('student.dashboard') }}" class="{{ request()->routeIs('student.dashboard') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
                     <i class="fa-solid fa-chart-pie w-5 text-center"></i>
                     <span>الرئيسية</span>
                 </a>
-                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                
+                <a href="{{ route('student.my-courses') }}" class="{{ request()->routeIs('student.my-courses') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
                     <i class="fa-solid fa-play-circle w-5 text-center"></i>
                     <span>كورساتي</span>
                 </a>
-                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                    <i class="fa-solid fa-video w-5 text-center"></i>
+                    <span>حصص البث المباشر</span>
+                </a>
+                
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
                     <i class="fa-solid fa-file-pen w-5 text-center"></i>
                     <span>الامتحانات والواجبات</span>
                 </a>
-                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
                     <i class="fa-solid fa-certificate w-5 text-center"></i>
                     <span>شهاداتي</span>
                 </a>
-                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+
+                <!-- المالية والمشتريات -->
+                <div class="px-4 pb-2 pt-4 border-t border-gray-100 dark:border-slate-800 mt-2">
+                    <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">المالية والمشتريات</p>
+                </div>
+
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
                     <i class="fa-solid fa-wallet w-5 text-center"></i>
                     <span>المحفظة المالية</span>
                 </a>
-                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                    <i class="fa-solid fa-barcode w-5 text-center"></i>
+                    <span>شحن الأكواد</span>
+                </a>
+                
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                    <i class="fa-solid fa-cart-shopping w-5 text-center"></i>
+                    <span>مشترياتي</span>
+                </a>
+
+                <!-- الحساب والدعم -->
+                <div class="px-4 pb-2 pt-4 border-t border-gray-100 dark:border-slate-800 mt-2">
+                    <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">الحساب والدعم</p>
+                </div>
+
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                    <i class="fa-solid fa-heart w-5 text-center"></i>
+                    <span>المفضلة</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                    <i class="fa-solid fa-headset w-5 text-center"></i>
+                    <span>الدعم الفني</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
                     <i class="fa-solid fa-gear w-5 text-center"></i>
                     <span>الإعدادات</span>
                 </a>
@@ -331,7 +368,11 @@
 
             <!-- Scrollable Content -->
             <div class="flex-1 overflow-y-auto p-4 md:p-8 scroll-smooth">
-                @yield('content')
+                @isset($slot)
+                    {{ $slot }}
+                @else
+                    @yield('content')
+                @endif
             </div>
 
         </main>
@@ -340,5 +381,6 @@
     <style>
         [x-cloak] { display: none !important; }
     </style>
+    @livewireScripts
 </body>
 </html>

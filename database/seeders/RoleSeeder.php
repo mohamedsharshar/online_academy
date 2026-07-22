@@ -23,21 +23,5 @@ class RoleSeeder extends Seeder
                 'guard_name' => 'web',
             ]);
         }
-
-        // Create and assign the default super-admin user
-        $superAdmin = User::firstOrCreate(
-            ['email' => 'admin@admin.com'],
-            [
-                'name' => 'Super Admin',
-                'password' => bcrypt('password'),
-                'uuid' => (string) Str::uuid(),
-                'status' => 'active',
-                'email_verified_at' => now(),
-            ]
-        );
-
-        if (! $superAdmin->hasRole(Roles::SUPER_ADMIN->value)) {
-            $superAdmin->assignRole(Roles::SUPER_ADMIN->value);
-        }
     }
 }
