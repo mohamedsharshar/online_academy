@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="rtl" class="{{ session('theme', 'light') }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="rtl" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +14,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+    @include('partials.theme-sync')
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -86,24 +88,16 @@
 
     @livewireStyles
 </head>
-<body class="bg-gray-50 dark:bg-[#080C14] text-slate-800 dark:text-slate-200 transition-colors duration-300 overflow-hidden">
+<body class="bg-gray-50 dark:bg-darkBg text-slate-800 dark:text-slate-200 transition-colors duration-300 overflow-hidden">
     <!-- Alpine Wrapper -->
     <div x-data="{
           sidebarOpen: false,
           isDark: document.documentElement.classList.contains('dark'),
           toggleTheme() {
-              this.isDark = !this.isDark;
-              if(this.isDark) {
-                  document.documentElement.classList.add('dark');
-                  document.documentElement.classList.remove('light');
-                  localStorage.setItem('theme', 'dark');
-              } else {
-                  document.documentElement.classList.remove('dark');
-                  document.documentElement.classList.add('light');
-                  localStorage.setItem('theme', 'light');
-              }
+              window.toggleTheme();
+              this.isDark = document.documentElement.classList.contains('dark');
           }
-      }" class="h-full w-full relative">
+      }" @theme-changed.window="isDark = $event.detail.isDark" class="h-full w-full relative">
 
     <!-- Decorative dot-grid background pattern -->
     <div class="student-bg-pattern"></div>
@@ -119,7 +113,7 @@
 
         <!-- Sidebar Navigation -->
         <aside :class="sidebarOpen ? 'translate-x-0' : 'translate-x-full md:translate-x-0'"
-               class="fixed md:relative w-64 bg-white dark:bg-[#131E32] border-l border-gray-200 dark:border-slate-800 flex flex-col h-full z-30 transition-transform duration-300">
+               class="fixed md:relative w-64 bg-white dark:bg-darkCard border-l border-gray-200 dark:border-slate-800 flex flex-col h-full z-30 transition-transform duration-300">
 
             <!-- Logo -->
             <div class="h-20 flex items-center justify-center border-b border-gray-100 dark:border-slate-800 px-6 shrink-0">
@@ -224,7 +218,7 @@
         <main class="flex-1 flex flex-col h-screen overflow-hidden relative z-10 w-full">
 
             <!-- Header -->
-            <header class="h-20 bg-white/80 dark:bg-[#131E32]/80 backdrop-blur-md border-b border-gray-200 dark:border-slate-800 flex items-center justify-between px-4 md:px-8 z-10 shrink-0">
+            <header class="h-20 bg-white/80 dark:bg-darkCard/80 backdrop-blur-md border-b border-gray-200 dark:border-slate-800 flex items-center justify-between px-4 md:px-8 z-10 shrink-0">
 
                 <!-- Right Side (Greeting & Mobile Toggle) -->
                 <div class="flex items-center gap-4">

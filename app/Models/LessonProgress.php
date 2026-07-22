@@ -9,6 +9,8 @@ class LessonProgress extends Model
 {
     use HasFactory;
 
+    protected $table = 'lesson_progress';
+
     protected $fillable = [
         'student_id', 'lesson_id', 'completed', 'watch_time', 'last_position',
         'completion_percentage', 'started_at', 'completed_at'

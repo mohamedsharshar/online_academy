@@ -1,17 +1,8 @@
 <div x-data="{ isDark: @entangle('isDark').live }"
-    @storage.window="if ($event.key === 'theme') { 
-        isDark = $event.newValue === 'dark'; 
-        if (isDark) {
-            document.documentElement.classList.add('dark');
-            document.documentElement.classList.remove('light');
-        } else {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.classList.add('light');
-        }
-    }">
+    @theme-changed.window="isDark = $event.detail.isDark">
     @if($type === 'admin')
         {{-- Admin / Default Toggle Style --}}
-        <button @click="isDark = !isDark; document.documentElement.classList.toggle('dark', isDark); localStorage.setItem('theme', isDark ? 'dark' : 'light')" 
+        <button @click="window.toggleTheme(); isDark = document.documentElement.classList.contains('dark')"
                 class="p-2 text-slate-400 hover:text-slate-500 dark:hover:text-slate-300 rounded-lg focus:outline-none transition-colors relative"
                 aria-label="Toggle Theme">
             <span x-show="!isDark">
@@ -23,7 +14,7 @@
         </button>
     @else
         {{-- Marketing Pill Style (Like sahaba-edu.com) --}}
-        <button @click="isDark = !isDark; document.documentElement.classList.toggle('dark', isDark); localStorage.setItem('theme', isDark ? 'dark' : 'light')"
+        <button @click="window.toggleTheme(); isDark = document.documentElement.classList.contains('dark')"
                 class="relative flex items-center gap-1 p-1 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:border-sky-400 transition-all duration-200 focus:outline-none"
                 aria-label="Toggle Theme">
             {{-- Sun icon --}}

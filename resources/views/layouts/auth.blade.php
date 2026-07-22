@@ -14,20 +14,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
 
-    <script>
-        function applyTheme() {
-            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                document.documentElement.classList.add('dark');
-                document.documentElement.classList.remove('light');
-            } else {
-                document.documentElement.classList.remove('dark');
-                document.documentElement.classList.add('light');
-            }
-        }
-        applyTheme();
-        document.addEventListener('livewire:navigated', applyTheme);
-    </script>
-    
+    @include('partials.theme-sync')
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-lightBg dark:bg-darkBg text-textColor dark:text-white transition-colors duration-300" style="font-family: 'Almarai', sans-serif; overflow: hidden;">
@@ -35,7 +23,7 @@
     <div class="flex flex-col lg:flex-row h-screen w-full relative">
 
         <header class="absolute top-0 left-0 right-0 z-50 p-6 flex justify-between items-center w-full pointer-events-none">
-            
+
             {{-- Links and Toggle --}}
             <div class="flex items-center gap-4 pointer-events-auto">
                 <div class="hidden lg:flex bg-white/20 dark:bg-darkSurface/50 backdrop-blur-md rounded-2xl p-1.5 border border-white/30 dark:border-darkBorder items-center">
@@ -78,7 +66,7 @@
 
         <div class="hidden lg:flex w-1/2 relative overflow-hidden"
              style="background: linear-gradient(160deg, #4CC9D4 0%, #29A9B8 40%, #1A8FA0 100%);">
-    
+
             {{-- Floating educational icons --}}
             {{-- Top-left: Video --}}
             <div class="absolute top-10 left-8 z-10 animate-bounce"
@@ -88,7 +76,7 @@
                     <i data-lucide="video" class="w-5 h-5 text-white"></i>
                 </div>
             </div>
-    
+
             {{-- Top-right: Star --}}
             <div class="absolute top-14 right-10 z-10 animate-bounce"
                  style="animation-duration: 2.5s; animation-delay: 0.5s;">
@@ -97,7 +85,7 @@
                     <i data-lucide="star" class="w-5 h-5 text-amber-300"></i>
                 </div>
             </div>
-    
+
             {{-- Middle-left: Zap --}}
             <div class="absolute top-1/3 left-6 z-10 animate-bounce"
                  style="animation-duration: 3.8s; animation-delay: 0.9s;">
@@ -106,7 +94,7 @@
                     <i data-lucide="zap" class="w-4 h-4 text-yellow-200"></i>
                 </div>
             </div>
-    
+
             {{-- Middle-right: Target --}}
             <div class="absolute top-2/5 right-8 z-10 animate-bounce"
                  style="animation-duration: 4s; animation-delay: 1.2s;">
@@ -115,7 +103,7 @@
                     <i data-lucide="target" class="w-5 h-5 text-white"></i>
                 </div>
             </div>
-    
+
             {{-- Lower-left: Book --}}
             <div class="absolute bottom-52 left-8 z-10 animate-bounce"
                  style="animation-duration: 3.2s; animation-delay: 0.7s;">
@@ -124,7 +112,7 @@
                     <i data-lucide="book-open" class="w-4 h-4 text-white"></i>
                 </div>
             </div>
-    
+
             {{-- Lower-right: Trophy --}}
             <div class="absolute bottom-60 right-6 z-10 animate-bounce"
                  style="animation-duration: 2.8s; animation-delay: 1.6s;">
@@ -133,7 +121,7 @@
                     <i data-lucide="trophy" class="w-5 h-5 text-yellow-300"></i>
                 </div>
             </div>
-    
+
             {{-- Big title --}}
             <div class="absolute top-24 right-0 left-0 text-center z-10 px-6">
                 <h1 class="font-black text-white leading-tight"
@@ -141,7 +129,7 @@
                     {{ request()->routeIs('login') ? 'تسجيل الدخول' : 'إنشاء حساب' }}
                 </h1>
             </div>
-    
+
             {{-- Student image --}}
             <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full flex justify-center">
                 <img src="{{ asset('images/student-hero.png') }}"
@@ -164,34 +152,5 @@
         </div>
     </div>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    
-    <script>
-        function toggleTheme() {
-            const htmlElement = document.documentElement;
-            htmlElement.classList.toggle('dark');
-            htmlElement.classList.toggle('light');
-            localStorage.setItem('theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
-        }
-
-        // Synchronize dark mode across multiple open tabs
-        window.addEventListener('storage', function(e) {
-            if (e.key === 'theme') {
-                const isDark = e.newValue === 'dark';
-                document.documentElement.classList.toggle('dark', isDark);
-                document.documentElement.classList.toggle('light', !isDark);
-            }
-        });
-    </script>
-    
-    <script src="https://unpkg.com/lucide@latest" onload="lucide.createIcons()"></script>
-    <script>
-        document.addEventListener('livewire:navigated', () => {
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
-            }
-        });
-    </script>
 </body>
 </html>

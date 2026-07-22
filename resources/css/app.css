@@ -11,24 +11,24 @@
     /* Fonts */
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-display: 'Outfit', 'Inter', ui-sans-serif, system-ui;
-    
+
     /* Sahaba Custom Colors */
     --color-sahaba-dark: #2A6074;
     --color-sahaba-light: #B8E1E9;
-    
+
     /* Missing Custom Colors from User Snippet */
     --color-primary: #4DB8C8;
     --color-primaryDark: #3A9CAA;
-    --color-darkBg: #080C14;
-    --color-darkCard: #131E32;
-    --color-darkSurface: #1A273C;
+    --color-darkBg: #0A1118;
+    --color-darkCard: #121D28;
+    --color-darkSurface: #121D28;
     --color-darkBorder: rgba(255, 255, 255, 0.1);
     --color-primaryHover: #3A9CAA;
     --color-secondaryBtn: #1A3644;
     --color-accentOrange: #F59E0B;
     --color-lightBg: #F8FAFC;
     --color-textColor: #1E293B;
-    
+
 
     --color-secondary-50: var(--color-cyan-50);
     --color-secondary-100: var(--color-cyan-100);
@@ -99,9 +99,9 @@
     }
 
     .dark {
-        --bg-base: #080C14;
-        --bg-surface: #274452;
-        --bg-elevated: #274452;
+        --bg-base: var(--color-darkBg);
+        --bg-surface: var(--color-darkSurface);
+        --bg-elevated: var(--color-darkCard);
         --text-base: var(--color-slate-50);
         --text-muted: var(--color-slate-300);
         --border-base: rgba(255, 255, 255, 0.1);
@@ -179,7 +179,7 @@
         right: auto;
         left: 4px;
     }
-    
+
     .light .toggle-switch {
         background-color: rgba(255, 255, 255, 0.3);
         border: 1px solid rgba(255,255,255,0.5);

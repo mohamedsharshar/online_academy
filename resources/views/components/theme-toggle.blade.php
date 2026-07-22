@@ -1,31 +1,17 @@
 @props(['type' => 'admin'])
 
-<div x-data="{ 
+<div x-data="{
         isDark: localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches),
         toggleTheme() {
-            this.isDark = !this.isDark;
-            localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
-            if (this.isDark) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
+            window.toggleTheme();
+            this.isDark = document.documentElement.classList.contains('dark');
         }
     }"
-    @storage.window="if ($event.key === 'theme') { 
-        this.isDark = $event.newValue === 'dark'; 
-        if (this.isDark) {
-            document.documentElement.classList.add('dark');
-            document.documentElement.classList.remove('light');
-        } else {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.classList.add('light');
-        }
-    }">
-    
+    @theme-changed.window="this.isDark = $event.detail.isDark">
+
     @if($type === 'admin')
         {{-- Admin / Default Toggle Style --}}
-        <button @click="toggleTheme()" 
+        <button @click="toggleTheme()"
                 class="p-2 text-slate-400 hover:text-slate-500 dark:hover:text-slate-300 rounded-lg focus:outline-none transition-colors relative"
                 aria-label="Toggle Theme">
             <span x-show="!isDark">
