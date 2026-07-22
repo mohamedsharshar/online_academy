@@ -24,6 +24,14 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\OptimizeResponse::class,
             \App\Http\Middleware\SecurityHeaders::class,
             \App\Http\Middleware\XssSanitization::class,
+            \App\Http\Middleware\TrackUserActivity::class,
+        ]);
+
+        $middleware->alias([
+            'admin' => \App\Http\Middleware\AdminMiddleware::class,
+            'student' => \App\Http\Middleware\StudentMiddleware::class,
+            'teacher' => \App\Http\Middleware\TeacherMiddleware::class,
+            'verified_teacher' => \App\Http\Middleware\VerifiedTeacherMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

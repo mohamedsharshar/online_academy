@@ -83,8 +83,35 @@
             background-color: #4DB8C8; /* Primary Teal */
         }
     </style>
+
+    <!-- Theme Initialization Script (Prevents FOUC) -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches) || document.documentElement.classList.contains('dark')) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+        } else {
+            document.documentElement.classList.add('light');
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
 </head>
-<body class="bg-gray-50 dark:bg-[#080C14] text-slate-800 dark:text-slate-200 transition-colors duration-300 overflow-hidden" x-data="{ sidebarOpen: false }">
+<body class="bg-gray-50 dark:bg-[#080C14] text-slate-800 dark:text-slate-200 transition-colors duration-300 overflow-hidden" 
+      x-data="{ 
+          sidebarOpen: false,
+          isDark: document.documentElement.classList.contains('dark'),
+          toggleTheme() {
+              this.isDark = !this.isDark;
+              if(this.isDark) {
+                  document.documentElement.classList.add('dark');
+                  document.documentElement.classList.remove('light');
+                  localStorage.setItem('theme', 'dark');
+              } else {
+                  document.documentElement.classList.remove('dark');
+                  document.documentElement.classList.add('light');
+                  localStorage.setItem('theme', 'light');
+              }
+          }
+      }">
 
     <!-- Decorative dot-grid background pattern -->
     <div class="student-bg-pattern"></div>
@@ -179,34 +206,126 @@
                     </div>
 
                     <!-- Theme Toggle Switch -->
-                    <div class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Dark Mode">
+                    <button class="theme-toggle-btn" @click="toggleTheme()" aria-label="Toggle Dark Mode">
                         <div class="theme-toggle-circle">
-                            <i id="icon-sun" class="fa-solid fa-sun text-yellow-500 text-xs"></i>
-                            <i id="icon-moon" class="fa-solid fa-moon text-white text-xs hidden"></i>
+                            <i class="fa-solid fa-sun text-yellow-500 text-xs" x-show="!isDark"></i>
+                            <i class="fa-solid fa-moon text-white text-xs" x-show="isDark" x-cloak></i>
+                        </div>
+                    </button>
+
+                    <!-- Notifications Dropdown -->
+                    <div x-data="{ open: false }" class="relative z-50">
+                        <button @click="open = !open" @click.away="open = false" class="relative text-slate-500 dark:text-slate-400 hover:text-primary transition-colors focus:outline-none flex items-center justify-center p-1">
+                            <i class="fa-regular fa-bell text-xl"></i>
+                            @if(auth()->user()->unreadNotifications->count() > 0)
+                                <span class="absolute top-0 right-0 flex h-3 w-3 items-center justify-center rounded-full bg-red-500 text-[8px] text-white font-bold border border-white dark:border-[#131E32]">
+                                    {{ auth()->user()->unreadNotifications->count() }}
+                                </span>
+                            @endif
+                        </button>
+                        
+                        <!-- Dropdown Menu -->
+                        <div x-show="open" 
+                             x-transition:enter="transition ease-out duration-200"
+                             x-transition:enter-start="opacity-0 translate-y-2"
+                             x-transition:enter-end="opacity-100 translate-y-0"
+                             x-transition:leave="transition ease-in duration-150"
+                             x-transition:leave-start="opacity-100 translate-y-0"
+                             x-transition:leave-end="opacity-0 translate-y-2"
+                             style="display: none;"
+                             class="absolute left-0 top-full mt-4 w-80 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden z-[100]">
+                            
+                            <div class="p-4 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                                <h3 class="font-bold text-slate-800 dark:text-white">الإشعارات</h3>
+                                @if(auth()->user()->unreadNotifications->count() > 0)
+                                    <form method="POST" action="#">
+                                        @csrf
+                                        <button type="submit" class="text-xs font-bold text-primary hover:underline">تحديد الكل كمقروء</button>
+                                    </form>
+                                @endif
+                            </div>
+                            
+                            <div class="max-h-80 overflow-y-auto">
+                                @forelse(auth()->user()->unreadNotifications as $notification)
+                                    <a href="#" class="flex items-start gap-3 p-4 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors border-b border-slate-50 dark:border-slate-700/50 last:border-0 bg-blue-50/50 dark:bg-blue-900/10">
+                                        <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-bell"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold text-slate-800 dark:text-white mb-1">{{ $notification->data['title'] ?? 'إشعار جديد' }}</p>
+                                            <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{{ $notification->data['message'] ?? 'لديك تحديث جديد بخصوص الكورسات الخاصة بك.' }}</p>
+                                            <span class="text-[10px] text-slate-400 mt-2 block">{{ $notification->created_at->diffForHumans() }}</span>
+                                        </div>
+                                    </a>
+                                @empty
+                                    <div class="p-8 text-center text-slate-500">
+                                        <i class="fa-regular fa-bell-slash text-3xl mb-3 opacity-50"></i>
+                                        <p class="text-sm font-bold">لا توجد إشعارات جديدة</p>
+                                    </div>
+                                @endforelse
+                            </div>
+                            
+                            <a href="#" class="block p-3 text-center text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors border-t border-slate-100 dark:border-slate-700">
+                                عرض كل الإشعارات
+                            </a>
                         </div>
                     </div>
-
-                    <!-- Notifications -->
-                    <button class="relative text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">
-                        <i class="fa-regular fa-bell text-xl"></i>
-                        @if(auth()->user()->unreadNotifications->count() > 0)
-                            <span class="absolute -top-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full bg-red-500 text-[8px] text-white font-bold border border-white dark:border-[#131E32]">
-                                {{ auth()->user()->unreadNotifications->count() }}
-                            </span>
-                        @endif
-                    </button>
 
                     <!-- Divider -->
                     <div class="hidden md:block w-px h-8 bg-gray-200 dark:bg-slate-700"></div>
 
-                    <!-- User Profile -->
-                    <a href="#" class="flex items-center gap-3 group">
-                        <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=0D8ABC&color=fff" alt="User" class="w-10 h-10 rounded-full border-2 border-primary/20 group-hover:border-primary transition-colors object-cover">
-                        <div class="hidden md:block text-left">
-                            <p class="text-sm font-bold dark:text-white">{{ auth()->user()->name }}</p>
-                            <p class="text-xs text-slate-500 font-medium">{{ auth()->user()->student?->grade?->name ?? 'طالب' }}</p>
+                    <!-- User Profile Dropdown -->
+                    <div x-data="{ profileOpen: false }" class="relative z-50">
+                        <button @click="profileOpen = !profileOpen" @click.away="profileOpen = false" class="flex items-center gap-3 group focus:outline-none">
+                            <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=0D8ABC&color=fff" alt="User" class="w-10 h-10 rounded-full border-2 border-primary/20 group-hover:border-primary transition-colors object-cover">
+                            <div class="hidden md:block text-left">
+                                <p class="text-sm font-bold dark:text-white">{{ auth()->user()->name }}</p>
+                                <p class="text-xs text-slate-500 font-medium">{{ auth()->user()->student?->grade?->name ?? 'طالب' }}</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-primary transition-colors"></i>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div x-show="profileOpen" 
+                             x-transition:enter="transition ease-out duration-200"
+                             x-transition:enter-start="opacity-0 translate-y-2"
+                             x-transition:enter-end="opacity-100 translate-y-0"
+                             x-transition:leave="transition ease-in duration-150"
+                             x-transition:leave-start="opacity-100 translate-y-0"
+                             x-transition:leave-end="opacity-0 translate-y-2"
+                             style="display: none;"
+                             class="absolute left-0 top-full mt-4 w-56 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden z-[100]">
+                            
+                            <div class="p-2">
+                                <a href="{{ route('home') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors font-bold text-sm">
+                                    <i class="fa-solid fa-home text-primary w-4"></i>
+                                    الصفحة الرئيسية
+                                </a>
+                                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors font-bold text-sm">
+                                    <i class="fa-solid fa-user text-primary w-4"></i>
+                                    حسابي
+                                </a>
+                                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors font-bold text-sm">
+                                    <i class="fa-solid fa-wallet text-primary w-4"></i>
+                                    محفظتي
+                                </a>
+                                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors font-bold text-sm">
+                                    <i class="fa-solid fa-gear text-primary w-4"></i>
+                                    الإعدادات
+                                </a>
+                            </div>
+                            
+                            <div class="p-2 border-t border-slate-100 dark:border-slate-700">
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors font-bold text-sm">
+                                        <i class="fa-solid fa-arrow-right-from-bracket w-4"></i>
+                                        تسجيل خروج
+                                    </button>
+                                </form>
+                            </div>
                         </div>
-                    </a>
+                    </div>
                 </div>
             </header>
 
@@ -218,51 +337,8 @@
         </main>
     </div>
 
-    <script>
-        // Theme Toggle Logic
-        function toggleTheme() {
-            const html = document.documentElement;
-            const iconSun = document.getElementById('icon-sun');
-            const iconMoon = document.getElementById('icon-moon');
-            
-            if (html.classList.contains('dark')) {
-                // Switch to Light
-                html.classList.remove('dark');
-                html.classList.add('light');
-                iconSun.classList.remove('hidden');
-                iconMoon.classList.add('hidden');
-                localStorage.setItem('theme', 'light');
-            } else {
-                // Switch to Dark
-                html.classList.remove('light');
-                html.classList.add('dark');
-                iconSun.classList.add('hidden');
-                iconMoon.classList.remove('hidden');
-                localStorage.setItem('theme', 'dark');
-            }
-        }
-
-        // Initialize Theme from Local Storage or default to light
-        document.addEventListener('DOMContentLoaded', () => {
-            const html = document.documentElement;
-            const iconSun = document.getElementById('icon-sun');
-            const iconMoon = document.getElementById('icon-moon');
-            
-            // Allow Tailwind's dark class if system config is dark or session theme is dark
-            let isDark = html.classList.contains('dark');
-            
-            if(localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && isDark)) {
-                html.classList.add('dark');
-                html.classList.remove('light');
-                iconSun.classList.add('hidden');
-                iconMoon.classList.remove('hidden');
-            } else {
-                html.classList.remove('dark');
-                html.classList.add('light');
-                iconSun.classList.remove('hidden');
-                iconMoon.classList.add('hidden');
-            }
-        });
-    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
 </body>
 </html>

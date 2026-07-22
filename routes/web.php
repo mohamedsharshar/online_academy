@@ -7,6 +7,7 @@ use App\Livewire\Auth\ForgotPassword;
 use App\Livewire\Auth\ResetPassword;
 use App\Livewire\Profile\Settings;
 use App\Http\Controllers\MarketingController;
+use App\Enums\Roles;
 
 // Marketing Routes
 Route::get('/', [MarketingController::class, 'home'])->name('home');
@@ -54,22 +55,32 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         $user = auth()->user();
         
-        if ($user->hasRole('student')) {
+        if ($user->hasRole(Roles::STUDENT->value)) {
             return redirect()->route('student.dashboard');
-        } elseif ($user->hasRole('teacher')) {
+        } elseif ($user->hasRole(Roles::TEACHER->value)) {
             return redirect()->route('teacher.dashboard');
+        } elseif ($user->hasAnyRole([Roles::SUPER_ADMIN->value, Roles::ADMIN->value])) {
+            return redirect()->route('admin.dashboard');
         }
         
         return view('dashboard');
     })->name('dashboard');
 
-    Route::prefix('student')->name('student.')->group(function () {
+    Route::prefix('student')->name('student.')->middleware('student')->group(function () {
         Route::get('/dashboard', function () {
-            return view('student.dashboard');
+            $user = auth()->user();
+            $student = $user->student;
+            
+            $completedCoursesCount = $student ? $student->enrollments()->where('status', 'completed')->count() : 0;
+            $walletBalance = \App\Models\Wallet::where('user_id', $user->id)->first()?->balance ?? 0;
+            $points = $student ? $student->points : 0;
+            $activeEnrollment = $student ? $student->enrollments()->with('course')->where('status', 'active')->latest('updated_at')->first() : null;
+            
+            return view('student.dashboard', compact('completedCoursesCount', 'walletBalance', 'points', 'activeEnrollment'));
         })->name('dashboard');
     });
 
-    Route::prefix('teacher')->name('teacher.')->group(function () {
+    Route::prefix('teacher')->name('teacher.')->middleware('teacher')->group(function () {
         Route::get('/dashboard', function () {
             return view('teacher.dashboard');
         })->name('dashboard');
@@ -78,7 +89,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', Settings::class)->name('profile.settings');
 
     // Admin Reports & Analytics
-    Route::prefix('admin')->name('admin.')->group(function () {
+    Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
         Route::get('/analytics', \App\Livewire\Admin\Analytics\Dashboard::class)->name('analytics');
         Route::get('/reports/students', \App\Livewire\Admin\Reports\StudentReports::class)->name('reports.students');
         Route::get('/reports/teachers', \App\Livewire\Admin\Reports\TeacherReports::class)->name('reports.teachers');

@@ -35,6 +35,12 @@ class MockDataSeeder extends Seeder
                 ['email' => Str::slug($name).'@teacher.com'],
                 ['name' => $name, 'password' => bcrypt('password')]
             );
+
+            // Assign teacher role if not already assigned
+            if (! $user->hasRole('teacher')) {
+                $user->assignRole('teacher');
+            }
+
             Teacher::firstOrCreate(
                 ['user_id' => $user->id],
                 ['status' => 1, 'bio' => 'مدرس متميز']

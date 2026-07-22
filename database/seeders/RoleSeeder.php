@@ -5,29 +5,26 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 use App\Models\User;
+use App\Enums\Roles;
 use Illuminate\Support\Str;
 
 class RoleSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Seed all application roles from the Roles Enum,
+     * then create the default super-admin user.
      */
     public function run(): void
     {
-        // Define primary roles
-        $roles = [
-            'super-admin',
-            'admin',
-            'teacher',
-            'student',
-            'parent'
-        ];
-
-        foreach ($roles as $role) {
-            Role::firstOrCreate(['name' => $role, 'guard_name' => 'web']);
+        // Create all roles from the centralized Roles Enum
+        foreach (Roles::cases() as $role) {
+            Role::firstOrCreate([
+                'name' => $role->value,
+                'guard_name' => 'web',
+            ]);
         }
 
-        // Create a super-admin user if requested
+        // Create and assign the default super-admin user
         $superAdmin = User::firstOrCreate(
             ['email' => 'admin@admin.com'],
             [
@@ -39,8 +36,8 @@ class RoleSeeder extends Seeder
             ]
         );
 
-        if (!$superAdmin->hasRole('super-admin')) {
-            $superAdmin->assignRole('super-admin');
+        if (! $superAdmin->hasRole(Roles::SUPER_ADMIN->value)) {
+            $superAdmin->assignRole(Roles::SUPER_ADMIN->value);
         }
     }
 }

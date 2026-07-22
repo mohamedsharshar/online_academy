@@ -17,7 +17,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             RoleSeeder::class,
-            // PermissionSeeder::class,
+            PermissionsSeeder::class,
+            RolePermissionSeeder::class,
             GradeSeeder::class,
             SubjectSeeder::class,
             CategorySeeder::class,

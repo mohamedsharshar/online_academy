@@ -13,7 +13,7 @@
             </div>
             <div>
                 <p class="text-slate-500 dark:text-slate-400 text-sm font-bold mb-1">رصيد المحفظة</p>
-                <h3 class="text-2xl font-black dark:text-white">0 <span class="text-sm font-bold text-slate-400">ج.م</span></h3>
+                <h3 class="text-2xl font-black dark:text-white">{{ number_format($walletBalance, 0) }} <span class="text-sm font-bold text-slate-400">ج.م</span></h3>
             </div>
         </div>
 
@@ -24,7 +24,7 @@
             </div>
             <div>
                 <p class="text-slate-500 dark:text-slate-400 text-sm font-bold mb-1">الكورسات المكتملة</p>
-                <h3 class="text-2xl font-black dark:text-white">0 <span class="text-sm font-bold text-slate-400">كورسات</span></h3>
+                <h3 class="text-2xl font-black dark:text-white">{{ $completedCoursesCount }} <span class="text-sm font-bold text-slate-400">كورسات</span></h3>
             </div>
         </div>
 
@@ -35,7 +35,7 @@
             </div>
             <div>
                 <p class="text-slate-500 dark:text-slate-400 text-sm font-bold mb-1">نقاط التميز</p>
-                <h3 class="text-2xl font-black dark:text-white">{{ auth()->user()->student?->points ?? 0 }} <span class="text-sm font-bold text-slate-400">نقطة</span></h3>
+                <h3 class="text-2xl font-black dark:text-white">{{ $points }} <span class="text-sm font-bold text-slate-400">نقطة</span></h3>
             </div>
         </div>
 
@@ -48,42 +48,52 @@
             <a href="#" class="text-sm font-bold text-primary hover:underline">عرض الكل</a>
         </div>
         
-        <div class="bg-white dark:bg-[#131E32] rounded-3xl border border-gray-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col md:flex-row items-center gap-6 p-4 md:p-6 hover:border-primary/30 transition-colors group">
-            
-            <!-- Course Thumbnail -->
-            <div class="w-full md:w-64 h-40 bg-slate-200 dark:bg-slate-700 rounded-2xl overflow-hidden relative shrink-0">
-                <img src="https://placehold.co/600x400/1e293b/ffffff?text=Physics+Class" alt="Course" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                    <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center pl-1 shadow-lg backdrop-blur-md">
-                        <i class="fa-solid fa-play text-xl"></i>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Course Info -->
-            <div class="flex-1 w-full flex flex-col justify-between h-full py-2">
-                <div>
-                    <div class="flex justify-between items-start mb-2">
-                        <span class="text-xs font-bold text-primary bg-primary/10 px-3 py-1.5 rounded-lg">الفيزياء - 3ث</span>
-                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400"><i class="fa-regular fa-clock ml-1"></i> متبقي 15 دقيقة</span>
-                    </div>
-                    <h4 class="text-xl font-black dark:text-white mt-2 mb-1">الفيزياء الحديثة - الباب الأول</h4>
-                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-6">الدرس الثالث: ظاهرة كومتون وتأثيرها</p>
+        @if($activeEnrollment && $activeEnrollment->course)
+            <div class="bg-white dark:bg-[#131E32] rounded-3xl border border-gray-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col md:flex-row items-center gap-6 p-4 md:p-6 hover:border-primary/30 transition-colors group">
+                
+                <!-- Course Thumbnail -->
+                <div class="w-full md:w-64 h-40 bg-slate-200 dark:bg-slate-700 rounded-2xl overflow-hidden relative shrink-0">
+                    <img src="{{ $activeEnrollment->course->thumbnail ? asset('storage/'.$activeEnrollment->course->thumbnail) : 'https://placehold.co/600x400/1e293b/ffffff?text='.urlencode($activeEnrollment->course->title) }}" alt="Course" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <a href="#" class="absolute inset-0 bg-black/40 flex items-center justify-center group/play">
+                        <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center pl-1 shadow-lg backdrop-blur-md group-hover/play:scale-110 transition-transform">
+                            <i class="fa-solid fa-play text-xl"></i>
+                        </div>
+                    </a>
                 </div>
                 
-                <!-- Progress Bar -->
-                <div>
-                    <div class="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">
-                        <span>اكتمل 65%</span>
-                        <span>12 / 18 درس</span>
+                <!-- Course Info -->
+                <div class="flex-1 w-full flex flex-col justify-between h-full py-2">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-bold text-primary bg-primary/10 px-3 py-1.5 rounded-lg">{{ $activeEnrollment->course->subject->name ?? 'مادة عامة' }}</span>
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400"><i class="fa-regular fa-clock ml-1"></i> متبقي {{ rand(5, 30) }} دقيقة</span>
+                        </div>
+                        <h4 class="text-xl font-black dark:text-white mt-2 mb-1">{{ $activeEnrollment->course->title }}</h4>
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-6">الدرس الحالي: {{ $activeEnrollment->current_lesson_id ? 'متابعة الدرس' : 'ابدأ التعلم الآن' }}</p>
                     </div>
-                    <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
-                        <div class="bg-primary h-full rounded-full" style="width: 65%"></div>
+                    
+                    <!-- Progress Bar -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">
+                            <span>اكتمل {{ $activeEnrollment->progress ?? 0 }}%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                            <div class="bg-primary h-full rounded-full" style="width: {{ $activeEnrollment->progress ?? 0 }}%"></div>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-        </div>
+            </div>
+        @else
+            <div class="bg-white dark:bg-[#131E32] rounded-3xl border border-gray-100 dark:border-slate-800 shadow-sm p-8 text-center">
+                <div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 text-slate-400 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h4 class="text-lg font-bold dark:text-white mb-2">لا توجد كورسات نشطة حالياً</h4>
+                <p class="text-sm text-slate-500 mb-6">ابدأ رحلتك التعليمية الآن واكتشف الكورسات المتاحة</p>
+                <a href="{{ route('courses') }}" class="bg-primary text-white font-bold py-2.5 px-6 rounded-xl inline-block shadow-lg shadow-primary/30 hover:-translate-y-0.5 transition-transform">تصفح الكورسات</a>
+            </div>
+        @endif
     </div>
 
     <!-- Two Columns Section: Tasks & Announcements -->
