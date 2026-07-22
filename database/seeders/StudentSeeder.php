@@ -12,6 +12,19 @@ class StudentSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $student = \App\Models\User::firstOrCreate(
+            ['email' => 'student@student.com'],
+            [
+                'name' => 'طالب تجريبي',
+                'phone' => '01122334455',
+                'password' => bcrypt('password'),
+                'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                'status' => 'active',
+            ]
+        );
+
+        if (!$student->hasRole('student')) {
+            $student->assignRole('student');
+        }
     }
 }

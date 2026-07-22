@@ -17,16 +17,25 @@ class Login extends Component
         'password' => 'required',
     ];
 
+    public function messages()
+    {
+        return [
+            'email.required' => 'نسيت تكتب البريد الإلكتروني',
+            'email.email' => 'لازم البريد الإلكتروني يبقا صحيح',
+            'password.required' => 'لازم تكتب كلمة سر',
+        ];
+    }
+
     public function login(AuthService $authService)
     {
         $this->validate();
 
         if ($authService->login(['email' => $this->email, 'password' => $this->password], $this->remember)) {
-            return redirect()->intended(route('dashboard'));
+            return redirect()->intended(route('home'));
         }
 
         throw ValidationException::withMessages([
-            'email' => __('auth.failed'),
+            'email' => 'البريد الإلكتروني أو كلمة السر غلط',
         ]);
     }
 

@@ -46,11 +46,34 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::post('/logout', [App\Services\Auth\AuthService::class, 'logout'])->name('logout');
+    Route::post('/logout', function (\App\Services\Auth\AuthService $authService) {
+        $authService->logout();
+        return redirect()->route('home');
+    })->name('logout');
     
     Route::get('/dashboard', function () {
+        $user = auth()->user();
+        
+        if ($user->hasRole('student')) {
+            return redirect()->route('student.dashboard');
+        } elseif ($user->hasRole('teacher')) {
+            return redirect()->route('teacher.dashboard');
+        }
+        
         return view('dashboard');
     })->name('dashboard');
+
+    Route::prefix('student')->name('student.')->group(function () {
+        Route::get('/dashboard', function () {
+            return view('student.dashboard');
+        })->name('dashboard');
+    });
+
+    Route::prefix('teacher')->name('teacher.')->group(function () {
+        Route::get('/dashboard', function () {
+            return view('teacher.dashboard');
+        })->name('dashboard');
+    });
 
     Route::get('/profile', Settings::class)->name('profile.settings');
 

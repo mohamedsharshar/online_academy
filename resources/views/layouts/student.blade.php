@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="rtl" class="{{ session('theme', 'light') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>{{ config('app.name', 'مسارات') }} - لوحة تحكم الطالب</title>
+
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts: Almarai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Scripts -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        body {
+            font-family: 'Almarai', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Dot Grid Pattern for Masarat Brand */
+        .student-bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: radial-gradient(rgba(77, 184, 200, 0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .student-bg-pattern {
+            background-image: radial-gradient(rgba(77, 184, 200, 0.08) 1px, transparent 1px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+        /* Sun/Moon Toggle Styles */
+        .theme-toggle-btn {
+            position: relative;
+            display: inline-flex;
+            height: 32px;
+            width: 60px;
+            align-items: center;
+            border-radius: 9999px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+        .light .theme-toggle-btn { background-color: #E2E8F0; }
+        .dark .theme-toggle-btn { background-color: #1e293b; border: 1px solid #334155; }
+
+        .theme-toggle-circle {
+            position: absolute;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            transition: transform 0.3s ease, background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* RTL Logic for the toggle */
+        .light .theme-toggle-circle {
+            transform: translateX(-32px); /* Left side in RTL */
+            background-color: white;
+        }
+        .dark .theme-toggle-circle {
+            transform: translateX(-4px); /* Right side in RTL */
+            background-color: #4DB8C8; /* Primary Teal */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-[#080C14] text-slate-800 dark:text-slate-200 transition-colors duration-300 overflow-hidden" x-data="{ sidebarOpen: false }">
+
+    <!-- Decorative dot-grid background pattern -->
+    <div class="student-bg-pattern"></div>
+
+    <div class="flex h-screen relative w-full">
+        
+        <!-- Sidebar Overlay for Mobile -->
+        <div x-show="sidebarOpen" 
+             x-transition.opacity 
+             class="fixed inset-0 bg-black/50 z-20 md:hidden" 
+             @click="sidebarOpen = false" 
+             style="display: none;"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside :class="sidebarOpen ? 'translate-x-0' : 'translate-x-full md:translate-x-0'" 
+               class="fixed md:relative w-64 bg-white dark:bg-[#131E32] border-l border-gray-200 dark:border-slate-800 flex flex-col h-full z-30 transition-transform duration-300">
+            
+            <!-- Logo -->
+            <div class="h-20 flex items-center justify-center border-b border-gray-100 dark:border-slate-800 px-6 shrink-0">
+                <a href="{{ route('home') }}" class="flex items-center gap-2 text-2xl font-black text-slate-800 dark:text-white">
+                    <svg class="w-8 h-8 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19l8-8 3 3 5-5"></path>
+                        <circle cx="4" cy="19" r="2" fill="currentColor"></circle>
+                        <circle cx="20" cy="9" r="2" fill="currentColor"></circle>
+                        <circle cx="12" cy="11" r="2" fill="currentColor"></circle>
+                    </svg>
+                    <span>مسارات</span>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white font-bold shadow-md shadow-primary/20 transition-all">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                    <span>الرئيسية</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                    <i class="fa-solid fa-play-circle w-5 text-center"></i>
+                    <span>كورساتي</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                    <i class="fa-solid fa-file-pen w-5 text-center"></i>
+                    <span>الامتحانات والواجبات</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                    <i class="fa-solid fa-certificate w-5 text-center"></i>
+                    <span>شهاداتي</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                    <i class="fa-solid fa-wallet w-5 text-center"></i>
+                    <span>المحفظة المالية</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                    <i class="fa-solid fa-gear w-5 text-center"></i>
+                    <span>الإعدادات</span>
+                </a>
+            </nav>
+
+            <!-- Logout -->
+            <div class="p-4 border-t border-gray-100 dark:border-slate-800 shrink-0">
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors font-bold">
+                        <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i>
+                        <span>تسجيل خروج</span>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col h-screen overflow-hidden relative z-10 w-full">
+            
+            <!-- Header -->
+            <header class="h-20 bg-white/80 dark:bg-[#131E32]/80 backdrop-blur-md border-b border-gray-200 dark:border-slate-800 flex items-center justify-between px-4 md:px-8 z-10 shrink-0">
+                
+                <!-- Right Side (Greeting & Mobile Toggle) -->
+                <div class="flex items-center gap-4">
+                    <button @click="sidebarOpen = true" class="md:hidden text-slate-500 hover:text-primary transition-colors">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-lg md:text-xl font-black dark:text-white">مرحباً، {{ explode(' ', auth()->user()->name)[0] }} 👋</h2>
+                </div>
+
+                <!-- Left Side (Actions & Profile) -->
+                <div class="flex items-center gap-4 md:gap-6">
+                    
+                    <!-- Fire/Streak Stat -->
+                    <div class="hidden sm:flex items-center gap-2 bg-orange-100 dark:bg-orange-500/10 text-orange-600 px-3 py-1.5 rounded-full font-bold text-sm">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>{{ auth()->user()->current_streak ?? 0 }} يوم متتالي</span>
+                    </div>
+
+                    <!-- Theme Toggle Switch -->
+                    <div class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Dark Mode">
+                        <div class="theme-toggle-circle">
+                            <i id="icon-sun" class="fa-solid fa-sun text-yellow-500 text-xs"></i>
+                            <i id="icon-moon" class="fa-solid fa-moon text-white text-xs hidden"></i>
+                        </div>
+                    </div>
+
+                    <!-- Notifications -->
+                    <button class="relative text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">
+                        <i class="fa-regular fa-bell text-xl"></i>
+                        @if(auth()->user()->unreadNotifications->count() > 0)
+                            <span class="absolute -top-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full bg-red-500 text-[8px] text-white font-bold border border-white dark:border-[#131E32]">
+                                {{ auth()->user()->unreadNotifications->count() }}
+                            </span>
+                        @endif
+                    </button>
+
+                    <!-- Divider -->
+                    <div class="hidden md:block w-px h-8 bg-gray-200 dark:bg-slate-700"></div>
+
+                    <!-- User Profile -->
+                    <a href="#" class="flex items-center gap-3 group">
+                        <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=0D8ABC&color=fff" alt="User" class="w-10 h-10 rounded-full border-2 border-primary/20 group-hover:border-primary transition-colors object-cover">
+                        <div class="hidden md:block text-left">
+                            <p class="text-sm font-bold dark:text-white">{{ auth()->user()->name }}</p>
+                            <p class="text-xs text-slate-500 font-medium">{{ auth()->user()->student?->grade?->name ?? 'طالب' }}</p>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-y-auto p-4 md:p-8 scroll-smooth">
+                @yield('content')
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Theme Toggle Logic
+        function toggleTheme() {
+            const html = document.documentElement;
+            const iconSun = document.getElementById('icon-sun');
+            const iconMoon = document.getElementById('icon-moon');
+            
+            if (html.classList.contains('dark')) {
+                // Switch to Light
+                html.classList.remove('dark');
+                html.classList.add('light');
+                iconSun.classList.remove('hidden');
+                iconMoon.classList.add('hidden');
+                localStorage.setItem('theme', 'light');
+            } else {
+                // Switch to Dark
+                html.classList.remove('light');
+                html.classList.add('dark');
+                iconSun.classList.add('hidden');
+                iconMoon.classList.remove('hidden');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Initialize Theme from Local Storage or default to light
+        document.addEventListener('DOMContentLoaded', () => {
+            const html = document.documentElement;
+            const iconSun = document.getElementById('icon-sun');
+            const iconMoon = document.getElementById('icon-moon');
+            
+            // Allow Tailwind's dark class if system config is dark or session theme is dark
+            let isDark = html.classList.contains('dark');
+            
+            if(localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && isDark)) {
+                html.classList.add('dark');
+                html.classList.remove('light');
+                iconSun.classList.add('hidden');
+                iconMoon.classList.remove('hidden');
+            } else {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                iconSun.classList.remove('hidden');
+                iconMoon.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

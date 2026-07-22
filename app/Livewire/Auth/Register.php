@@ -35,6 +35,26 @@ class Register extends Component
         ];
     }
 
+    public function messages()
+    {
+        return [
+            'first_name.required' => 'لازم تكتب اسمك الأول',
+            'last_name.required' => 'لازم تكتب اسمك الأخير',
+            'phone.required' => 'نسيت تكتب رقم تليفونك',
+            'phone.unique' => 'رقم الهاتف مسجل بالفعل علي الموقع',
+            'parent_phone.required' => 'لازم تكتب رقم تليفون ولي الأمر',
+            'governorate.required' => 'اختار محافظتك',
+            'grade_id.required' => 'اختار الصف الدراسي بتاعك',
+            'stream.required' => 'اختار الشعبة بتاعتك',
+            'email.required' => 'نسيت تكتب البريد الإلكتروني',
+            'email.email' => 'لازم البريد الإلكتروني يبقا صحيح',
+            'email.unique' => 'البريد الإلكتروني دا متسجل بيه قبل كدا',
+            'password.required' => 'لازم تكتب كلمة سر',
+            'password.min' => 'كلمة السر لازم تبقا 8 حروف على الأقل',
+            'password.confirmed' => 'كلمة السر وتأكيد كلمة السر مش متطابقين',
+        ];
+    }
+
     public function register(AuthService $authService)
     {
         $this->validate();
@@ -52,7 +72,7 @@ class Register extends Component
 
         auth()->login($user);
 
-        return redirect()->route('dashboard');
+        return redirect()->route('home');
     }
 
     public function render()

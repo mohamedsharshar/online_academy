@@ -38,7 +38,7 @@
             
             {{-- Links and Toggle --}}
             <div class="flex items-center gap-4 pointer-events-auto">
-                <div class="bg-white/20 dark:bg-darkSurface/50 backdrop-blur-md rounded-2xl p-1.5 border border-white/30 dark:border-darkBorder flex items-center">
+                <div class="hidden lg:flex bg-white/20 dark:bg-darkSurface/50 backdrop-blur-md rounded-2xl p-1.5 border border-white/30 dark:border-darkBorder items-center">
                     <a href="{{ route('login') }}" wire:navigate class="{{ request()->routeIs('login') ? 'px-6 py-2 rounded-xl text-sm font-bold transition-all bg-white text-primary shadow-sm' : 'px-6 py-2 rounded-xl text-sm font-bold transition-all text-white hover:text-white/80' }}">
                         تسجيل دخول
                         <svg class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
@@ -50,14 +50,14 @@
                 </div>
 
                 {{-- Dark Mode Toggle using User's SVGs --}}
-                <button onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="relative flex items-center justify-center p-2 rounded-full bg-white/20 dark:bg-darkSurface/50 backdrop-blur-md border border-white/30 dark:border-darkBorder hover:bg-white/30 dark:hover:bg-darkSurface/70 transition-colors">
+                <button onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="relative flex items-center justify-center p-2 rounded-full bg-slate-200/70 dark:bg-darkSurface/50 lg:bg-white/20 lg:dark:bg-darkSurface/50 backdrop-blur-md border border-slate-300/50 dark:border-darkBorder lg:border-white/30 hover:bg-slate-300/70 dark:hover:bg-darkSurface/70 lg:hover:bg-white/30 transition-colors">
                     {{-- Moon Icon (Hidden in dark mode) --}}
-                    <svg width="24" height="24" fill="none" class="flex-none transition duration-500 transform text-white dark:hidden opacity-100 scale-100">
+                    <svg width="24" height="24" fill="none" class="flex-none transition duration-500 transform text-slate-700 lg:text-white dark:hidden opacity-100 scale-100">
                         <path d="M18 15.63c-.977.52-1.945.481-3.13.481A6.981 6.981 0 0 1 7.89 9.13c0-1.185-.04-2.153.481-3.13C6.166 7.174 5 9.347 5 12.018A6.981 6.981 0 0 0 11.982 19c2.67 0 4.844-1.166 6.018-3.37ZM16 5c0 2.08-.96 4-3 4 2.04 0 3 .92 3 3 0-2.08.96-3 3-3-2.04 0-3-1.92-3-4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg>
 
                     {{-- Sun Icon (Hidden in light mode) --}}
-                    <svg width="24" height="24" fill="none" class="flex-none transition duration-500 transform text-yellow-300 hidden dark:block opacity-100 scale-100">
+                    <svg width="24" height="24" fill="none" class="flex-none transition duration-500 transform text-yellow-500 lg:text-yellow-300 hidden dark:block opacity-100 scale-100">
                         <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
                         <path d="M12 4v1M18 6l-1 1M20 12h-1M18 18l-1-1M12 19v1M7 17l-1 1M5 12H4M7 7 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg>
@@ -146,17 +146,18 @@
             <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full flex justify-center">
                 <img src="{{ asset('images/student-hero.png') }}"
                      alt="طالب"
-                     class="object-contain object-bottom select-none"
-                     style="height: 85%; max-height: 560px;
+                     class="object-contain object-bottom select-none pointer-events-none"
+                     style="height: 75vh; max-height: 850px; min-height: 500px;
                             filter: drop-shadow(-4px 0 20px rgba(0,100,140,0.4));" />
             </div>
         </div>
 
         <div class="w-full lg:w-1/2 h-full relative overflow-hidden bg-lightBg dark:bg-darkBg">
             <div class="bg-pattern"></div>
-            <div class="h-full w-full overflow-y-auto form-scrollbar px-6 sm:px-12 lg:px-20 relative z-10 flex flex-col">
-                <div class="shrink-0 h-28 lg:h-32 w-full"></div>
-                <div class="my-auto w-full pb-12">
+            <div class="h-full w-full overflow-y-auto form-scrollbar px-6 sm:px-12 lg:px-20 relative z-10 block">
+                <!-- Top spacer instead of vertical centering to prevent scroll cutoff -->
+                <div class="h-24 lg:h-32 w-full pointer-events-none"></div>
+                <div class="w-full pb-12">
                     {{ $slot }}
                 </div>
             </div>
@@ -184,9 +185,13 @@
         });
     </script>
     
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@latest" onload="lucide.createIcons()"></script>
     <script>
-      lucide.createIcons();
+        document.addEventListener('livewire:navigated', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
     </script>
 </body>
 </html>
