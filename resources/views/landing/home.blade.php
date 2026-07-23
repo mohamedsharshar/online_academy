@@ -15,7 +15,7 @@
                     </p>
                     
                     <!-- Primary Outline Button -->
-                    <a href="{{ route('courses') }}" class="group relative inline-flex items-center justify-center gap-3 py-3 px-10 rounded-full font-extrabold text-xl w-max mx-auto lg:mx-0 
+                    <a href="{{ route('student.my-courses') }}" class="group relative inline-flex items-center justify-center gap-3 py-3 px-10 rounded-full font-extrabold text-xl w-max mx-auto lg:mx-0 
                         bg-primary/30 text-textColor ring-2 ring-textColor ring-offset-[4px] ring-offset-white 
                         dark:bg-primary/20 dark:text-white dark:ring-primary dark:ring-offset-darkBg 
                         hover:bg-primary/40 dark:hover:bg-primary/30 transition-all hover:-translate-y-1">
