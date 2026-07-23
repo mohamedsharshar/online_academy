@@ -1,4 +1,6 @@
-<div class="flex flex-col h-screen w-full bg-gray-50 dark:bg-darkBg text-slate-800 dark:text-slate-200">
+<div>
+    <div class="flex flex-col h-screen w-full bg-gray-50 dark:bg-darkBg text-slate-800 dark:text-slate-200 transition-colors duration-300">
+    
     <!-- Header -->
     <header class="h-16 bg-white dark:bg-darkCard border-b border-gray-200 dark:border-darkBorder flex items-center justify-between px-6 shrink-0 z-20 shadow-sm transition-colors">
         <div class="flex items-center gap-4">
@@ -29,13 +31,17 @@
             <div class="w-px h-6 bg-gray-200 dark:bg-darkBorder hidden md:block mx-2"></div>
 
             <!-- Theme Toggle Switch -->
-            <button id="learnDarkToggle" class="toggle-switch flex-shrink-0" aria-label="Toggle Dark Mode">
-                <div class="toggle-ball flex items-center justify-center">
-                    <i id="learnSunIcon" class="fa-solid fa-sun text-yellow-500 text-[10px]"></i>
-                    <i id="learnMoonIcon" class="fa-solid fa-moon text-white text-[10px]" style="display:none;"></i>
-                </div>
+            <button type="button"
+                    onclick="window.toggleTheme();"
+                    class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 dark:border-darkBorder bg-slate-100 dark:bg-slate-800 hover:border-primary/50 transition-all duration-200 focus:outline-none cursor-pointer group shadow-sm"
+                    title="تبديل الوضع (مظلم / مضيء)">
+                <span class="flex items-center justify-center w-5 h-5 rounded-full transition-all duration-200 text-amber-500 dark:text-slate-400 group-hover:dark:text-slate-300 bg-white dark:bg-transparent shadow-sm dark:shadow-none scale-110 dark:scale-100">
+                    <i class="fa-solid fa-sun text-xs"></i>
+                </span>
+                <span class="flex items-center justify-center w-5 h-5 rounded-full transition-all duration-200 text-slate-400 dark:text-sky-400 group-hover:text-slate-600 dark:group-hover:text-sky-300 dark:bg-slate-700 dark:shadow-sm dark:scale-110 scale-100">
+                    <i class="fa-solid fa-moon text-xs"></i>
+                </span>
             </button>
-
         </div>
     </header>
 
@@ -88,30 +94,34 @@
                 <!-- Action Bar Below Video -->
                 <div class="bg-white dark:bg-darkCard border-b border-gray-200 dark:border-darkBorder p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0 transition-colors">
                     <div class="flex items-center gap-3">
-                        <button id="openNotesBtn" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition-colors tooltip" title="ملاحظاتي">
-                            <i class="fa-regular fa-note-sticky text-slate-500 dark:text-slate-300"></i>
+                        <button type="button"
+                                wire:click="togglePanel('notes')"
+                                class="{{ $activePanel === 'notes' ? 'ring-2 ring-primary bg-primary/10 text-primary' : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300' }} w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer" title="ملاحظاتي">
+                            <i class="fa-regular fa-note-sticky"></i>
                         </button>
-                        <button id="openQaBtn" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition-colors tooltip" title="سؤال وجواب">
-                            <i class="fa-regular fa-comments text-slate-500 dark:text-slate-300"></i>
+                        <button type="button"
+                                wire:click="togglePanel('qa')"
+                                class="{{ $activePanel === 'qa' ? 'ring-2 ring-primary bg-primary/10 text-primary' : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300' }} w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer" title="سؤال وجواب">
+                            <i class="fa-regular fa-comments"></i>
                         </button>
                     </div>
 
                     <div class="flex items-center gap-3 w-full sm:w-auto">
                         @if(!in_array($activeLesson->id, $completedLessonIds))
-                            <button wire:click="markAsCompleted({{ $activeLesson->id }})" wire:loading.attr="disabled" wire:target="markAsCompleted" class="flex-1 sm:flex-none bg-primary hover:bg-primaryDark disabled:opacity-60 text-white px-6 py-2.5 rounded-xl font-bold transition-colors flex items-center justify-center gap-2">
-                                <span wire:loading.remove wire:target="markAsCompleted">
+                            <button type="button" wire:click="markAsCompleted({{ $activeLesson->id }})" wire:loading.attr="disabled" wire:target="markAsCompleted" class="flex-1 sm:flex-none bg-primary hover:bg-primary/90 disabled:opacity-60 text-white px-6 py-2.5 rounded-xl font-bold transition-all shadow-md shadow-primary/20 flex items-center justify-center gap-2 cursor-pointer">
+                                <span wire:loading.remove wire:target="markAsCompleted" class="flex items-center gap-2">
                                     <i class="fa-solid fa-check"></i> اكتمال ومتابعة
                                 </span>
-                                <span wire:loading wire:target="markAsCompleted">
-                                    <i class="fa-solid fa-spinner fa-spin"></i> جاري...
+                                <span wire:loading wire:target="markAsCompleted" class="flex items-center gap-2">
+                                    <i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...
                                 </span>
                             </button>
                         @else
-                            <button wire:click="goToNextLesson({{ $activeLesson->id }})" wire:loading.attr="disabled" wire:target="goToNextLesson" class="flex-1 sm:flex-none bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 disabled:opacity-60 text-slate-800 dark:text-white px-6 py-2.5 rounded-xl font-bold transition-colors flex items-center justify-center gap-2">
-                                <span wire:loading.remove wire:target="goToNextLesson">
+                            <button type="button" wire:click="goToNextLesson({{ $activeLesson->id }})" wire:loading.attr="disabled" wire:target="goToNextLesson" class="flex-1 sm:flex-none bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 disabled:opacity-60 text-slate-800 dark:text-white px-6 py-2.5 rounded-xl font-bold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <span wire:loading.remove wire:target="goToNextLesson" class="flex items-center gap-2">
                                     التالي <i class="fa-solid fa-arrow-left mr-2"></i>
                                 </span>
-                                <span wire:loading wire:target="goToNextLesson">
+                                <span wire:loading wire:target="goToNextLesson" class="flex items-center gap-2">
                                     <i class="fa-solid fa-spinner fa-spin"></i> جاري...
                                 </span>
                             </button>
@@ -137,108 +147,122 @@
         </main>
 
         <!-- Sidebar Mobile Toggle -->
-        <button id="sidebarToggleBtn" class="md:hidden absolute bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center z-40">
+        <button type="button" wire:click="toggleMobileSidebar" class="md:hidden absolute bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center z-40 cursor-pointer">
             <i class="fa-solid fa-list-ul text-xl"></i>
         </button>
 
         <!-- Overlay for Mobile Sidebar -->
-        <div id="sidebarOverlay" class="fixed inset-0 bg-black/60 z-30 md:hidden hidden" style="display: none;"></div>
+        @if($mobileSidebar)
+            <div wire:click="toggleMobileSidebar" class="fixed inset-0 bg-black/60 z-30 md:hidden"></div>
+        @endif
 
         <!-- Sidebar (Course Content) -->
-        <aside id="courseSidebar" class="fixed md:relative top-0 right-0 h-full w-80 bg-white dark:bg-darkCard border-r border-gray-200 dark:border-darkBorder flex flex-col shrink-0 z-40 transition-transform duration-300 md:translate-x-0 shadow-2xl md:shadow-none translate-x-full">
+        <aside class="{{ $mobileSidebar ? 'translate-x-0' : 'translate-x-full md:translate-x-0' }} fixed md:relative top-0 right-0 h-full w-80 bg-white dark:bg-darkCard border-r border-gray-200 dark:border-darkBorder flex flex-col shrink-0 z-40 transition-transform duration-300 shadow-2xl md:shadow-none">
             <div class="p-4 border-b border-gray-200 dark:border-darkBorder flex items-center justify-between bg-white dark:bg-darkCard sticky top-0 z-10 shrink-0 transition-colors">
                 <h3 class="font-black text-slate-900 dark:text-white text-lg">محتوى الكورس</h3>
-                <button id="closeSidebarBtn" class="md:hidden text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                <button type="button" wire:click="toggleMobileSidebar" class="md:hidden text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                     <i class="fa-solid fa-xmark text-xl"></i>
                 </button>
             </div>
             
             <div class="flex-1 overflow-y-auto form-scrollbar">
                 @foreach($sections as $sectionIndex => $section)
-                    <div class="border-b border-gray-100 dark:border-darkBorder/50 last:border-0">
-                        <button onclick="toggleSection(this)" class="section-toggle w-full flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/20 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors text-right">
+                    <div wire:key="section-{{ $section->id }}" class="border-b border-gray-100 dark:border-darkBorder/50 last:border-0">
+                        <button type="button" wire:click="toggleSection({{ $section->id }})" class="w-full flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/20 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors text-right cursor-pointer">
                             <div>
                                 <h4 class="font-bold text-sm text-slate-800 dark:text-slate-200">{{ $section->title }}</h4>
                                 <p class="text-xs text-slate-500 mt-1">{{ $section->lessons->count() }} دروس</p>
                             </div>
-                            <i class="fa-solid fa-chevron-down text-slate-400 dark:text-slate-500 text-xs transition-transform rotate-180"></i>
+                            <i class="{{ ($openSections[$section->id] ?? true) ? 'rotate-180' : '' }} fa-solid fa-chevron-down text-slate-400 dark:text-slate-500 text-xs transition-transform"></i>
                         </button>
                         
-                        <div class="section-content">
-                            <div class="py-2">
-                                @foreach($section->lessons as $lesson)
-                                    @php
-                                        $isActive = $activeLesson && $activeLesson->id === $lesson->id;
-                                        $isCompleted = in_array($lesson->id, $completedLessonIds);
-                                    @endphp
-                                    <a href="#" wire:click.prevent="setActiveLesson({{ $lesson->id }})" class="flex items-start gap-3 py-3 px-4 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/40 relative {{ $isActive ? 'bg-primary/5 dark:bg-primary/10 before:absolute before:right-0 before:top-0 before:bottom-0 before:w-1 before:bg-primary' : '' }}">
-                                        
-                                        <!-- Status Icon -->
-                                        <div class="shrink-0 mt-0.5">
-                                            @if($isCompleted)
-                                                <div class="w-5 h-5 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center border border-green-500/30">
-                                                    <i class="fa-solid fa-check text-[10px]"></i>
-                                                </div>
-                                            @else
-                                                <div class="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center {{ $isActive ? 'border-primary text-primary' : 'text-slate-500' }}">
-                                                    @if($lesson->lesson_type === 'video')
-                                                        <i class="fa-solid fa-play text-[8px] ml-0.5"></i>
-                                                    @elseif($lesson->lesson_type === 'pdf')
-                                                        <i class="fa-solid fa-file-pdf text-[10px]"></i>
-                                                    @else
-                                                        <i class="fa-regular fa-file-lines text-[10px]"></i>
-                                                    @endif
-                                                </div>
-                                            @endif
-                                        </div>
-
-                                        <!-- Title -->
-                                        <div class="flex-1 min-w-0">
-                                            <p class="text-sm font-bold truncate {{ $isActive ? 'text-primary' : ($isCompleted ? 'text-slate-400 dark:text-slate-300' : 'text-slate-600 dark:text-slate-400') }}">
-                                                {{ $lesson->title }}
-                                            </p>
-                                            <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-500">
+                        @if($openSections[$section->id] ?? true)
+                        <div class="py-2">
+                            @foreach($section->lessons as $lesson)
+                                @php
+                                    $isActive = $activeLesson && $activeLesson->id === $lesson->id;
+                                    $isCompleted = in_array($lesson->id, $completedLessonIds);
+                                @endphp
+                                <button type="button"
+                                        wire:key="lesson-{{ $lesson->id }}"
+                                        wire:click="setActiveLesson({{ $lesson->id }})"
+                                        class="w-full text-right flex items-start gap-3 py-3 px-4 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/40 relative cursor-pointer {{ $isActive ? 'bg-primary/5 dark:bg-primary/10 before:absolute before:right-0 before:top-0 before:bottom-0 before:w-1 before:bg-primary' : '' }}">
+                                    
+                                    <!-- Status Icon -->
+                                    <div class="shrink-0 mt-0.5">
+                                        @if($isCompleted)
+                                            <div class="w-5 h-5 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center border border-green-500/30">
+                                                <i class="fa-solid fa-check text-[10px]"></i>
+                                            </div>
+                                        @else
+                                            <div class="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center {{ $isActive ? 'border-primary text-primary' : 'text-slate-500' }}">
                                                 @if($lesson->lesson_type === 'video')
-                                                    <i class="fa-solid fa-clock"></i> {{ $lesson->duration ?? 0 }} دقيقة
+                                                    <i class="fa-solid fa-play text-[8px] ml-0.5"></i>
+                                                @elseif($lesson->lesson_type === 'pdf')
+                                                    <i class="fa-solid fa-file-pdf text-[10px]"></i>
+                                                @else
+                                                    <i class="fa-regular fa-file-lines text-[10px]"></i>
                                                 @endif
                                             </div>
+                                        @endif
+                                    </div>
+
+                                    <!-- Title -->
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-sm font-bold truncate {{ $isActive ? 'text-primary' : ($isCompleted ? 'text-slate-400 dark:text-slate-300' : 'text-slate-600 dark:text-slate-400') }}">
+                                            {{ $lesson->title }}
+                                        </p>
+                                        <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-500">
+                                            @if($lesson->lesson_type === 'video')
+                                                <i class="fa-solid fa-clock"></i> {{ $lesson->duration ?? 0 }} دقيقة
+                                            @endif
                                         </div>
-                                    </a>
-                                @endforeach
-                            </div>
+                                    </div>
+                                </button>
+                            @endforeach
                         </div>
+                        @endif
                     </div>
                 @endforeach
             </div>
         </aside>
 
         {{-- Overlay for side panels --}}
-        <div id="panelOverlay" class="fixed inset-0 bg-black/50 z-40" style="display: none;"></div>
+        @if($activePanel !== null)
+            <div wire:click="$set('activePanel', null)" class="fixed inset-0 bg-black/50 z-40"></div>
 
         {{-- Side Panel (Notes & Q&A) --}}
-        <aside id="sidePanel" class="fixed top-0 right-0 h-full w-full sm:w-[430px] bg-white dark:bg-darkCard border-l border-gray-200 dark:border-darkBorder z-50 shadow-2xl transition-transform duration-300 flex flex-col translate-x-full">
+        <aside class="fixed top-0 right-0 h-full w-full sm:w-[430px] bg-white dark:bg-darkCard border-l border-gray-200 dark:border-darkBorder z-50 shadow-2xl transition-all duration-300 flex flex-col">
             {{-- Panel Header --}}
             <div class="p-4 border-b border-gray-200 dark:border-darkBorder flex items-center justify-between sticky top-0 bg-white dark:bg-darkCard shrink-0">
-                <h3 id="panelTitle" class="font-black text-slate-900 dark:text-white"></h3>
-                <button id="closePanelBtn" class="text-slate-500 hover:text-slate-800 dark:hover:text-white w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
+                <h3 class="font-black text-slate-900 dark:text-white flex items-center gap-2 text-base">
+                    @if($activePanel === 'notes')
+                        <span class="flex items-center gap-1.5"><i class="fa-regular fa-note-sticky text-primary"></i> ملاحظاتي</span>
+                    @endif
+                    @if($activePanel === 'qa')
+                        <span class="flex items-center gap-1.5"><i class="fa-regular fa-comments text-primary"></i> سؤال وجواب</span>
+                    @endif
+                </h3>
+                <button type="button" wire:click="$set('activePanel', null)" class="text-slate-500 hover:text-slate-800 dark:hover:text-white w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
 
             {{-- ===== Notes Panel ===== --}}
-            <div id="notesPanel" class="flex-1 overflow-y-auto p-4 space-y-4" style="display: none;">
+            @if($activePanel === 'notes')
+            <div class="flex-1 overflow-y-auto p-4 space-y-4">
                 {{-- Note Form --}}
                 <form wire:submit.prevent="saveNote" class="space-y-3">
                     <label class="block text-sm font-bold text-slate-700 dark:text-slate-200">اكتب ملاحظة على الدرس الحالي</label>
-                    <textarea wire:model.defer="noteContent" rows="4" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-3 focus:outline-none focus:ring-2 focus:ring-primary resize-none transition-colors" placeholder="اكتب هنا..."></textarea>
+                    <textarea wire:model="noteContent" rows="4" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-3 focus:outline-none focus:ring-2 focus:ring-primary resize-none transition-colors" placeholder="اكتب هنا..."></textarea>
                     @error('noteContent')
                         <p class="text-xs text-red-500">{{ $message }}</p>
                     @enderror
-                    <button type="submit" wire:loading.attr="disabled" wire:target="saveNote" class="bg-primary hover:bg-primaryDark disabled:opacity-60 text-white font-bold px-5 py-2 rounded-xl transition-colors flex items-center gap-2">
-                        <span wire:loading.remove wire:target="saveNote">
+                    <button type="submit" wire:loading.attr="disabled" wire:target="saveNote" class="bg-primary hover:bg-primary/90 disabled:opacity-60 text-white font-bold px-5 py-2 rounded-xl transition-colors flex items-center gap-2 cursor-pointer">
+                        <span wire:loading.remove wire:target="saveNote" class="flex items-center gap-2">
                             <i class="fa-solid fa-floppy-disk"></i> حفظ الملاحظة
                         </span>
-                        <span wire:loading wire:target="saveNote">
+                        <span wire:loading wire:target="saveNote" class="flex items-center gap-2">
                             <i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...
                         </span>
                     </button>
@@ -255,11 +279,11 @@
                     </h4>
                     <div class="space-y-2 max-h-[45vh] overflow-y-auto pr-1">
                         @forelse($lessonNotes as $note)
-                            <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3 group relative">
+                            <div wire:key="note-{{ $note->id }}" class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3 group relative">
                                 <p class="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">{{ $note->content }}</p>
                                 <div class="flex items-center justify-between mt-2">
                                     <p class="text-[11px] text-slate-500">{{ $note->created_at->diffForHumans() }}</p>
-                                    <button wire:click="deleteNote({{ $note->id }})" wire:confirm="هل تريد حذف هذه الملاحظة؟" class="opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-500 transition-all text-xs px-2 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20">
+                                    <button type="button" wire:click="deleteNote({{ $note->id }})" wire:confirm="هل تريد حذف هذه الملاحظة؟" class="opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-500 transition-all text-xs px-2 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer">
                                         <i class="fa-solid fa-trash-can"></i>
                                     </button>
                                 </div>
@@ -274,21 +298,23 @@
                     </div>
                 </div>
             </div>
+            @endif
 
             {{-- ===== Q&A Panel ===== --}}
-            <div id="qaPanel" class="flex-1 overflow-y-auto p-4 space-y-4" style="display: none;">
+            @if($activePanel === 'qa')
+            <div class="flex-1 overflow-y-auto p-4 space-y-4">
                 {{-- Question Form --}}
                 <form wire:submit.prevent="submitQuestion" class="space-y-3">
                     <label class="block text-sm font-bold text-slate-700 dark:text-slate-200">اسأل سؤالك عن هذا الدرس</label>
-                    <textarea wire:model.defer="questionContent" rows="4" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-3 focus:outline-none focus:ring-2 focus:ring-primary resize-none transition-colors" placeholder="اكتب سؤالك هنا بوضوح..."></textarea>
+                    <textarea wire:model="questionContent" rows="4" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-3 focus:outline-none focus:ring-2 focus:ring-primary resize-none transition-colors" placeholder="اكتب سؤالك هنا بوضوح..."></textarea>
                     @error('questionContent')
                         <p class="text-xs text-red-500">{{ $message }}</p>
                     @enderror
-                    <button type="submit" wire:loading.attr="disabled" wire:target="submitQuestion" class="bg-primary hover:bg-primaryDark disabled:opacity-60 text-white font-bold px-5 py-2 rounded-xl transition-colors flex items-center gap-2">
-                        <span wire:loading.remove wire:target="submitQuestion">
+                    <button type="submit" wire:loading.attr="disabled" wire:target="submitQuestion" class="bg-primary hover:bg-primary/90 disabled:opacity-60 text-white font-bold px-5 py-2 rounded-xl transition-colors flex items-center gap-2 cursor-pointer">
+                        <span wire:loading.remove wire:target="submitQuestion" class="flex items-center gap-2">
                             <i class="fa-solid fa-paper-plane"></i> إرسال السؤال
                         </span>
-                        <span wire:loading wire:target="submitQuestion">
+                        <span wire:loading wire:target="submitQuestion" class="flex items-center gap-2">
                             <i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...
                         </span>
                     </button>
@@ -305,7 +331,7 @@
                     </h4>
                     <div class="space-y-3 max-h-[45vh] overflow-y-auto pr-1">
                         @forelse($lessonQuestions as $qa)
-                            <div class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                            <div wire:key="qa-{{ $qa->id }}" class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
                                 {{-- Question --}}
                                 <div class="p-3 bg-slate-50 dark:bg-slate-800/60">
                                     <div class="flex items-start gap-2">
@@ -351,174 +377,60 @@
                     </div>
                 </div>
             </div>
+            @endif
         </aside>
+        @endif
     </div>
 
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-6 left-6 z-[100] space-y-2"></div>
 
-    <!-- Session Flash Message (for page redirects) -->
+    <!-- Session Flash Message -->
     @if (session()->has('message'))
         <div id="flashMsg" class="fixed bottom-6 left-6 z-50 bg-green-500 text-white px-6 py-3 rounded-xl shadow-lg flex items-center gap-3 font-bold">
             <i class="fa-solid fa-circle-check text-xl"></i>
             {{ session('message') }}
         </div>
     @endif
+
+    @script
+    <script>
+        // Livewire toast listener
+        $wire.on('notify', (params) => {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const data = Array.isArray(params) ? params[0] : params;
+            const message = data.message || '';
+            const type = data.type || 'success';
+
+            const bgColor = type === 'error' ? 'bg-red-500' : type === 'info' ? 'bg-blue-500' : 'bg-green-500';
+            const icon = type === 'error' ? 'fa-circle-xmark' : type === 'info' ? 'fa-circle-info' : 'fa-circle-check';
+
+            const toast = document.createElement('div');
+            toast.className = `${bgColor} text-white px-6 py-3 rounded-xl shadow-lg flex items-center gap-3 font-bold transition-all duration-300 opacity-0 translate-y-4`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-xl"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-4');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        });
+
+        const flashMsg = document.getElementById('flashMsg');
+        if (flashMsg) {
+            setTimeout(() => {
+                flashMsg.style.transition = 'opacity 0.3s ease';
+                flashMsg.style.opacity = '0';
+                setTimeout(() => flashMsg.remove(), 300);
+            }, 4000);
+        }
+    </script>
+    @endscript
 </div>
-
-@script
-<script>
-    // ============================================================
-    // Dark Mode Toggle
-    // ============================================================
-    const darkToggle = document.getElementById('learnDarkToggle');
-    const sunIcon = document.getElementById('learnSunIcon');
-    const moonIcon = document.getElementById('learnMoonIcon');
-
-    function syncDarkIcons() {
-        const isDark = document.documentElement.classList.contains('dark');
-        if (sunIcon) sunIcon.style.display = isDark ? 'none' : '';
-        if (moonIcon) moonIcon.style.display = isDark ? '' : 'none';
-    }
-
-    syncDarkIcons();
-
-    if (darkToggle) {
-        darkToggle.addEventListener('click', function() {
-            if (window.toggleTheme) {
-                window.toggleTheme();
-            }
-            syncDarkIcons();
-        });
-    }
-
-    window.addEventListener('theme-changed', syncDarkIcons);
-
-    // ============================================================
-    // Mobile Sidebar
-    // ============================================================
-    const sidebarToggle = document.getElementById('sidebarToggleBtn');
-    const closeSidebar = document.getElementById('closeSidebarBtn');
-    const sidebar = document.getElementById('courseSidebar');
-    const sidebarOverlay = document.getElementById('sidebarOverlay');
-
-    function openSidebar() {
-        if (sidebar) sidebar.classList.remove('translate-x-full');
-        if (sidebarOverlay) sidebarOverlay.style.display = '';
-    }
-    function closeSidebarFn() {
-        if (sidebar) sidebar.classList.add('translate-x-full');
-        if (sidebarOverlay) sidebarOverlay.style.display = 'none';
-    }
-
-    if (sidebarToggle) sidebarToggle.addEventListener('click', openSidebar);
-    if (closeSidebar) closeSidebar.addEventListener('click', closeSidebarFn);
-    if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebarFn);
-
-    // ============================================================
-    // Section Collapse/Expand
-    // ============================================================
-    window.toggleSection = function(btn) {
-        const content = btn.nextElementSibling;
-        const icon = btn.querySelector('.fa-chevron-down');
-        if (!content) return;
-
-        if (content.style.display === 'none') {
-            content.style.display = '';
-            if (icon) icon.classList.add('rotate-180');
-        } else {
-            content.style.display = 'none';
-            if (icon) icon.classList.remove('rotate-180');
-        }
-    };
-
-    // ============================================================
-    // Side Panel (Notes & Q&A)
-    // ============================================================
-    const sidePanel = document.getElementById('sidePanel');
-    const panelOverlay = document.getElementById('panelOverlay');
-    const panelTitle = document.getElementById('panelTitle');
-    const notesPanel = document.getElementById('notesPanel');
-    const qaPanel = document.getElementById('qaPanel');
-    const openNotesBtn = document.getElementById('openNotesBtn');
-    const openQaBtn = document.getElementById('openQaBtn');
-    const closePanelBtn = document.getElementById('closePanelBtn');
-
-    function openPanel(type) {
-        if (!sidePanel) return;
-
-        // Show panel
-        sidePanel.classList.remove('translate-x-full');
-        if (panelOverlay) panelOverlay.style.display = '';
-
-        if (type === 'notes') {
-            if (panelTitle) panelTitle.innerHTML = '<i class="fa-regular fa-note-sticky text-primary ml-2"></i> ملاحظاتي';
-            if (notesPanel) notesPanel.style.display = '';
-            if (qaPanel) qaPanel.style.display = 'none';
-            // Highlight active button
-            if (openNotesBtn) openNotesBtn.classList.add('ring-2', 'ring-primary', 'bg-primary/10');
-            if (openQaBtn) openQaBtn.classList.remove('ring-2', 'ring-primary', 'bg-primary/10');
-        } else {
-            if (panelTitle) panelTitle.innerHTML = '<i class="fa-regular fa-comments text-primary ml-2"></i> سؤال وجواب';
-            if (notesPanel) notesPanel.style.display = 'none';
-            if (qaPanel) qaPanel.style.display = '';
-            // Highlight active button
-            if (openQaBtn) openQaBtn.classList.add('ring-2', 'ring-primary', 'bg-primary/10');
-            if (openNotesBtn) openNotesBtn.classList.remove('ring-2', 'ring-primary', 'bg-primary/10');
-        }
-    }
-
-    function closePanel() {
-        if (sidePanel) sidePanel.classList.add('translate-x-full');
-        if (panelOverlay) panelOverlay.style.display = 'none';
-        if (openNotesBtn) openNotesBtn.classList.remove('ring-2', 'ring-primary', 'bg-primary/10');
-        if (openQaBtn) openQaBtn.classList.remove('ring-2', 'ring-primary', 'bg-primary/10');
-    }
-
-    if (openNotesBtn) openNotesBtn.addEventListener('click', () => openPanel('notes'));
-    if (openQaBtn) openQaBtn.addEventListener('click', () => openPanel('qa'));
-    if (closePanelBtn) closePanelBtn.addEventListener('click', closePanel);
-    if (panelOverlay) panelOverlay.addEventListener('click', closePanel);
-
-    // ============================================================
-    // Toast Notification (Livewire event)
-    // ============================================================
-    $wire.on('notify', (params) => {
-        const container = document.getElementById('toastContainer');
-        if (!container) return;
-
-        const data = Array.isArray(params) ? params[0] : params;
-        const message = data.message || '';
-        const type = data.type || 'success';
-
-        const bgColor = type === 'error' ? 'bg-red-500' : type === 'info' ? 'bg-blue-500' : 'bg-green-500';
-        const icon = type === 'error' ? 'fa-circle-xmark' : type === 'info' ? 'fa-circle-info' : 'fa-circle-check';
-
-        const toast = document.createElement('div');
-        toast.className = `${bgColor} text-white px-6 py-3 rounded-xl shadow-lg flex items-center gap-3 font-bold transition-all duration-300 opacity-0 translate-y-4`;
-        toast.innerHTML = `<i class="fa-solid ${icon} text-xl"></i><span>${message}</span>`;
-        container.appendChild(toast);
-
-        requestAnimationFrame(() => {
-            toast.classList.remove('opacity-0', 'translate-y-4');
-        });
-
-        setTimeout(() => {
-            toast.classList.add('opacity-0', 'translate-y-4');
-            setTimeout(() => toast.remove(), 300);
-        }, 4000);
-    });
-
-    // ============================================================
-    // Auto-hide flash message
-    // ============================================================
-    const flashMsg = document.getElementById('flashMsg');
-    if (flashMsg) {
-        setTimeout(() => {
-            flashMsg.style.transition = 'opacity 0.3s ease';
-            flashMsg.style.opacity = '0';
-            setTimeout(() => flashMsg.remove(), 300);
-        }, 4000);
-    }
-</script>
-@endscript
+</div>

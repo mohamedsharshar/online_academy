@@ -13,10 +13,14 @@ class LearnCourse extends Component
 {
     public Course $course;
     public ?Lesson $activeLesson = null;
-    public $sections;
     public $enrollment;
     public string $noteContent = '';
     public string $questionContent = '';
+
+    // UI State for replacing AlpineJS
+    public ?string $activePanel = null;
+    public bool $mobileSidebar = false;
+    public array $openSections = [];
 
     public function mount(Course $course, ?Lesson $lesson = null)
     {
@@ -25,19 +29,33 @@ class LearnCourse extends Component
         $student = auth()->user()->student;
         $this->enrollment = $student->enrollments()->where('course_id', $this->course->id)->firstOrFail();
 
-        // Eager load sections and lessons
-        $this->sections = $this->course->sections()->with(['lessons' => function($query) {
+        $sections = $this->course->sections()->with(['lessons' => function($query) {
             $query->orderBy('sort_order');
         }, 'lessons.video'])->orderBy('sort_order')->get();
 
         if ($lesson && $lesson->course_id === $this->course->id) {
             $this->activeLesson = $lesson;
-        } else {
-            // Find first lesson if none provided
-            $firstSection = $this->sections->first();
+        } elseif ($this->enrollment->current_lesson_id) {
+            $savedLesson = Lesson::with('video')->find($this->enrollment->current_lesson_id);
+            if ($savedLesson && $savedLesson->course_id === $this->course->id) {
+                $this->activeLesson = $savedLesson;
+            }
+        }
+
+        if (! $this->activeLesson) {
+            $firstSection = $sections->first();
             if ($firstSection) {
                 $this->activeLesson = $firstSection->lessons->first();
             }
+        }
+
+        if ($this->activeLesson && $this->enrollment->current_lesson_id !== $this->activeLesson->id) {
+            $this->enrollment->update(['current_lesson_id' => $this->activeLesson->id]);
+        }
+
+        // Initialize sections open state to true
+        foreach ($sections as $section) {
+            $this->openSections[$section->id] = true;
         }
     }
 
@@ -46,7 +64,30 @@ class LearnCourse extends Component
         $lesson = Lesson::with('video')->find($lessonId);
         if ($lesson && $lesson->course_id === $this->course->id) {
             $this->activeLesson = $lesson;
+            $this->enrollment->update(['current_lesson_id' => $lesson->id]);
             $this->reset(['noteContent', 'questionContent']);
+        }
+    }
+
+    public function toggleSection($sectionId)
+    {
+        if (!isset($this->openSections[$sectionId])) {
+            $this->openSections[$sectionId] = true;
+        }
+        $this->openSections[$sectionId] = !$this->openSections[$sectionId];
+    }
+
+    public function toggleMobileSidebar()
+    {
+        $this->mobileSidebar = !$this->mobileSidebar;
+    }
+
+    public function togglePanel($panelName)
+    {
+        if ($this->activePanel === $panelName) {
+            $this->activePanel = null;
+        } else {
+            $this->activePanel = $panelName;
         }
     }
 
@@ -66,32 +107,39 @@ class LearnCourse extends Component
         );
 
         // Calculate new progress for the course
-        $totalLessons = $this->course->sections()->withCount('lessons')->get()->sum('lessons_count');
+        $sectionIds = $this->course->sections()->pluck('id');
+        $totalLessons = Lesson::whereIn('section_id', $sectionIds)->count();
         
         $completedLessons = LessonProgress::where('student_id', $student->id)
-            ->whereIn('lesson_id', function($query) {
-                $query->select('id')->from('lessons')->where('course_id', $this->course->id);
+            ->whereIn('lesson_id', function($query) use ($sectionIds) {
+                $query->select('id')->from('lessons')->whereIn('section_id', $sectionIds);
             })
             ->where('completed', true)
             ->count();
 
-        $progress = $totalLessons > 0 ? ($completedLessons / $totalLessons) * 100 : 0;
+        $progress = $totalLessons > 0 ? round(($completedLessons / $totalLessons) * 100) : 0;
         
         $this->enrollment->update([
             'progress' => $progress,
             'status' => $progress >= 100 ? 'completed' : 'active',
-            'completed_at' => $progress >= 100 ? now() : null
+            'completed_at' => $progress >= 100 ? now() : null,
+            'current_lesson_id' => $lesson->id,
         ]);
 
-        // Find next lesson to automatically load it
-        return $this->goToNextLesson($lesson->id);
+        $this->dispatch('notify', message: 'تم إكمال الدرس بنجاح!', type: 'success');
+
+        // Advance to next lesson
+        $this->goToNextLesson($lesson->id);
     }
 
     public function goToNextLesson(int $currentLessonId)
     {
-        // Flatten all lessons into a single collection sorted by section and lesson sort_order
+        $sections = $this->course->sections()->with(['lessons' => function($query) {
+            $query->orderBy('sort_order');
+        }])->orderBy('sort_order')->get();
+
         $allLessons = collect();
-        foreach ($this->sections as $section) {
+        foreach ($sections as $section) {
             foreach ($section->lessons as $lesson) {
                 $allLessons->push($lesson);
             }
@@ -103,18 +151,12 @@ class LearnCourse extends Component
 
         if ($currentIndex !== false && $currentIndex < $allLessons->count() - 1) {
             $nextLesson = $allLessons[$currentIndex + 1];
-            return redirect()->route('student.course.learn', ['course' => $this->course->slug, 'lesson' => $nextLesson->slug]);
+            $this->setActiveLesson($nextLesson->id);
+            return;
         }
 
-        // Course completed
         session()->flash('message', 'مبروك! لقد أتممت هذا الكورس بنجاح.');
-
-        $currentLesson = $allLessons->firstWhere('id', $currentLessonId);
-        if ($currentLesson) {
-            return redirect()->route('student.course.learn', ['course' => $this->course->slug, 'lesson' => $currentLesson->slug]);
-        }
-
-        return redirect()->route('student.course.learn', ['course' => $this->course->slug]);
+        $this->dispatch('notify', message: 'مبروك! لقد أتممت جميع دروس هذا الكورس بنجاح.', type: 'success');
     }
 
     public function saveNote(): void
@@ -188,6 +230,10 @@ class LearnCourse extends Component
     public function render()
     {
         $student = auth()->user()->student;
+
+        $sections = $this->course->sections()->with(['lessons' => function($query) {
+            $query->orderBy('sort_order');
+        }, 'lessons.video'])->orderBy('sort_order')->get();
         
         // Fetch completed lesson IDs to show checkmarks
         $completedLessonIds = LessonProgress::where('student_id', $student->id)
@@ -215,7 +261,7 @@ class LearnCourse extends Component
                 ->get();
         }
 
-        return view('livewire.student.learn-course', compact('completedLessonIds', 'lessonNotes', 'lessonQuestions'))
+        return view('livewire.student.learn-course', compact('sections', 'completedLessonIds', 'lessonNotes', 'lessonQuestions'))
             ->layout('layouts.player');
     }
 }

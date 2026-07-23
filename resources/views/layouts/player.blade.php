@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>مشغل الكورس - مسارات</title>
 
     <!-- FontAwesome Icons -->
@@ -18,25 +19,15 @@
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
+        [x-cloak] { display: none !important; }
         body { font-family: 'Almarai', sans-serif; }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
         .dark ::-webkit-scrollbar-thumb { background: #334155; }
     </style>
-
-    @livewireStyles
 </head>
-<body class="bg-gray-50 dark:bg-darkBg text-slate-800 dark:text-slate-200 overflow-hidden h-screen flex flex-col"
-      x-data="{
-          isDark: document.documentElement.classList.contains('dark'),
-          toggleTheme() {
-              window.toggleTheme();
-              this.isDark = document.documentElement.classList.contains('dark');
-          }
-      }"
-      @theme-changed.window="isDark = $event.detail.isDark">
+<body class="bg-gray-50 dark:bg-darkBg text-slate-800 dark:text-slate-200 overflow-hidden h-screen flex flex-col">
     {{ $slot }}
-    @livewireScripts
 </body>
 </html>

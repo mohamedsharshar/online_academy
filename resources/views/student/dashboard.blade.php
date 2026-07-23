@@ -45,7 +45,7 @@
     <div>
         <div class="flex justify-between items-center mb-4">
             <h3 class="text-xl font-black dark:text-white">مواصلة التعلم</h3>
-            <a href="#" class="text-sm font-bold text-primary hover:underline">عرض الكل</a>
+            <a href="{{ route('student.my-courses') }}" class="text-sm font-bold text-primary hover:underline">عرض الكل</a>
         </div>
         
         @if($activeEnrollment && $activeEnrollment->course)
@@ -54,7 +54,7 @@
                 <!-- Course Thumbnail -->
                 <div class="w-full md:w-64 h-40 bg-slate-200 dark:bg-slate-700 rounded-2xl overflow-hidden relative shrink-0">
                     <img src="{{ $activeEnrollment->course->thumbnail ? asset('storage/'.$activeEnrollment->course->thumbnail) : 'https://placehold.co/600x400/1e293b/ffffff?text='.urlencode($activeEnrollment->course->title) }}" alt="Course" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    <a href="#" class="absolute inset-0 bg-black/40 flex items-center justify-center group/play">
+                    <a href="{{ route('student.course.learn', $activeEnrollment->course->slug) }}" class="absolute inset-0 bg-black/40 flex items-center justify-center group/play">
                         <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center pl-1 shadow-lg backdrop-blur-md group-hover/play:scale-110 transition-transform">
                             <i class="fa-solid fa-play text-xl"></i>
                         </div>
@@ -66,9 +66,11 @@
                     <div>
                         <div class="flex justify-between items-start mb-2">
                             <span class="text-xs font-bold text-primary bg-primary/10 px-3 py-1.5 rounded-lg">{{ $activeEnrollment->course->subject->name ?? 'مادة عامة' }}</span>
-                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400"><i class="fa-regular fa-clock ml-1"></i> متبقي {{ rand(5, 30) }} دقيقة</span>
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400"><i class="fa-regular fa-clock ml-1"></i> متبقي دقيقة</span>
                         </div>
-                        <h4 class="text-xl font-black dark:text-white mt-2 mb-1">{{ $activeEnrollment->course->title }}</h4>
+                        <a href="{{ route('student.course.learn', $activeEnrollment->course->slug) }}" class="hover:underline">
+                            <h4 class="text-xl font-black dark:text-white mt-2 mb-1">{{ $activeEnrollment->course->title }}</h4>
+                        </a>
                         <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-6">الدرس الحالي: {{ $activeEnrollment->current_lesson_id ? 'متابعة الدرس' : 'ابدأ التعلم الآن' }}</p>
                     </div>
                     

@@ -9,7 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @livewireStyles
 </head>
 <body class="bg-bg-base text-text-base antialiased transition-colors duration-200">
     <div class="min-h-screen flex flex-col">
@@ -17,7 +16,5 @@
             {{ $slot }}
         </main>
     </div>
-
-    @livewireScripts
 </body>
 </html>

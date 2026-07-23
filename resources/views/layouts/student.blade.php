@@ -86,7 +86,7 @@
     </style>
 
 
-    @livewireStyles
+
 </head>
 <body class="bg-gray-50 dark:bg-darkBg text-slate-800 dark:text-slate-200 transition-colors duration-300 overflow-hidden">
     <!-- Alpine Wrapper -->
@@ -440,6 +440,5 @@
             });
         });
     </script>
-    @livewireScripts
 </body>
 </html>

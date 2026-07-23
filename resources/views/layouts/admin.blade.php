@@ -16,8 +16,6 @@
 
     <!-- Assets -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    @livewireStyles
 </head>
 <body class="font-cairo text-slate-900 bg-slate-50 dark:bg-darkBg dark:text-slate-100 antialiased transition-colors duration-300" x-data="{ sidebarOpen: false }">
 
@@ -102,7 +100,5 @@
 
         </main>
     </div>
-
-    @livewireScripts
 </body>
 </html>

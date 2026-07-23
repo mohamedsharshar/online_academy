@@ -25,5 +25,5 @@ class Course extends Model
     public function subject() { return $this->belongsTo(Subject::class); }
     public function category() { return $this->belongsTo(Category::class); }
     public function sections() { return $this->hasMany(CourseSection::class); }
-
+    public function lessons() { return $this->hasManyThrough(Lesson::class, CourseSection::class, 'course_id', 'section_id'); }
 }
