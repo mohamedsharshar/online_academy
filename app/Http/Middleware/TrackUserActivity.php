@@ -18,27 +18,35 @@ class TrackUserActivity
     {
         if (auth()->check()) {
             $user = auth()->user();
-            $now = Carbon::now();
+            $today = Carbon::today();
+            $lastDate = $user->last_learning_date ? Carbon::parse($user->last_learning_date)->startOfDay() : null;
 
-            if (!$user->last_login_at) {
-                // First time login
-                $user->current_streak = 1;
-                $user->last_login_at = $now;
+            if (!$lastDate) {
+                // First time recording activity or initializing
+                $user->current_streak = max(1, (int) ($user->current_streak ?? 0));
+                $user->last_learning_date = $today;
                 $user->save();
             } else {
-                $lastActivity = Carbon::parse($user->last_login_at);
-                
-                // Only update once per day
-                if (!$lastActivity->isSameDay($now)) {
-                    if ($lastActivity->isYesterday()) {
-                        // User was active yesterday, increment streak
-                        $user->current_streak += 1;
-                    } else {
-                        // User missed a day or more, reset streak
-                        $user->current_streak = 1;
-                    }
-                    $user->last_login_at = $now;
+                $diffInDays = (int) $lastDate->diffInDays($today);
+
+                if ($diffInDays === 1) {
+                    // User was active yesterday -> increment streak
+                    $user->current_streak = max(1, (int) ($user->current_streak ?? 0) + 1);
+                    $user->last_learning_date = $today;
                     $user->save();
+                } elseif ($diffInDays > 1) {
+                    // User missed a day or more -> reset streak to 1
+                    $user->current_streak = 1;
+                    $user->last_learning_date = $today;
+                    $user->save();
+                } else {
+                    // Same day ($diffInDays === 0)
+                    // If streak was 0 or uninitialized, set it to 1
+                    if ((int) ($user->current_streak ?? 0) < 1) {
+                        $user->current_streak = 1;
+                        $user->last_learning_date = $today;
+                        $user->save();
+                    }
                 }
             }
         }

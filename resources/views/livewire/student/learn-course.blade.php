@@ -104,6 +104,10 @@
                                 class="{{ $activePanel === 'qa' ? 'ring-2 ring-primary bg-primary/10 text-primary' : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300' }} w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer" title="سؤال وجواب">
                             <i class="fa-regular fa-comments"></i>
                         </button>
+                        <button type="button" wire:click.prevent="openChat"
+                           class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer" title="تواصل مع المدرس">
+                            <i class="fa-solid fa-headset"></i>
+                        </button>
                     </div>
 
                     <div class="flex items-center gap-3 w-full sm:w-auto">
@@ -381,6 +385,22 @@
         </aside>
         @endif
     </div>
+
+    <!-- Chat Modal Widget -->
+    @if($showChatModal && $conversation)
+        <div class="fixed bottom-6 left-6 w-[380px] h-[550px] bg-white dark:bg-[#121D28] rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] border border-slate-200 dark:border-slate-700/50 overflow-hidden z-[90] flex flex-col transition-all duration-300 animate-fade-in-up">
+            <!-- Close button overlay for the chat -->
+            <div class="absolute top-4 left-4 z-50">
+                <button wire:click="$set('showChatModal', false)" class="text-slate-400 hover:text-red-500 dark:hover:text-red-400 bg-white/80 dark:bg-[#121D28]/80 backdrop-blur rounded-full w-8 h-8 flex items-center justify-center transition-colors shadow-sm">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 w-full h-full relative">
+                <livewire:chat.chat-window :conversation="$conversation" :key="'chat-modal-'.$conversation->id" />
+            </div>
+        </div>
+    @endif
 
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-6 left-6 z-[100] space-y-2"></div>

@@ -12,7 +12,7 @@ use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-#[Fillable(['name', 'email', 'password', 'uuid', 'status', 'phone', 'governorate', 'avatar', 'gender', 'birth_date', 'language', 'theme', 'timezone', 'bio', 'last_login_at', 'login_ip'])]
+#[Fillable(['name', 'email', 'password', 'uuid', 'status', 'phone', 'governorate', 'avatar', 'gender', 'birth_date', 'language', 'theme', 'timezone', 'bio', 'last_login_at', 'login_ip', 'current_streak', 'last_learning_date'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -39,6 +39,8 @@ class User extends Authenticatable implements MustVerifyEmail
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'last_login_at' => 'datetime',
+            'last_learning_date' => 'date',
         ];
     }
 

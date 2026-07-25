@@ -1,13 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\V1\HealthCheckController;
 
-Route::get('/health', function () {
-    return response()->json([
-        'success' => true,
-        'message' => 'API V1 is up and running.',
-        'data' => null,
-        'meta' => null,
-        'errors' => null,
-    ]);
-});
+Route::get('/health', [HealthCheckController::class, 'index']);

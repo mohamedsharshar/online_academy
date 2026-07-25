@@ -22,6 +22,10 @@ class LearnCourse extends Component
     public bool $mobileSidebar = false;
     public array $openSections = [];
 
+    // Chat Integration
+    public bool $showChatModal = false;
+    public ?\App\Models\Conversation $conversation = null;
+
     public function mount(Course $course, ?Lesson $lesson = null)
     {
         $this->course = $course;
@@ -89,6 +93,24 @@ class LearnCourse extends Component
         } else {
             $this->activePanel = $panelName;
         }
+    }
+
+    public function openChat()
+    {
+        $user = auth()->user();
+        if (!$user->hasRole('student') || !$user->student) {
+            return;
+        }
+
+        $teacher = \App\Models\Teacher::firstOrCreate(['user_id' => $this->course->teacher_id]);
+        
+        $this->conversation = \App\Models\Conversation::firstOrCreate([
+            'student_id' => $user->student->id,
+            'teacher_id' => $teacher->id,
+            'course_id' => $this->course->id,
+        ]);
+        
+        $this->showChatModal = true;
     }
 
     public function markAsCompleted(int $lessonId)
