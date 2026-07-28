@@ -7,7 +7,7 @@
     <!-- Header & Filters -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-            <h1 class="text-3xl font-black dark:text-white mb-2">حصص البث المباشر</h1>
+            <h1 class="text-3xl font-black dark:text-white mb-2 flex items-center gap-3">حصص البث المباشر <i class="fa-solid fa-video text-primary"></i></h1>
             <p class="text-slate-500 dark:text-slate-400 font-medium">انضم إلى الحصص المباشرة وتفاعل مع معلميك</p>
         </div>
 

@@ -5,7 +5,7 @@
     <div>
         <div class="flex flex-col md:flex-row justify-between items-end mb-6 gap-4">
             <div>
-                <h3 class="text-2xl font-black dark:text-white mb-2">أحدث إنجازاتك 🏆</h3>
+                <h3 class="text-2xl font-black dark:text-white mb-2 flex items-center gap-2">أحدث إنجازاتك <i class="fa-solid fa-trophy text-yellow-500"></i></h3>
                 <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">هذه الشهادة تعكس تفوقك والتزامك بالمسار التعليمي.</p>
             </div>
             <!-- أزرار الإجراءات للشهادة -->

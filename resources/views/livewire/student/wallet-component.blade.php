@@ -2,7 +2,7 @@
 
     <!-- Header Section -->
     <div>
-        <h3 class="text-2xl font-black dark:text-white mb-2">المحفظة المالية 💳</h3>
+        <h3 class="text-2xl font-black dark:text-white mb-2 flex items-center gap-2">المحفظة المالية <i class="fa-solid fa-wallet text-primary"></i></h3>
         <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">إدارة رصيدك وعمليات الدفع بسهولة وأمان.</p>
     </div>
 

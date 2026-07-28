@@ -10,20 +10,27 @@ use App\Models\QuizRetakeRequest;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Livewire\WithPagination;
+use Livewire\WithFileUploads;
 
 class ExamsAssignmentsList extends Component
 {
-    use WithPagination;
+    use WithPagination, WithFileUploads;
 
     public $activeTab = 'assignments'; // 'assignments' or 'exams'
     public $assignmentFilter = 'all'; // 'all', 'pending', 'submitted', 'late'
     public $examFilter = 'all'; // 'all', 'available', 'passed', 'failed'
 
-    // Modals state
+    // Modals state (Exams)
     public $examToStart = null;
     public $examToStartTitle = '';
     public $examToRetake = null;
     public $retakeReason = '';
+
+    // Modals state (Assignments)
+    public $assignmentToSubmit = null;
+    public $assignmentToSubmitTitle = '';
+    public $assignmentFile;
+    public $assignmentNote = '';
 
     public function setTab($tab)
     {
@@ -58,7 +65,9 @@ class ExamsAssignmentsList extends Component
         if ($this->assignmentFilter === 'pending') {
             $assignmentsQuery->whereDoesntHave('submissions', function ($query) use ($student) {
                 $query->where('student_id', $student->id);
-            })->where('due_date', '>=', now());
+            })->where(function($query) {
+                $query->whereNull('due_date')->orWhere('due_date', '>=', now());
+            });
         } elseif ($this->assignmentFilter === 'submitted') {
             $assignmentsQuery->whereHas('submissions', function ($query) use ($student) {
                 $query->where('student_id', $student->id);
@@ -66,7 +75,7 @@ class ExamsAssignmentsList extends Component
         } elseif ($this->assignmentFilter === 'late') {
             $assignmentsQuery->whereDoesntHave('submissions', function ($query) use ($student) {
                 $query->where('student_id', $student->id);
-            })->where('due_date', '<', now());
+            })->whereNotNull('due_date')->where('due_date', '<', now());
         }
 
         $assignments = $assignmentsQuery->latest('due_date')->paginate(9, ['*'], 'assignmentsPage');

@@ -6,7 +6,7 @@
 
     <!-- Header -->
     <div>
-        <h1 class="text-3xl font-black dark:text-white mb-2">الامتحانات والواجبات</h1>
+        <h1 class="text-3xl font-black dark:text-white mb-2 flex items-center gap-3">الامتحانات والواجبات <i class="fa-solid fa-file-signature text-primary"></i></h1>
         <p class="text-slate-500 dark:text-slate-400 font-medium">تابع التقييمات المطلوبة منك وأنجزها في الوقت المحدد</p>
     </div>
 
@@ -66,7 +66,7 @@
                                     تم التسليم <i class="fa-solid fa-check ml-1"></i>
                                 </button>
                             @else
-                                <a href="#" class="px-5 py-2.5 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl w-full text-center transition-colors">
+                                <a href="{{ route('student.assignments.submit', $assignment->id) }}" class="px-5 py-2.5 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl w-full text-center transition-colors block">
                                     تسليم الواجب
                                 </a>
                             @endif
@@ -177,6 +177,7 @@
                 {{ $exams->links() }}
             </div>
         </div>
+    @endif
 
     <!-- Start Exam Modal -->
     <div x-data="{ open: false }" 
@@ -252,6 +253,6 @@
             </form>
         </div>
     </div>
-</div>
-    @endif
+
+
 </div>

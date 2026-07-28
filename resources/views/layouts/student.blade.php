@@ -172,12 +172,12 @@
                     <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">المالية والمشتريات</p>
                 </div>
 
-                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                <a href="{{ route('student.wallet') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl {{ request()->routeIs('student.wallet') ? 'bg-primary text-white font-bold shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} transition-colors font-bold">
                     <i class="fa-solid fa-wallet w-5 text-center"></i>
                     <span>المحفظة المالية</span>
                 </a>
 
-                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                <a href="{{ route('student.charge-code') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl {{ request()->routeIs('student.charge-code') ? 'bg-primary text-white font-bold shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} transition-colors font-bold">
                     <i class="fa-solid fa-barcode w-5 text-center"></i>
                     <span>شحن الأكواد</span>
                 </a>

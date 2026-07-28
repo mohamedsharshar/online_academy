@@ -54,8 +54,10 @@ Route::middleware('auth')->group(function () {
     // Student Routes
     Route::prefix('student')->name('student.')->middleware('student')->group(function () {
         Route::get('/dashboard', StudentDashboardController::class)->name('dashboard');
-        // Route::get('/wallet', \App\Livewire\Student\Wallet\WalletBalance::class)->name('student.wallet');
-        
+        Route::get('/wallet', \App\Livewire\Student\WalletComponent::class)->name('wallet');
+        Route::get('/charge-code', \App\Livewire\Student\ChargeCenterCodeComponent::class)->name('charge-code');
+        Route::get('/assignments/{assignment}/submit', \App\Livewire\Student\SubmitAssignment::class)->name('assignments.submit');
+
         // Certificates
         Route::get('/certificates', \App\Livewire\Student\CertificatesList::class)->name('certificates');
         Route::get('/my-courses', \App\Livewire\Student\MyCoursesList::class)->name('my-courses');
