@@ -151,17 +151,18 @@
                     <span>المحادثات</span>
                 </a>
 
-                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                <a href="{{ route('student.live-sessions') }}" class="{{ request()->routeIs('student.live-sessions') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
                     <i class="fa-solid fa-video w-5 text-center"></i>
                     <span>حصص البث المباشر</span>
                 </a>
 
-                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+
+                <a href="{{ route('student.exams-assignments') }}" class="{{ request()->routeIs('student.exams-assignments') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
                     <i class="fa-solid fa-file-pen w-5 text-center"></i>
                     <span>الامتحانات والواجبات</span>
                 </a>
 
-                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                <a href="{{ route('student.certificates') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl {{ request()->routeIs('student.certificates') ? 'bg-primary text-white font-bold shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} transition-colors">
                     <i class="fa-solid fa-certificate w-5 text-center"></i>
                     <span>شهاداتي</span>
                 </a>
@@ -375,6 +376,7 @@
                 @endif
             </div>
 
+            <x-ui.toast />
         </main>
     </div>
     </div> <!-- End Alpine Wrapper -->

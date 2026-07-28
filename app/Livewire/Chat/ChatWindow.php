@@ -81,7 +81,11 @@ class ChatWindow extends Component
         $this->conversation->update(['last_message_at' => now()]);
 
         // Broadcast event
-        broadcast(new MessageSent($message))->toOthers();
+        try {
+            broadcast(new MessageSent($message))->toOthers();
+        } catch (\Exception $e) {
+            // Ignore broadcasting errors if Reverb is offline or socket ID is undefined
+        }
 
         $this->reset(['body', 'attachment', 'audio']);
         $this->loadMessages();

@@ -68,7 +68,7 @@ class ChatList extends Component
             // Get available teachers from enrolled courses
             $this->availableTeachers = \App\Models\Course::whereHas('enrollments', function ($query) use ($user) {
                 $query->where('student_id', $user->student->id);
-            })->with('teacher')->get()->pluck('teacher')->unique('id')->values();
+            })->with('teacher')->get()->pluck('teacher')->filter()->unique('id')->values();
         } else {
             if (!$user->teacher) return;
             $this->conversations = Conversation::where('teacher_id', $user->teacher->id)

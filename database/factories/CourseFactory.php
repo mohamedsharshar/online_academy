@@ -18,7 +18,11 @@ class CourseFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'uuid' => \Illuminate\Support\Str::uuid(),
+            'title' => $this->faker->sentence(),
+            'slug' => $this->faker->slug(),
+            'teacher_id' => \App\Models\User::factory()->create()->id,
+            'status' => 'published',
         ];
     }
 }

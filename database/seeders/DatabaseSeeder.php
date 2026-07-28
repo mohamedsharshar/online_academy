@@ -53,6 +53,9 @@ class DatabaseSeeder extends Seeder
             SettingSeeder::class,
             BannerSeeder::class,
             ActivityLogSeeder::class,
+            DummyCoursesSeeder::class,
+            MockDataSeeder::class,
+            StudentFeaturesSeeder::class,
         ]);
     }
 }

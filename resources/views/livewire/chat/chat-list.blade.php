@@ -8,7 +8,6 @@
         </div>
     </div>
 
-    {{-- Filter section for course teachers removed per user request
     @if(auth()->user()->hasRole('student') && count($this->filteredTeachers) > 0)
     <div class="px-6 py-4 bg-white dark:bg-[#121D28] border-b border-slate-200 dark:border-slate-700/50 shrink-0">
         <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">مدرسين كورساتي</h3>
@@ -26,7 +25,6 @@
         </div>
     </div>
     @endif
-    --}}
 
     <!-- Conversation List -->
     <div class="flex-1 overflow-y-auto">

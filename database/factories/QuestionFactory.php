@@ -18,7 +18,13 @@ class QuestionFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'category_id' => null,
+            'type' => 'multiple_choice',
+            'question' => $this->faker->sentence(),
+            'difficulty' => 'easy',
+            'status' => 'active',
+            'points' => 1,
+            'sort_order' => 1,
         ];
     }
 }

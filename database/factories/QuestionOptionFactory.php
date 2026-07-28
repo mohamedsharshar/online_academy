@@ -18,7 +18,10 @@ class QuestionOptionFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'question_id' => \App\Models\Question::factory(),
+            'option_text' => $this->faker->word(),
+            'is_correct' => false,
+            'sort_order' => 1,
         ];
     }
 }

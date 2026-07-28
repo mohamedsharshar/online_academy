@@ -18,7 +18,13 @@ class QuizFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'course_id' => \App\Models\Course::factory(),
+            'lesson_id' => null,
+            'title' => $this->faker->sentence(3),
+            'description' => $this->faker->paragraph,
+            'duration' => $this->faker->randomElement([15, 30, 45, 60, null]),
+            'passing_score' => 50,
+            'quiz_status' => 'published',
         ];
     }
 }
