@@ -36,11 +36,12 @@
                 @forelse($assignments as $assignment)
                     @php
                         $submission = $assignment->submissions->first();
-                        $isLate = !$submission && $assignment->due_date && $assignment->due_date->isPast();
+                        $isSubmitted = $submission && $submission->submitted_at !== null;
+                        $isLate = !$isSubmitted && $assignment->due_date && $assignment->due_date->isPast();
                     @endphp
                     <div class="bg-white dark:bg-[#131E32] rounded-3xl p-6 border border-gray-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm hover:shadow-md transition-shadow">
                         <div class="flex items-start gap-4 flex-1">
-                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 {{ $submission ? 'bg-green-50 text-green-600 dark:bg-green-500/10 dark:text-green-500' : ($isLate ? 'bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-500' : 'bg-primary/10 text-primary') }}">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 {{ $isSubmitted ? 'bg-green-50 text-green-600 dark:bg-green-500/10 dark:text-green-500' : ($isLate ? 'bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-500' : 'bg-primary/10 text-primary') }}">
                                 <i class="fa-solid fa-file-pen text-xl"></i>
                             </div>
                             <div>
@@ -52,7 +53,7 @@
                                         <i class="fa-regular fa-clock"></i> 
                                         آخر موعد: {{ $assignment->due_date ? $assignment->due_date->translatedFormat('d F Y') : 'مفتوح' }}
                                     </span>
-                                    @if($submission && $submission->grade !== null)
+                                    @if($isSubmitted && $submission->grade !== null)
                                         <span class="flex items-center gap-1.5 px-3 py-1 bg-green-50 dark:bg-green-500/10 text-green-600 dark:text-green-500 rounded-lg">
                                             الدرجة: {{ $submission->grade }} / {{ $assignment->max_grade }}
                                         </span>
@@ -61,10 +62,10 @@
                             </div>
                         </div>
                         <div class="shrink-0 flex sm:flex-col justify-end gap-2">
-                            @if($submission)
-                                <button class="px-5 py-2.5 bg-green-500 text-white font-bold rounded-xl w-full text-center cursor-default">
-                                    تم التسليم <i class="fa-solid fa-check ml-1"></i>
-                                </button>
+                            @if($isSubmitted)
+                                <a href="{{ route('student.assignments.submit', $assignment->id) }}" class="px-5 py-2.5 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl w-full text-center transition-colors block flex items-center justify-center gap-1.5" title="عرض أو تعديل الواجب">
+                                    تم التسليم <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
                             @else
                                 <a href="{{ route('student.assignments.submit', $assignment->id) }}" class="px-5 py-2.5 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl w-full text-center transition-colors block">
                                     تسليم الواجب

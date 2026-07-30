@@ -388,7 +388,7 @@
 
     <!-- Chat Modal Widget -->
     @if($showChatModal && $conversation)
-        <div class="fixed bottom-6 left-6 w-[380px] h-[550px] bg-white dark:bg-[#121D28] rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] border border-slate-200 dark:border-slate-700/50 overflow-hidden z-[90] flex flex-col transition-all duration-300 animate-fade-in-up">
+        <div class="fixed bottom-6 left-6 w-[90vw] md:w-[450px] h-[80vh] max-h-[700px] bg-white dark:bg-[#121D28] rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] border border-slate-200 dark:border-slate-700/50 overflow-hidden z-[90] flex flex-col transition-all duration-300 animate-fade-in-up">
             <!-- Close button overlay for the chat -->
             <div class="absolute top-4 left-4 z-50">
                 <button wire:click="$set('showChatModal', false)" class="text-slate-400 hover:text-red-500 dark:hover:text-red-400 bg-white/80 dark:bg-[#121D28]/80 backdrop-blur rounded-full w-8 h-8 flex items-center justify-center transition-colors shadow-sm">

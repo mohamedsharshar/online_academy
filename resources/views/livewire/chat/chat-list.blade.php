@@ -8,17 +8,21 @@
         </div>
     </div>
 
-    @if(auth()->user()->hasRole('student') && count($this->filteredTeachers) > 0)
+    @if(auth()->user()->hasRole('student') && count($this->filteredCourses) > 0)
     <div class="px-6 py-4 bg-white dark:bg-[#121D28] border-b border-slate-200 dark:border-slate-700/50 shrink-0">
-        <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">مدرسين كورساتي</h3>
+        <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">كورساتي</h3>
         <div class="flex gap-4 overflow-x-auto pb-2 form-scrollbar">
-            @foreach($this->filteredTeachers as $teacher)
-            <button wire:click="startNewConversation({{ $teacher->id }})" class="flex flex-col items-center flex-shrink-0 gap-2 focus:outline-none cursor-pointer group">
-                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold shadow-sm border border-primary/20 group-hover:bg-primary/20 transition-colors text-lg">
-                    {{ mb_substr($teacher->name ?? 'T', 0, 1, 'UTF-8') }}
+            @foreach($this->filteredCourses as $course)
+            <button wire:click="startNewConversation({{ $course->teacher_id }}, {{ $course->id }})" class="flex flex-col items-center flex-shrink-0 gap-2 focus:outline-none cursor-pointer group w-20" title="{{ $course->title }} ({{ $course->teacher->name ?? 'مدرس' }})">
+                <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold shadow-sm border border-primary/20 group-hover:bg-primary/20 transition-colors text-lg overflow-hidden">
+                    @if($course->cover_image)
+                        <img src="{{ Storage::url($course->cover_image) }}" alt="{{ $course->title }}" class="w-full h-full object-cover">
+                    @else
+                        <i class="fa-solid fa-book-open text-xl"></i>
+                    @endif
                 </div>
-                <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 w-16 text-center truncate">
-                    {{ explode(' ', $teacher->name ?? 'Teacher')[0] }}
+                <span class="text-[10px] font-bold text-slate-600 dark:text-slate-300 w-full text-center truncate">
+                    {{ $course->title }}
                 </span>
             </button>
             @endforeach

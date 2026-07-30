@@ -27,7 +27,7 @@
                 </div>
             </div>
 
-            <a href="{{ route('student.exams-assignments') }}" class="inline-flex items-center justify-center px-8 py-3 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold transition-all shadow-md hover:shadow-lg gap-2">
+            <a href="{{ route('student.exams-assignments', ['activeTab' => 'exams']) }}" class="inline-flex items-center justify-center px-8 py-3 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold transition-all shadow-md hover:shadow-lg gap-2">
                 <i class="fa-solid fa-arrow-right"></i>
                 العودة للامتحانات
             </a>

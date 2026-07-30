@@ -39,7 +39,7 @@
 
                     <!-- Top Tags -->
                     <div class="absolute top-4 right-4 flex gap-2">
-                        @if($session->status === 'live')
+                        @if($session->dynamic_status === 'live')
                             <div class="bg-red-500/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-lg flex items-center gap-2">
                                 <span class="relative flex h-2 w-2">
                                   <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-200 opacity-75"></span>
@@ -47,11 +47,11 @@
                                 </span>
                                 مباشر
                             </div>
-                        @elseif($session->status === 'upcoming')
+                        @elseif($session->dynamic_status === 'upcoming')
                             <div class="bg-blue-500/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-lg flex items-center gap-1.5">
                                 <i class="fa-solid fa-clock"></i> قادمة
                             </div>
-                        @elseif($session->status === 'recorded')
+                        @elseif($session->dynamic_status === 'recorded')
                             <div class="bg-slate-800/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-lg flex items-center gap-1.5">
                                 <i class="fa-solid fa-play-circle"></i> مسجلة
                             </div>
@@ -93,15 +93,15 @@
                     </div>
 
                     <div class="mt-6">
-                        @if($session->status === 'live')
+                        @if($session->dynamic_status === 'live')
                             <a href="{{ $session->meeting_provider === 'jitsi' ? route('student.live-sessions.room', $session->uuid) : ($session->meeting_url ?? '#') }}" class="block w-full text-center bg-red-500 text-white hover:bg-red-600 font-bold py-3 rounded-xl shadow-md shadow-red-500/20 hover:-translate-y-0.5 transition-all">
                                 الانضمام للبث
                             </a>
-                        @elseif($session->status === 'upcoming')
+                        @elseif($session->dynamic_status === 'upcoming')
                             <button wire:click="remindMe({{ $session->id }})" class="w-full text-center bg-primary/10 text-primary hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30 font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-2">
                                 <i class="fa-regular fa-bell"></i> تذكير بموعد الحصة
                             </button>
-                        @elseif($session->status === 'recorded')
+                        @elseif($session->dynamic_status === 'recorded')
                             <a href="{{ $session->recorded_url ?? '#' }}" @if(!$session->recorded_url) onclick="event.preventDefault(); window.dispatchEvent(new CustomEvent('notify', {detail: {message: 'رابط التسجيل غير متوفر حالياً', type: 'error'}}))" @else target="_blank" @endif class="block w-full text-center bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 font-bold py-3 rounded-xl transition-all">
                                 <i class="fa-solid fa-play ml-2"></i> مشاهدة التسجيل
                             </a>

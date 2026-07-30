@@ -146,11 +146,6 @@
                     <span>كورساتي</span>
                 </a>
 
-                <a href="{{ route('chat.index') }}" class="{{ request()->routeIs('chat.*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
-                    <i class="fa-solid fa-comments w-5 text-center"></i>
-                    <span>المحادثات</span>
-                </a>
-
                 <a href="{{ route('student.live-sessions') }}" class="{{ request()->routeIs('student.live-sessions') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
                     <i class="fa-solid fa-video w-5 text-center"></i>
                     <span>حصص البث المباشر</span>

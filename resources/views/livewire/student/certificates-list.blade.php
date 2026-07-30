@@ -10,11 +10,11 @@
             </div>
             <!-- أزرار الإجراءات للشهادة -->
             <div class="flex gap-3">
-                <button class="bg-white dark:bg-darkCard border border-gray-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary hover:border-primary font-bold py-2.5 px-4 rounded-xl transition-all shadow-sm flex items-center gap-2 text-sm">
+                <button onclick="window.printCertificate()" class="bg-white dark:bg-darkCard border border-gray-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary hover:border-primary font-bold py-2.5 px-4 rounded-xl transition-all shadow-sm flex items-center gap-2 text-sm">
                     <i class="fa-solid fa-print"></i>
                     طباعة
                 </button>
-                <button class="bg-primary text-white hover:bg-primaryDark font-bold py-2.5 px-6 rounded-xl transition-all shadow-md shadow-primary/30 flex items-center gap-2 text-sm">
+                <button onclick="window.downloadPDF()" class="bg-primary text-white hover:bg-primaryDark font-bold py-2.5 px-6 rounded-xl transition-all shadow-md shadow-primary/30 flex items-center gap-2 text-sm">
                     <i class="fa-solid fa-download"></i>
                     تحميل PDF
                 </button>
@@ -147,10 +147,10 @@
                         <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-4">أ. {{ $cert->course->teacher->name ?? 'معلم الدورة' }} • تم الإصدار: {{ $cert->created_at->translatedFormat('d F Y') }}</p>
                     </div>
                     <div class="flex gap-2">
-                        <button class="flex-1 bg-primary/10 text-primary hover:bg-primary hover:text-white font-bold py-2 rounded-xl transition-colors text-sm flex justify-center items-center gap-2">
+                        <button onclick="window.downloadPDF()" class="flex-1 bg-primary/10 text-primary hover:bg-primary hover:text-white font-bold py-2 rounded-xl transition-colors text-sm flex justify-center items-center gap-2">
                             <i class="fa-solid fa-download"></i> PDF
                         </button>
-                        <button class="bg-gray-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-blue-500 hover:text-white font-bold w-10 rounded-xl transition-colors flex justify-center items-center" title="مشاركة على لينكد إن">
+                        <button onclick="window.shareLinkedIn()" class="bg-gray-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-blue-500 hover:text-white font-bold w-10 rounded-xl transition-colors flex justify-center items-center" title="مشاركة على لينكد إن">
                             <i class="fa-brands fa-linkedin-in"></i>
                         </button>
                     </div>
@@ -160,4 +160,32 @@
         </div>
     </div>
     @endif
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        window.printCertificate = function() {
+            var printContents = document.querySelector('.certificate-container').outerHTML;
+            var originalContents = document.body.innerHTML;
+            document.body.innerHTML = printContents;
+            window.print();
+            document.body.innerHTML = originalContents;
+            location.reload();
+        };
+        
+        window.downloadPDF = function() {
+            var element = document.querySelector('.certificate-container');
+            var opt = {
+                margin:       0.2,
+                filename:     'certificate.pdf',
+                image:        { type: 'jpeg', quality: 1 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'landscape' }
+            };
+            html2pdf().set(opt).from(element).save();
+        };
+        
+        window.shareLinkedIn = function() {
+            window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href), '_blank', 'width=600,height=600');
+        };
+    </script>
 </div>

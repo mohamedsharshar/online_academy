@@ -11,14 +11,22 @@ use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\WithFileUploads;
+use Livewire\Attributes\Url;
 
 class ExamsAssignmentsList extends Component
 {
     use WithPagination, WithFileUploads;
 
+    #[Url]
     public $activeTab = 'assignments'; // 'assignments' or 'exams'
+    
+    #[Url]
     public $assignmentFilter = 'all'; // 'all', 'pending', 'submitted', 'late'
+    
+    #[Url]
     public $examFilter = 'all'; // 'all', 'available', 'passed', 'failed'
+
+
 
     // Modals state (Exams)
     public $examToStart = null;
@@ -64,17 +72,17 @@ class ExamsAssignmentsList extends Component
 
         if ($this->assignmentFilter === 'pending') {
             $assignmentsQuery->whereDoesntHave('submissions', function ($query) use ($student) {
-                $query->where('student_id', $student->id);
+                $query->where('student_id', $student->id)->whereNotNull('submitted_at');
             })->where(function($query) {
                 $query->whereNull('due_date')->orWhere('due_date', '>=', now());
             });
         } elseif ($this->assignmentFilter === 'submitted') {
             $assignmentsQuery->whereHas('submissions', function ($query) use ($student) {
-                $query->where('student_id', $student->id);
+                $query->where('student_id', $student->id)->whereNotNull('submitted_at');
             });
         } elseif ($this->assignmentFilter === 'late') {
             $assignmentsQuery->whereDoesntHave('submissions', function ($query) use ($student) {
-                $query->where('student_id', $student->id);
+                $query->where('student_id', $student->id)->whereNotNull('submitted_at');
             })->whereNotNull('due_date')->where('due_date', '<', now());
         }
 

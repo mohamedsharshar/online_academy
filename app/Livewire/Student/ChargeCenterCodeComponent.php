@@ -35,30 +35,36 @@ class ChargeCenterCodeComponent extends Component
         try {
             DB::beginTransaction();
 
-            $student = auth()->user()->student;
-            $wallet = $student->wallet;
+            $user = auth()->user();
+            $wallet = $user->wallet;
 
             if (!$wallet) {
-                $wallet = $student->wallet()->create(['balance' => 0]);
+                $wallet = $user->wallet()->create(['balance' => 0]);
             }
+
+            $balanceBefore = $wallet->balance;
 
             // Update code
             $centerCode->update([
                 'is_used' => true,
-                'used_by' => auth()->id(),
+                'used_by' => $user->id,
                 'used_at' => now(),
             ]);
 
             // Add to wallet
             $wallet->increment('balance', $centerCode->amount);
+            $balanceAfter = $wallet->balance;
 
             // Log transaction
             WalletTransaction::create([
                 'wallet_id' => $wallet->id,
-                'type' => 'deposit',
+                'transaction_number' => 'TRX-' . strtoupper(uniqid()),
+                'type' => 'credit',
+                'source' => 'center_code',
                 'amount' => $centerCode->amount,
-                'description' => 'شحن رصيد من كود سنتر: ' . $centerCode->code,
-                'balance_after' => $wallet->balance,
+                'balance_before' => $balanceBefore,
+                'balance_after' => $balanceAfter,
+                'meta' => ['description' => 'شحن رصيد من كود سنتر: ' . $centerCode->code],
             ]);
 
             DB::commit();
@@ -68,7 +74,7 @@ class ChargeCenterCodeComponent extends Component
 
         } catch (\Exception $e) {
             DB::rollBack();
-            $this->addError('code', 'حدث خطأ أثناء شحن الكود، يرجى المحاولة لاحقاً.');
+            $this->addError('code', 'حدث خطأ: ' . $e->getMessage());
         }
     }
 

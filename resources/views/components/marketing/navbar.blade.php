@@ -57,7 +57,7 @@
                                     <div class="w-8 h-8 rounded-full bg-slate-600 flex items-center justify-center shrink-0">
                                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
                                     </div>
-                                    <span class="font-bold text-sm">0 جنيه</span>
+                                    <span class="font-bold text-sm">{{ auth()->user()->wallet?->balance ?? 0 }} جنيه</span>
                                 </div>
                             </button>
 
@@ -170,7 +170,7 @@
                                     </div>
                                     <div>
                                         <p class="font-bold text-slate-800 dark:text-white text-sm">أهلاً {{ explode(' ', auth()->user()->name)[0] }}</p>
-                                        <p class="text-xs text-slate-500 font-semibold mt-0.5">الرصيد: 0 جنيه</p>
+                                        <p class="text-xs text-slate-500 font-semibold mt-0.5">الرصيد: {{ auth()->user()->wallet?->balance ?? 0 }} جنيه</p>
                                     </div>
                                 </div>
                                 <a href="{{ route('dashboard') }}" class="text-center font-bold bg-primary text-white py-2.5 px-5 rounded-xl">لوحة التحكم</a>

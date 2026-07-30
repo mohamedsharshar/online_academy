@@ -12,7 +12,7 @@ use Livewire\Component;
 class ChatList extends Component
 {
     public $conversations = [];
-    public $availableTeachers = [];
+    public $enrolledCourses = [];
     public $activeConversationId = null;
     public $search = '';
 
@@ -39,16 +39,16 @@ class ChatList extends Component
         });
     }
 
-    public function getFilteredTeachersProperty()
+    public function getFilteredCoursesProperty()
     {
         if (empty($this->search)) {
-            return $this->availableTeachers;
+            return $this->enrolledCourses;
         }
 
         $term = strtolower($this->search);
 
-        return collect($this->availableTeachers)->filter(function ($teacher) use ($term) {
-            $name = strtolower($teacher->name ?? '');
+        return collect($this->enrolledCourses)->filter(function ($course) use ($term) {
+            $name = strtolower($course->title ?? '');
             return str_contains($name, $term);
         });
     }
@@ -61,17 +61,19 @@ class ChatList extends Component
         if ($user->hasRole('student')) {
             if (!$user->student) return;
             $this->conversations = Conversation::where('student_id', $user->student->id)
+                ->whereNotNull('course_id')
                 ->with(['teacher.user', 'course'])
                 ->orderByDesc('last_message_at')
                 ->get();
             
-            // Get available teachers from enrolled courses
-            $this->availableTeachers = \App\Models\Course::whereHas('enrollments', function ($query) use ($user) {
+            // Get available courses for student to start a chat with the teacher
+            $this->enrolledCourses = \App\Models\Course::whereHas('enrollments', function ($query) use ($user) {
                 $query->where('student_id', $user->student->id);
-            })->with('teacher')->get()->pluck('teacher')->filter()->unique('id')->values();
+            })->with('teacher')->get();
         } else {
             if (!$user->teacher) return;
             $this->conversations = Conversation::where('teacher_id', $user->teacher->id)
+                ->whereNotNull('course_id')
                 ->with(['student.user', 'course'])
                 ->orderByDesc('last_message_at')
                 ->get();
