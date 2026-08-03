@@ -21,9 +21,10 @@ class MarketingController extends Controller
         return view('landing.teachers');
     }
 
-    public function courses()
+    public function courseShow($slug)
     {
-        return view('landing.courses');
+        $course = \App\Models\Course::where('slug', $slug)->with(['teacher', 'subject', 'grade', 'sections.lessons'])->firstOrFail();
+        return view('landing.course-show', compact('course'));
     }
 
     public function pricing()

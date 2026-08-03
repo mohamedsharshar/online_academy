@@ -16,6 +16,7 @@
     <!-- Marketing assets -->
     @vite(['resources/css/marketing.css', 'resources/js/app.js'])
 
+
     @stack('styles')
 </head>
 <body class="bg-lightBg dark:bg-darkBg text-textColor dark:text-white min-h-screen relative overflow-x-hidden font-sans">
@@ -25,12 +26,14 @@
     <x-marketing.navbar />
 
     <main>
-        {{ $slot }}
+        {{ $slot ?? '' }}
+        @yield('content')
     </main>
 
     <x-marketing.footer />
 
     @stack('scripts')
+
 
     <x-dev-livereload />
 </body>

@@ -10,10 +10,14 @@ use Livewire\Component;
 class Settings extends Component
 {
     public string $name = '';
+    public string $email = '';
     public ?string $phone = '';
     public ?string $bio = '';
     public string $timezone = 'UTC';
     public string $language = 'en';
+    public ?string $governorate = '';
+    public ?string $gender = '';
+    public ?string $birth_date = '';
 
     public string $current_password = '';
     public string $password = '';
@@ -23,28 +27,38 @@ class Settings extends Component
     {
         $user = Auth::user();
         $this->name = $user->name;
+        $this->email = $user->email;
         $this->phone = $user->phone;
         $this->bio = $user->bio;
         $this->timezone = $user->timezone ?? 'UTC';
-        $this->language = $user->language ?? 'en';
+        $this->language = $user->language ?? 'ar';
+        $this->governorate = $user->governorate;
+        $this->gender = $user->gender;
+        $this->birth_date = $user->birth_date;
     }
 
     public function updateProfile(ProfileService $profileService)
     {
         $this->validate([
             'name' => 'required|string|max:255',
-            'phone' => 'nullable|string',
+            'phone' => 'nullable|string|max:20',
             'bio' => 'nullable|string',
             'timezone' => 'required|string',
             'language' => 'required|string',
+            'governorate' => 'nullable|string|max:255',
+            'gender' => 'nullable|in:male,female',
+            'birth_date' => 'nullable|date',
         ]);
 
         $profileService->updateProfile(Auth::user(), [
             'name' => $this->name,
-            'phone' => $this->phone,
-            'bio' => $this->bio,
+            'phone' => $this->phone ?: null,
+            'bio' => $this->bio ?: null,
             'timezone' => $this->timezone,
             'language' => $this->language,
+            'governorate' => $this->governorate ?: null,
+            'gender' => $this->gender ?: null,
+            'birth_date' => $this->birth_date ?: null,
         ]);
 
         session()->flash('profile_message', 'Profile updated successfully.');
@@ -65,6 +79,7 @@ class Settings extends Component
 
     public function render()
     {
-        return view('livewire.profile.settings')->layout('layouts.app');
+        $layout = Auth::user() && Auth::user()->hasRole('student') ? 'layouts.student' : 'layouts.app';
+        return view('livewire.profile.settings')->layout($layout);
     }
 }

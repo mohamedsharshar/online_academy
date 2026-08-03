@@ -41,6 +41,10 @@
                     </svg>
                 </button>
 
+                @auth
+                    @livewire('cart.cart-icon')
+                @endauth
+
                 <!-- Desktop Auth Buttons -->
                 <div class="hidden lg:flex items-center gap-3">
                     @auth

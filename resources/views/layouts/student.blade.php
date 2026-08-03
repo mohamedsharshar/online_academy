@@ -177,7 +177,7 @@
                     <span>شحن الأكواد</span>
                 </a>
 
-                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                <a href="{{ route('student.purchases') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl {{ request()->routeIs('student.purchases') ? 'bg-primary text-white font-bold shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} transition-colors font-bold">
                     <i class="fa-solid fa-cart-shopping w-5 text-center"></i>
                     <span>مشترياتي</span>
                 </a>
@@ -187,17 +187,12 @@
                     <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">الحساب والدعم</p>
                 </div>
 
-                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                <a href="{{ route('student.favorites') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl {{ request()->routeIs('student.favorites') ? 'bg-primary text-white font-bold shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} transition-colors font-bold">
                     <i class="fa-solid fa-heart w-5 text-center"></i>
                     <span>المفضلة</span>
                 </a>
 
-                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
-                    <i class="fa-solid fa-headset w-5 text-center"></i>
-                    <span>الدعم الفني</span>
-                </a>
-
-                <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary transition-colors font-bold">
+                <a href="{{ route('profile.settings') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl {{ request()->routeIs('profile.settings') ? 'bg-primary text-white font-bold shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} transition-colors font-bold">
                     <i class="fa-solid fa-gear w-5 text-center"></i>
                     <span>الإعدادات</span>
                 </a>

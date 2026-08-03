@@ -10,8 +10,8 @@ class Order extends Model
     /** @use HasFactory<\Database\Factories\OrderFactory> */
     use HasFactory;
 
-    protected $fillable = ['student_id', 'subtotal', 'discount', 'tax', 'total', 'status'];
-    public function student() { return $this->belongsTo(Student::class); }
+    protected $fillable = ['user_id', 'subtotal', 'discount', 'tax', 'total', 'status'];
+    public function user() { return $this->belongsTo(User::class); }
     public function items() { return $this->hasMany(OrderItem::class); }
     public function payments() { return $this->hasMany(Payment::class); }
     

@@ -18,7 +18,8 @@ use App\Http\Controllers\DevController;
 Route::get('/', [MarketingController::class, 'home'])->name('home');
 Route::get('/about', [MarketingController::class, 'about'])->name('about');
 Route::get('/teachers', [MarketingController::class, 'teachers'])->name('teachers');
-Route::get('/courses', [MarketingController::class, 'courses'])->name('courses');
+Route::get('/courses', \App\Livewire\Landing\CourseCatalog::class)->name('courses');
+Route::get('/courses/{course:slug}', [MarketingController::class, 'courseShow'])->name('course.show');
 Route::get('/pricing', [MarketingController::class, 'pricing'])->name('pricing');
 Route::get('/faq', [MarketingController::class, 'faq'])->name('faq');
 Route::get('/blog', [MarketingController::class, 'blog'])->name('blog');
@@ -48,6 +49,9 @@ Route::middleware('auth')->group(function () {
     // Logout
     Route::post('/logout', LogoutController::class)->name('logout');
 
+    // Checkout
+    Route::get('/checkout', \App\Livewire\Checkout\CheckoutPage::class)->name('checkout');
+
     // Dashboard Redirect (role-based)
     Route::get('/dashboard', DashboardRedirectController::class)->name('dashboard');
 
@@ -58,8 +62,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/charge-code', \App\Livewire\Student\ChargeCenterCodeComponent::class)->name('charge-code');
         Route::get('/assignments/{assignment}/submit', \App\Livewire\Student\SubmitAssignment::class)->name('assignments.submit');
 
-        // Certificates
+        // Certificates & History
         Route::get('/certificates', \App\Livewire\Student\CertificatesList::class)->name('certificates');
+        Route::get('/purchases', \App\Livewire\Student\Ecommerce\MyPurchases::class)->name('purchases');
+        Route::get('/favorites', \App\Livewire\Student\MyFavorites::class)->name('favorites');
         Route::get('/my-courses', \App\Livewire\Student\MyCoursesList::class)->name('my-courses');
         Route::get('/exams-assignments', \App\Livewire\Student\ExamsAssignmentsList::class)->name('exams-assignments');
         Route::get('/exams/{quiz}/take', \App\Livewire\Student\TakeExam::class)->name('exams.take');
