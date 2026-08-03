@@ -23,7 +23,7 @@ class CheckoutPage extends Component
     {
         $this->cart = Cart::where('user_id', Auth::id())->first();
 
-        if (!$this->cart || $this->cart->total_amount <= 0) {
+        if (!$this->cart) {
             return redirect()->route('courses');
         }
 
@@ -31,6 +31,12 @@ class CheckoutPage extends Component
         
         if ($this->cartItems->isEmpty()) {
             return redirect()->route('courses');
+        }
+
+        // Sync total_amount from actual items to prevent stale data issues
+        $calculatedTotal = $this->cartItems->sum('price');
+        if ((float) $this->cart->total_amount !== (float) $calculatedTotal) {
+            $this->cart->update(['total_amount' => $calculatedTotal]);
         }
     }
 
@@ -86,13 +92,18 @@ class CheckoutPage extends Component
                         'order_id' => $order->id,
                         'course_id' => $item->course_id,
                         'price' => $item->price,
-                        'quantity' => 1,
                         'total' => $item->price,
                     ]);
 
+                    // Ensure student record exists
+                    $student = $user->student;
+                    if (!$student) {
+                        $student = $user->student()->create([]);
+                    }
+
                     // Enroll student
                     Enrollment::firstOrCreate([
-                        'student_id' => $user->id,
+                        'student_id' => $student->id,
                         'course_id' => $item->course_id,
                     ], [
                         'order_id' => $order->id,
@@ -132,7 +143,6 @@ class CheckoutPage extends Component
                         'order_id' => $order->id,
                         'course_id' => $item->course_id,
                         'price' => $item->price,
-                        'quantity' => 1,
                         'total' => $item->price,
                     ]);
                 }

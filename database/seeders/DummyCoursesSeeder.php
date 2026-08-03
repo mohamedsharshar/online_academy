@@ -145,16 +145,6 @@ class DummyCoursesSeeder extends Seeder
                             'preview' => ($s == 1 && $l == 1) // First lesson is preview
                         ]
                     );
-
-                    // Add a Video record for the lesson
-                    \App\Models\Video::updateOrCreate(
-                        ['lesson_id' => $lesson->id],
-                        [
-                            'video_url' => '/videos/Persent.mp4',
-                            'provider' => 'local',
-                            'duration' => $lesson->duration,
-                        ]
-                    );
                 }
             }
         }

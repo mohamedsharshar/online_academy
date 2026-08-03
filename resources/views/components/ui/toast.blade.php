@@ -1,5 +1,13 @@
 <div
     x-data="{ show: false, message: '', type: 'success' }"
+    x-init="
+        @if(session()->has('success'))
+            setTimeout(() => { $dispatch('notify', { message: '{{ session('success') }}', type: 'success' }) }, 100);
+        @endif
+        @if(session()->has('error'))
+            setTimeout(() => { $dispatch('notify', { message: '{{ session('error') }}', type: 'error' }) }, 100);
+        @endif
+    "
     x-on:notify.window="let data = $event.detail.message ? $event.detail : $event.detail[0]; show = true; message = data.message; type = data.type; setTimeout(() => { show = false }, 4000)"
     x-show="show"
     x-transition:enter="transition ease-out duration-300 transform"

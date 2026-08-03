@@ -28,10 +28,16 @@ class AddToCart extends Component
     public function checkStatus()
     {
         if (Auth::check()) {
-            $this->isEnrolled = Enrollment::where('student_id', Auth::id())
-                ->where('course_id', $this->courseId)
-                ->whereIn('status', ['active', 'completed'])
-                ->exists();
+            $student = Auth::user()->student;
+            
+            if ($student) {
+                $this->isEnrolled = Enrollment::where('student_id', $student->id)
+                    ->where('course_id', $this->courseId)
+                    ->whereIn('status', ['active', 'completed'])
+                    ->exists();
+            } else {
+                $this->isEnrolled = false;
+            }
 
             if (!$this->isEnrolled) {
                 $cart = Cart::where('user_id', Auth::id())->first();
@@ -80,12 +86,16 @@ class AddToCart extends Component
             'order_id' => $order->id,
             'course_id' => $course->id,
             'price' => 0,
-            'quantity' => 1,
             'total' => 0,
         ]);
 
+        $student = $user->student;
+        if (!$student) {
+            $student = $user->student()->create([]);
+        }
+
         Enrollment::create([
-            'student_id' => $user->id,
+            'student_id' => $student->id,
             'course_id' => $course->id,
             'order_id' => $order->id,
             'status' => 'active',
@@ -120,6 +130,11 @@ class AddToCart extends Component
             'cart_id' => $cart->id,
             'course_id' => $course->id,
             'price' => $course->price,
+        ]);
+
+        // Recalculate cart total from all items
+        $cart->update([
+            'total_amount' => CartItem::where('cart_id', $cart->id)->sum('price'),
         ]);
 
         $this->isInCart = true;
