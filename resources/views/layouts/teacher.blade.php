@@ -136,26 +136,31 @@
                     <span>نظرة عامة</span>
                 </a>
 
-                <a href="#" class="text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
+                <a href="{{ route('teacher.courses') }}" class="{{ request()->routeIs('teacher.courses*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
                     <i class="fa-solid fa-layer-group w-5 text-center"></i>
                     <span>إدارة الكورسات</span>
                 </a>
 
-                <a href="#" class="text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
+                <a href="{{ route('teacher.students') }}" class="{{ request()->routeIs('teacher.students') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
                     <i class="fa-solid fa-users w-5 text-center"></i>
                     <span>طلابي</span>
                 </a>
 
-                <a href="#" class="text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
-                    <i class="fa-solid fa-video w-5 text-center"></i>
-                    <span>حصص البث المباشر</span>
+                <a href="{{ route('teacher.quizzes') }}" class="{{ request()->routeIs('teacher.quizzes*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
+                    <i class="fa-solid fa-clipboard-question w-5 text-center"></i>
+                    <span>الاختبارات</span>
+                </a>
+
+                <a href="{{ route('teacher.assignments') }}" class="{{ request()->routeIs('teacher.assignments*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
+                    <i class="fa-solid fa-file-pen w-5 text-center"></i>
+                    <span>الواجبات</span>
                 </a>
 
                 <div class="px-4 pb-2 pt-4 border-t border-gray-100 dark:border-slate-800 mt-2">
                     <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">المالية والتواصل</p>
                 </div>
 
-                <a href="#" class="text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
+                <a href="{{ route('teacher.revenue') }}" class="{{ request()->routeIs('teacher.revenue') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
                     <i class="fa-solid fa-money-bill-wave w-5 text-center"></i>
                     <span>الأرباح والمحفظة</span>
                 </a>

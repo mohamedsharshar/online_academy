@@ -1,58 +1,82 @@
-<div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8" dir="rtl">
-    <div class="flex justify-between items-center mb-6">
-        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">إدارة المرفقات والملفات</h2>
-        <x-ui.button variant="primary">
-            رفع ملف جديد
-        </x-ui.button>
+<div>
+    <div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">المرفقات: {{ $courseTitle ?? 'الكورس' }}</h1>
+            <p class="text-gray-500 dark:text-gray-400 mt-1">إدارة الملفات والمستندات المرفقة مع الكورس</p>
+        </div>
+        <button class="bg-primary text-white px-6 py-2.5 rounded-3xl font-medium hover:bg-primary/90 transition-colors flex items-center gap-2">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>رفع ملف جديد</span>
+        </button>
     </div>
 
-    <div class="bg-white dark:bg-[#080C14] overflow-hidden shadow-sm sm:rounded-xl border border-slate-200 dark:border-slate-800">
-        <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800">
-            <thead class="bg-slate-50 dark:bg-[#0A101A]">
-                <tr>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase">الملف</th>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase">النوع</th>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase">الحجم</th>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase">الدرس المرتبط</th>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase">إمكانية التحميل</th>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase">الإجراءات</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-                @forelse($attachments as $file)
-                <tr>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="flex items-center">
-                            <div class="w-10 h-10 bg-slate-100 dark:bg-slate-800 rounded flex items-center justify-center text-slate-400">
-                                <i data-lucide="file-text" class="w-5 h-5"></i>
+    @if (session()->has('message'))
+        <div class="bg-green-100 dark:bg-green-900/30 border border-green-400 dark:border-green-800 text-green-700 dark:text-green-400 px-4 py-3 rounded-2xl mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-check-circle"></i>
+            {{ session('message') }}
+        </div>
+    @endif
+
+    <div class="bg-white dark:bg-[#080C14] rounded-3xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-100 dark:divide-gray-800">
+                <thead class="bg-gray-50 dark:bg-[#0A101A]">
+                    <tr>
+                        <th class="px-6 py-4 text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">الملف</th>
+                        <th class="px-6 py-4 text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">النوع</th>
+                        <th class="px-6 py-4 text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">الحجم</th>
+                        <th class="px-6 py-4 text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">الدرس المرتبط</th>
+                        <th class="px-6 py-4 text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">حالة التنزيل</th>
+                        <th class="px-6 py-4 text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                    @forelse($attachments as $file)
+                    <tr class="hover:bg-gray-50/50 dark:hover:bg-[#0A101A]/50 transition-colors">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </div>
+                                <div class="max-w-[200px]">
+                                    <div class="text-sm font-semibold text-gray-900 dark:text-white truncate" title="{{ $file->title }}">{{ $file->title }}</div>
+                                    <div class="text-xs text-gray-500 dark:text-gray-400 truncate mt-1" title="{{ $file->original_name }}">{{ $file->original_name }}</div>
+                                </div>
                             </div>
-                            <div class="ml-3 mr-3">
-                                <div class="text-sm font-medium text-slate-900 dark:text-white">{{ $file->title }}</div>
-                                <div class="text-xs text-slate-500 truncate w-48">{{ $file->original_name }}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-300 font-medium uppercase">{{ $file->extension }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-300">{{ round($file->file_size / 1024, 2) }} KB</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-300">{{ $file->lesson ? $file->lesson->title : 'عام (للكورس كامل)' }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            @if($file->is_downloadable)
+                                <span class="px-3 py-1 inline-flex text-xs font-medium rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">مسموح التنزيل</span>
+                            @else
+                                <span class="px-3 py-1 inline-flex text-xs font-medium rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">قراءة فقط</span>
+                            @endif
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <div class="flex items-center gap-2">
+                                <button class="text-gray-400 hover:text-primary transition-colors p-2 bg-gray-50 dark:bg-[#0A101A] rounded-xl hover:bg-primary/10">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button class="text-gray-400 hover:text-red-500 transition-colors p-2 bg-gray-50 dark:bg-[#0A101A] rounded-xl hover:bg-red-50 dark:hover:bg-red-900/10">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
                             </div>
-                        </div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 uppercase">{{ $file->extension }}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{{ round($file->file_size / 1024, 2) }} KB</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{{ $file->lesson ? $file->lesson->title : 'مرفق بالكورس' }}</td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        @if($file->is_downloadable)
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">مسموح</span>
-                        @else
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">ممنوع</span>
-                        @endif
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                        <button class="text-sky-600 hover:text-sky-900 dark:text-sky-400 ml-3">معاينة</button>
-                        <button class="text-rose-600 hover:text-rose-900 dark:text-rose-400">حذف</button>
-                    </td>
-                </tr>
-                @empty
-                <tr>
-                    <td colspan="6" class="px-6 py-8 text-center text-slate-500">لا توجد ملفات مرفقة بعد.</td>
-                </tr>
-                @endforelse
-            </tbody>
-        </table>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="6" class="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
+                            <div class="flex flex-col items-center justify-center">
+                                <i class="fa-solid fa-file-circle-xmark mb-3 text-3xl text-gray-300 dark:text-gray-600"></i>
+                                <p>لا توجد ملفات مرفقة لهذا الكورس.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>

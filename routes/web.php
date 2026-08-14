@@ -77,6 +77,30 @@ Route::middleware('auth')->group(function () {
     // Teacher Routes
     Route::prefix('teacher')->name('teacher.')->middleware('teacher')->group(function () {
         Route::get('/dashboard', TeacherDashboardController::class)->name('dashboard');
+
+        // Course Management
+        Route::get('/courses', \App\Livewire\Teacher\Courses\CourseManager::class)->name('courses');
+
+        // Lessons & Sections (per course)
+        Route::get('/courses/{courseId}/curriculum', \App\Livewire\Teacher\Lessons\LessonManager::class)->name('courses.curriculum');
+
+        // Attachments (per course)
+        Route::get('/courses/{courseId}/attachments', \App\Livewire\Teacher\Attachments\DocumentManager::class)->name('courses.attachments');
+
+        // Media / Videos (per course)
+        Route::get('/courses/{courseId}/media', \App\Livewire\Teacher\Media\VideoManager::class)->name('courses.media');
+
+        // Quizzes
+        Route::get('/quizzes', \App\Livewire\Teacher\Quiz\QuizBuilder::class)->name('quizzes');
+
+        // Assignments & Grading
+        Route::get('/assignments', \App\Livewire\Teacher\Assignment\GradingPanel::class)->name('assignments');
+
+        // Revenue & Earnings
+        Route::get('/revenue', \App\Livewire\Teacher\Revenue\RevenueOverview::class)->name('revenue');
+
+        // My Students
+        Route::get('/students', \App\Livewire\Teacher\Students\StudentsList::class)->name('students');
     });
 
     // Profile

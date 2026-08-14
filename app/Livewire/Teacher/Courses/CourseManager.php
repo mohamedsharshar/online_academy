@@ -3,7 +3,7 @@
 namespace App\Livewire\Teacher\Courses;
 
 use Livewire\Component;
-use App\Services\CourseService;
+use App\Models\Course;
 use Livewire\WithPagination;
 
 class CourseManager extends Component
@@ -11,17 +11,33 @@ class CourseManager extends Component
     use WithPagination;
 
     public $search = '';
+    public $statusFilter = '';
 
-    public function render(CourseService $courseService)
+    public function render()
     {
-        $courses = $courseService->search($this->search)->paginate(10);
+        $courses = Course::where('teacher_id', auth()->id())
+            ->when($this->search, function($query) {
+                $query->where('title', 'like', '%' . $this->search . '%');
+            })
+            ->when($this->statusFilter, function($query) {
+                $query->where('status', $this->statusFilter);
+            })
+            ->orderBy('created_at', 'desc')
+            ->paginate(10);
+
         return view('livewire.teacher.courses.course-manager', compact('courses'))
-               ->layout('layouts.app');
+               ->layout('layouts.teacher');
     }
 
-    public function delete($id, CourseService $courseService)
+    public function delete($id)
     {
-        $courseService->delete($id);
+        $course = Course::findOrFail($id);
+        
+        if ($course->teacher_id !== auth()->id()) {
+            abort(403);
+        }
+
+        $course->delete();
         session()->flash('message', 'تم حذف الكورس بنجاح.');
     }
 }

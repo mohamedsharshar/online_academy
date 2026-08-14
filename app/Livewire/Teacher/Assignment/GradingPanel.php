@@ -2,12 +2,45 @@
 
 namespace App\Livewire\Teacher\Assignment;
 
+use App\Models\Assignment;
+use App\Models\Course;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class GradingPanel extends Component
 {
+    use WithPagination;
+
+    public $search = '';
+    public $status = 'all';
+
+    public function updatingSearch()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingStatus()
+    {
+        $this->resetPage();
+    }
+
     public function render()
     {
-        return view('livewire.teacher.assignment.grading-panel');
+        $courseIds = Course::where('teacher_id', auth()->id())->pluck('id');
+        
+        $assignments = Assignment::whereIn('course_id', $courseIds)
+            ->with(['course', 'submissions'])
+            ->when($this->search, function ($query) {
+                $query->where('title', 'like', '%' . $this->search . '%');
+            })
+            ->when($this->status !== 'all', function ($query) {
+                $query->where('status', $this->status);
+            })
+            ->latest()
+            ->paginate(10);
+
+        return view('livewire.teacher.assignment.grading-panel', [
+            'assignments' => $assignments
+        ])->layout('layouts.teacher');
     }
 }

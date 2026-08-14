@@ -3,18 +3,28 @@
 namespace App\Livewire\Teacher\Lessons;
 
 use Livewire\Component;
-use App\Services\LessonService;
+use App\Models\Course;
 use App\Repositories\SectionRepository;
 use App\Services\LessonSortingService;
 
 class LessonManager extends Component
 {
     public $courseId;
+    public $courseTitle;
     public $sections = [];
 
     public function mount($courseId, SectionRepository $sectionRepo)
     {
         $this->courseId = $courseId;
+        
+        $course = Course::findOrFail($courseId);
+        
+        // Authorization check
+        if ($course->teacher_id !== auth()->id()) {
+            abort(403, 'Unauthorized access to this course.');
+        }
+
+        $this->courseTitle = $course->title;
         $this->loadSections($sectionRepo);
     }
 
@@ -36,6 +46,6 @@ class LessonManager extends Component
 
     public function render()
     {
-        return view('livewire.teacher.lessons.lesson-manager')->layout('layouts.app');
+        return view('livewire.teacher.lessons.lesson-manager')->layout('layouts.teacher');
     }
 }
