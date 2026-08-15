@@ -4,6 +4,9 @@ window.html2canvas = html2canvas;
 window.jsPDF = jsPDF;
 
 import './core';
+import './form-draft';
+import './livewire-draft';
+
 
 const shouldLoadEffects = () => {
     const forceEnable = document.documentElement.dataset.enableEffects === 'true' ||

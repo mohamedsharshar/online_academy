@@ -62,6 +62,7 @@ class CategoryManager extends Component
             session()->flash('message', 'تم إضافة القسم بنجاح.');
         }
 
+        $this->dispatch('draft-clear'); // Clear localStorage draft
         $this->closeModal();
     }
 

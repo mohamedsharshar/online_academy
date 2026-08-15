@@ -15,14 +15,14 @@ class CourseCatalog extends Component
     public string $searchQuery = '';
     public array $selectedGrades = [];
     public array $selectedSubjects = [];
-    public string $priceFilter = '';
+    public string $priceFilter = 'all';
     public string $sortField = 'latest';
 
     protected $queryString = [
         'searchQuery' => ['except' => '', 'as' => 'q'],
         'selectedGrades' => ['except' => [], 'as' => 'grades'],
         'selectedSubjects' => ['except' => [], 'as' => 'subjects'],
-        'priceFilter' => ['except' => '', 'as' => 'price'],
+        'priceFilter' => ['except' => 'all', 'as' => 'price'],
         'sortField' => ['except' => 'latest', 'as' => 'sort'],
     ];
 

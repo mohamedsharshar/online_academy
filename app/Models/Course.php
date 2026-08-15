@@ -5,10 +5,16 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
 class Course extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasUuids;
+
+    public function uniqueIds(): array
+    {
+        return ['uuid'];
+    }
 
     protected $fillable = ['uuid', 'teacher_id', 'grade_id', 'subject_id', 'category_id', 'title', 'slug', 'short_description', 'full_description', 'price', 'discount', 'is_free', 'status', 'thumbnail', 'cover', 'published_at', 'is_featured', 'seo_title', 'seo_description'];
 

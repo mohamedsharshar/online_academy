@@ -15,16 +15,45 @@
                     </p>
                     
                     <!-- Primary Outline Button -->
-                    <a href="{{ route('student.my-courses') }}" class="group relative inline-flex items-center justify-center gap-3 py-3 px-10 rounded-full font-extrabold text-xl w-max mx-auto lg:mx-0 
-                        bg-primary/30 text-textColor ring-2 ring-textColor ring-offset-[4px] ring-offset-white 
-                        dark:bg-primary/20 dark:text-white dark:ring-primary dark:ring-offset-darkBg 
-                        hover:bg-primary/40 dark:hover:bg-primary/30 transition-all hover:-translate-y-1">
-                        كورساتي
-                        <!-- Book Icon -->
-                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
-                            <path d="M18,22A2,2 0 0,0 20,20V4C20,2.89 19.1,2 18,2H12V9L9.5,7.5L7,9V2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18Z" />
-                        </svg>
-                    </a>
+                    @auth
+                        @if(auth()->user()->hasRole('teacher') || auth()->user()->hasRole('admin'))
+                            {{-- Teacher / Admin: go directly to dashboard --}}
+                            <a href="{{ route('teacher.dashboard') }}" class="group relative inline-flex items-center justify-center gap-3 py-3 px-10 rounded-full font-extrabold text-xl w-max mx-auto lg:mx-0
+                                bg-primary/30 text-textColor ring-2 ring-textColor ring-offset-[4px] ring-offset-white
+                                dark:bg-primary/20 dark:text-white dark:ring-primary dark:ring-offset-darkBg
+                                hover:bg-primary/40 dark:hover:bg-primary/30 transition-all hover:-translate-y-1">
+                                لوحة التحكم
+                                <!-- Dashboard Icon -->
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                    <path d="M13 3v7h8V3m-8 18h8V12h-8M3 21h8v-7H3m0-11v7h8V3H3Z" />
+                                </svg>
+                            </a>
+                        @else
+                            {{-- Student: go to my courses --}}
+                            <a href="{{ route('student.my-courses') }}" class="group relative inline-flex items-center justify-center gap-3 py-3 px-10 rounded-full font-extrabold text-xl w-max mx-auto lg:mx-0
+                                bg-primary/30 text-textColor ring-2 ring-textColor ring-offset-[4px] ring-offset-white
+                                dark:bg-primary/20 dark:text-white dark:ring-primary dark:ring-offset-darkBg
+                                hover:bg-primary/40 dark:hover:bg-primary/30 transition-all hover:-translate-y-1">
+                                كورساتي
+                                <!-- Book Icon -->
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                    <path d="M18,22A2,2 0 0,0 20,20V4C20,2.89 19.1,2 18,2H12V9L9.5,7.5L7,9V2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18Z" />
+                                </svg>
+                            </a>
+                        @endif
+                    @else
+                        {{-- Guest: go to login --}}
+                        <a href="{{ route('login') }}" class="group relative inline-flex items-center justify-center gap-3 py-3 px-10 rounded-full font-extrabold text-xl w-max mx-auto lg:mx-0
+                            bg-primary/30 text-textColor ring-2 ring-textColor ring-offset-[4px] ring-offset-white
+                            dark:bg-primary/20 dark:text-white dark:ring-primary dark:ring-offset-darkBg
+                            hover:bg-primary/40 dark:hover:bg-primary/30 transition-all hover:-translate-y-1">
+                            ابدأ الآن
+                            <!-- Arrow Icon -->
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z" transform="rotate(90 12 12)" />
+                            </svg>
+                        </a>
+                    @endauth
                 </div>
 
                 <!-- Left Side: Image Composition -->

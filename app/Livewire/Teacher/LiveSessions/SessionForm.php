@@ -73,8 +73,8 @@ class SessionForm extends Component
             'teacher_id' => $teacher ? $teacher->id : auth()->id(),
             'title' => $this->title,
             'description' => $this->description,
-            'course_id' => $this->course_id,
-            'subject_id' => $this->subject_id,
+            'course_id' => $this->course_id ?: null,
+            'subject_id' => $this->subject_id ?: null,
             'starts_at' => $this->starts_at,
             'meeting_provider' => $this->meeting_provider,
             'meeting_url' => $this->meeting_url,
@@ -93,6 +93,8 @@ class SessionForm extends Component
             LiveSession::create($data);
             session()->flash('message', 'تم جدولة البث المباشر بنجاح.');
         }
+
+        $this->dispatch('form-saved'); // Clear localStorage draft
 
         return redirect()->route('teacher.live-sessions');
     }

@@ -99,6 +99,8 @@ class QuizForm extends Component
             session()->flash('message', 'تم إنشاء الاختبار بنجاح.');
         }
 
+        $this->dispatch('form-saved'); // Clear localStorage draft
+
         return redirect()->route('teacher.quizzes');
     }
 

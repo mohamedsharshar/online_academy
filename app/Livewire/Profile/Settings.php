@@ -62,6 +62,7 @@ class Settings extends Component
         ]);
 
         session()->flash('profile_message', 'Profile updated successfully.');
+        $this->dispatch('form-saved'); // Clear localStorage draft
     }
 
     public function updatePassword(PasswordService $passwordService)

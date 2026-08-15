@@ -131,7 +131,7 @@
                                                 <span>اختر صورة</span>
                                             </div>
                                         @endif
-                                        <input wire:model="thumbnail" type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept="image/*">
+                                        <input id="thumbnail-input" wire:model="thumbnail" type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept="image/*">
                                     </div>
                                 </div>
                                 <div wire:loading wire:target="thumbnail" class="text-sm text-primary mt-1">جاري الرفع...</div>

@@ -15,7 +15,9 @@ class CourseManager extends Component
 
     public function render()
     {
-        $courses = Course::where('teacher_id', auth()->id())
+        $teacherId = \App\Models\Teacher::where('user_id', auth()->id())->value('id');
+
+        $courses = Course::where('teacher_id', $teacherId)
             ->when($this->search, function($query) {
                 $query->where('title', 'like', '%' . $this->search . '%');
             })
@@ -33,7 +35,9 @@ class CourseManager extends Component
     {
         $course = Course::findOrFail($id);
         
-        if ($course->teacher_id !== auth()->id()) {
+        $teacherId = \App\Models\Teacher::where('user_id', auth()->id())->value('id');
+        
+        if ($course->teacher_id !== $teacherId) {
             abort(403);
         }
 

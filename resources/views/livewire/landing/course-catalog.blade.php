@@ -126,7 +126,7 @@
                         <div class="space-y-3">
                             <label class="flex items-center gap-3 cursor-pointer group">
                                 <div class="relative flex items-center">
-                                    <input type="radio" wire:model.live="priceFilter" value="" class="peer sr-only" />
+                                    <input type="radio" wire:model.live="priceFilter" value="all" class="peer sr-only" />
                                     <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded-full bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary transition-all flex items-center justify-center">
                                         <div class="w-2 h-2 rounded-full bg-white opacity-0 peer-checked:opacity-100"></div>
                                     </div>

@@ -26,7 +26,8 @@ class GradingPanel extends Component
 
     public function render()
     {
-        $courseIds = Course::where('teacher_id', auth()->id())->pluck('id');
+        $teacherId = \App\Models\Teacher::where('user_id', auth()->id())->value('id');
+        $courseIds = Course::where('teacher_id', $teacherId)->pluck('id');
         
         $assignments = Assignment::whereIn('course_id', $courseIds)
             ->with(['course', 'submissions'])

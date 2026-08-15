@@ -32,10 +32,10 @@
                     <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ $section->title }}</h3>
                 </div>
                 <div class="flex gap-2">
-                    <button class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors p-2 rounded-full hover:bg-white dark:hover:bg-[#080C14]">
+                    <button wire:click="editSection({{ $section->id }})" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors p-2 rounded-full hover:bg-white dark:hover:bg-[#080C14]">
                         <i class="fa-solid fa-pen"></i>
                     </button>
-                    <button class="text-gray-500 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-500 transition-colors p-2 rounded-full hover:bg-white dark:hover:bg-[#080C14]">
+                    <button wire:click="confirmDelete('section', {{ $section->id }})" class="text-gray-500 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-500 transition-colors p-2 rounded-full hover:bg-white dark:hover:bg-[#080C14]">
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </div>
@@ -71,10 +71,10 @@
                             {{ $lesson->status == 'published' ? 'منشور' : 'مسودة' }}
                         </span>
                         <div class="flex gap-2">
-                            <button class="text-gray-400 hover:text-primary dark:hover:text-primary transition-colors p-2 bg-gray-50 dark:bg-[#0A101A] rounded-xl hover:bg-primary/10">
+                            <button wire:click="editLesson({{ $lesson->id }})" class="text-gray-400 hover:text-primary dark:hover:text-primary transition-colors p-2 bg-gray-50 dark:bg-[#0A101A] rounded-xl hover:bg-primary/10">
                                 <i class="fa-solid fa-pen"></i>
                             </button>
-                            <button class="text-gray-400 hover:text-red-500 dark:hover:text-red-500 transition-colors p-2 bg-gray-50 dark:bg-[#0A101A] rounded-xl hover:bg-red-50 dark:hover:bg-red-900/10">
+                            <button wire:click="confirmDelete('lesson', {{ $lesson->id }})" class="text-gray-400 hover:text-red-500 dark:hover:text-red-500 transition-colors p-2 bg-gray-50 dark:bg-[#0A101A] rounded-xl hover:bg-red-50 dark:hover:bg-red-900/10">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
                         </div>
@@ -108,7 +108,7 @@
     <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
         <div class="bg-white dark:bg-[#080C14] rounded-3xl w-full max-w-lg shadow-xl overflow-hidden" @click.away="$wire.closeSectionModal()">
             <div class="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white">إضافة قسم جديد</h3>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ $editSectionId ? 'تعديل القسم' : 'إضافة قسم جديد' }}</h3>
                 <button wire:click="closeSectionModal" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
                     <i class="fa-solid fa-xmark text-xl"></i>
                 </button>
@@ -128,7 +128,7 @@
             <div class="px-6 py-4 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-2 bg-gray-50 dark:bg-[#0A101A]/50">
                 <button wire:click="closeSectionModal" class="px-6 py-2.5 rounded-2xl text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">إلغاء</button>
                 <button wire:click="saveSection" class="px-6 py-2.5 rounded-2xl bg-primary text-white font-medium hover:bg-primary/90 transition-colors flex items-center gap-2">
-                    <i class="fa-solid fa-save"></i> حفظ القسم
+                    <i class="fa-solid fa-save"></i> {{ $editSectionId ? 'تحديث القسم' : 'حفظ القسم' }}
                 </button>
             </div>
         </div>
@@ -140,7 +140,7 @@
     <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
         <div class="bg-white dark:bg-[#080C14] rounded-3xl w-full max-w-lg shadow-xl overflow-hidden" @click.away="$wire.closeLessonModal()">
             <div class="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white">إضافة درس جديد</h3>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ $editLessonId ? 'تعديل الدرس' : 'إضافة درس جديد' }}</h3>
                 <button wire:click="closeLessonModal" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
                     <i class="fa-solid fa-xmark text-xl"></i>
                 </button>
@@ -167,15 +167,110 @@
                         <option value="document">ملف (PDF/مستند)</option>
                         <option value="text">نص (مقال)</option>
                         <option value="quiz">اختبار (Quiz)</option>
-                        <option value="live">بث مباشر (Live)</option>
                     </select>
                     @error('lessonType') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
                 </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">وصف الدرس (اختياري)</label>
+                    <textarea wire:model="lessonDescription" rows="2" class="w-full bg-gray-50 dark:bg-[#0A101A] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary dark:text-white transition-all"></textarea>
+                    @error('lessonDescription') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">المدة (بالدقائق)</label>
+                        <input wire:model="lessonDuration" type="number" min="0" class="w-full bg-gray-50 dark:bg-[#0A101A] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary dark:text-white transition-all">
+                        @error('lessonDuration') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+
+                @if($lessonType === 'video')
+                <div class="p-4 bg-gray-50 dark:bg-[#0A101A] border border-gray-200 dark:border-gray-800 rounded-xl space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">مصدر الفيديو <span class="text-red-500">*</span></label>
+                        <select wire:model.live="videoProvider" class="w-full bg-white dark:bg-[#080C14] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary dark:text-white transition-all">
+                            <option value="youtube">يوتيوب (YouTube)</option>
+                            <option value="vimeo">فيميو (Vimeo)</option>
+                            <option value="local">رفع فيديو (Upload)</option>
+                        </select>
+                        @error('videoProvider') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+                    </div>
+
+                    @if($videoProvider === 'local')
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">ملف الفيديو</label>
+                        <input wire:model="videoFile" type="file" accept="video/mp4,video/x-m4v,video/*" class="w-full bg-white dark:bg-[#080C14] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary dark:text-white transition-all">
+                        <div wire:loading wire:target="videoFile" class="text-primary text-sm mt-2"><i class="fa-solid fa-spinner fa-spin mr-1"></i> جاري الرفع...</div>
+                        @error('videoFile') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+                    </div>
+                    @else
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">رابط الفيديو (URL) <span class="text-red-500">*</span></label>
+                        <input wire:model="videoUrl" type="url" placeholder="https://..." class="w-full bg-white dark:bg-[#080C14] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary dark:text-white transition-all">
+                        @error('videoUrl') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+                    </div>
+                    @endif
+                </div>
+                @endif
+                
+                <!-- Attachments Section -->
+                <div class="p-4 bg-gray-50 dark:bg-[#0A101A] border border-gray-200 dark:border-gray-800 rounded-xl space-y-4">
+                    <h4 class="text-sm font-bold text-gray-700 dark:text-gray-300">المرفقات الإضافية (ملفات، كويزات PDF، الخ)</h4>
+                    
+                    @if(!empty($existingAttachments) && count($existingAttachments) > 0)
+                    <div class="space-y-2">
+                        @foreach($existingAttachments as $attachment)
+                        <div class="flex items-center justify-between p-3 bg-white dark:bg-[#080C14] border border-gray-200 dark:border-gray-700 rounded-lg">
+                            <div class="flex items-center gap-3 overflow-hidden">
+                                <div class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-file-alt"></i>
+                                </div>
+                                <div class="truncate text-sm font-medium text-gray-700 dark:text-gray-300">
+                                    {{ $attachment->original_name }}
+                                </div>
+                            </div>
+                            <button type="button" wire:click="deleteAttachment({{ $attachment->id }})" wire:confirm="هل أنت متأكد من حذف هذا المرفق؟" class="text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 p-2 rounded-lg transition-colors shrink-0">
+                                <i class="fa-solid fa-trash text-sm"></i>
+                            </button>
+                        </div>
+                        @endforeach
+                    </div>
+                    @endif
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 mb-2">إضافة مرفقات جديدة (يمكنك تحديد عدة ملفات)</label>
+                        <input wire:model="newAttachments" type="file" multiple class="w-full bg-white dark:bg-[#080C14] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary dark:text-white transition-all text-sm">
+                        <div wire:loading wire:target="newAttachments" class="text-primary text-sm mt-2"><i class="fa-solid fa-spinner fa-spin mr-1"></i> جاري الرفع...</div>
+                        @error('newAttachments.*') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+                    </div>
+                </div>
+
             </div>
             <div class="px-6 py-4 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-2 bg-gray-50 dark:bg-[#0A101A]/50">
                 <button wire:click="closeLessonModal" class="px-6 py-2.5 rounded-2xl text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">إلغاء</button>
                 <button wire:click="saveLesson" class="px-6 py-2.5 rounded-2xl bg-primary text-white font-medium hover:bg-primary/90 transition-colors flex items-center gap-2">
-                    <i class="fa-solid fa-save"></i> إضافة الدرس
+                    <i class="fa-solid fa-save"></i> {{ $editLessonId ? 'تحديث الدرس' : 'إضافة الدرس' }}
+                </button>
+            </div>
+        </div>
+    </div>
+    @endif
+
+    <!-- Delete Modal -->
+    @if($showDeleteModal)
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white dark:bg-[#080C14] rounded-3xl w-full max-w-sm shadow-xl overflow-hidden text-center p-6" @click.away="$wire.closeDeleteModal()">
+            <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4 text-red-500">
+                <i class="fa-solid fa-triangle-exclamation text-3xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">تأكيد الحذف</h3>
+            <p class="text-gray-500 dark:text-gray-400 mb-6">
+                هل أنت متأكد أنك تريد حذف هذا {{ $deleteType === 'section' ? 'القسم' : 'الدرس' }}؟ 
+                @if($deleteType === 'section') <br><span class="text-xs text-red-500 mt-1 block">ملاحظة: سيتم حذف جميع الدروس المرتبطة بهذا القسم أيضاً.</span> @endif
+            </p>
+            <div class="flex justify-center gap-3">
+                <button wire:click="closeDeleteModal" class="px-6 py-2.5 rounded-2xl bg-gray-100 dark:bg-[#0A101A] text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">إلغاء</button>
+                <button wire:click="executeDelete" class="px-6 py-2.5 rounded-2xl bg-red-500 text-white font-medium hover:bg-red-600 transition-colors">
+                    نعم، احذف
                 </button>
             </div>
         </div>

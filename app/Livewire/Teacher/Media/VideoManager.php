@@ -19,7 +19,8 @@ class VideoManager extends Component
         $course = Course::findOrFail($courseId);
         
         // Authorization check
-        if ($course->teacher_id !== auth()->id()) {
+        $teacherId = \App\Models\Teacher::where('user_id', auth()->id())->value('id');
+        if ($course->teacher_id !== $teacherId) {
             abort(403, 'Unauthorized access to this course.');
         }
         

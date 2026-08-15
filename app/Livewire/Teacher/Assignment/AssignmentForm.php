@@ -96,6 +96,8 @@ class AssignmentForm extends Component
             session()->flash('message', 'تم إنشاء الواجب بنجاح.');
         }
 
+        $this->dispatch('form-saved'); // Clear localStorage draft
+
         return redirect()->route('teacher.assignments');
     }
 

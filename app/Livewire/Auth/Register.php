@@ -73,6 +73,8 @@ class Register extends Component
 
         auth()->login($user);
 
+        $this->dispatch('form-saved'); // Clear localStorage draft after successful registration
+
         return redirect()->route('home');
     }
 

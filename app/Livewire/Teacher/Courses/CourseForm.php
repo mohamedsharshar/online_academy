@@ -105,9 +105,9 @@ class CourseForm extends Component
             'discount' => $this->is_free ? 0 : $this->discount,
             'is_free' => $this->is_free,
             'status' => $this->status,
-            'category_id' => $this->category_id,
-            'grade_id' => $this->grade_id,
-            'subject_id' => $this->subject_id,
+            'category_id' => $this->category_id ?: null,
+            'grade_id' => $this->grade_id ?: null,
+            'subject_id' => $this->subject_id ?: null,
         ];
 
         if ($this->thumbnail) {
@@ -125,6 +125,8 @@ class CourseForm extends Component
             Course::create($data);
             session()->flash('message', 'تم إنشاء الكورس بنجاح.');
         }
+
+        $this->dispatch('form-saved'); // Clear localStorage draft
 
         return redirect()->route('teacher.courses');
     }
