@@ -4,7 +4,7 @@
             <h1 class="text-2xl font-bold text-gray-900 dark:text-white">إدارة الكورسات</h1>
             <p class="text-gray-500 dark:text-gray-400 mt-1">قم بإدارة الكورسات الخاصة بك وتتبع أدائها</p>
         </div>
-        <a href="#" onclick="alert('سيتوفر قريباً')" class="bg-primary text-white px-6 py-2.5 rounded-3xl font-medium hover:bg-primary/90 transition-colors flex items-center gap-2">
+        <a href="{{ route('teacher.courses.create') }}" class="bg-primary text-white px-6 py-2.5 rounded-3xl font-medium hover:bg-primary/90 transition-colors flex items-center gap-2">
             <i class="fa-solid fa-plus"></i>
             <span>إضافة كورس جديد</span>
         </a>
@@ -35,12 +35,12 @@
     @if($courses->count() > 0)
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($courses as $course)
-                <div class="bg-white dark:bg-[#080C14] rounded-3xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 group hover:shadow-md transition-shadow">
-                    <div class="relative h-48">
+                <div class="bg-white dark:bg-[#080C14] rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800 group hover:shadow-md transition-shadow relative">
+                    <div class="relative h-48 rounded-t-3xl overflow-hidden">
                         @if($course->thumbnail)
                             <img src="{{ Storage::url($course->thumbnail) }}" alt="{{ $course->title }}" class="w-full h-full object-cover">
                         @else
-                            <div class="w-full h-full bg-gray-100 dark:bg-[#0A101A] flex items-center justify-center">
+                            <div class="w-full h-full bg-gray-100 dark:bg-[#0A101A] flex items-center justify-center rounded-t-3xl">
                                 <i class="fa-solid fa-book-open text-4xl text-gray-300 dark:text-gray-700"></i>
                             </div>
                         @endif
@@ -81,6 +81,9 @@
                                     <i class="fa-solid fa-ellipsis-vertical"></i>
                                 </button>
                                 <div x-show="open" x-transition class="absolute left-0 mt-2 w-48 bg-white dark:bg-[#080C14] rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 z-10 overflow-hidden" style="display: none;">
+                                    <a href="{{ route('teacher.courses.edit', $course->id) }}" class="block px-4 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#0A101A]">
+                                        <i class="fa-solid fa-pen ml-2 w-4"></i> تعديل الكورس
+                                    </a>
                                     <a href="{{ route('teacher.courses.attachments', $course->id) }}" class="block px-4 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#0A101A]">
                                         <i class="fa-solid fa-file-lines ml-2 w-4"></i> المرفقات
                                     </a>
@@ -109,7 +112,7 @@
             </div>
             <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">لا توجد كورسات</h3>
             <p class="text-gray-500 dark:text-gray-400 mb-6 max-w-md mx-auto">لم تقم بإضافة أي كورسات بعد، ابدأ بإنشاء أول كورس لك الآن.</p>
-            <a href="#" onclick="alert('سيتوفر قريباً')" class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-2xl font-medium hover:bg-primary/90 transition-colors">
+            <a href="{{ route('teacher.courses.create') }}" class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-2xl font-medium hover:bg-primary/90 transition-colors">
                 <i class="fa-solid fa-plus"></i>
                 <span>إنشاء كورس</span>
             </a>

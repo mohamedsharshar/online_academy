@@ -4,6 +4,10 @@
             <h2 class="text-2xl font-bold text-gray-900 dark:text-white">الواجبات والتقييم</h2>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">إدارة الواجبات ومراجعة تسليمات الطلاب</p>
         </div>
+        <a href="{{ route('teacher.assignments.create') }}" class="bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-2xl font-medium transition-colors shadow-sm shadow-primary/30 flex items-center gap-2">
+            <i class="fa-solid fa-plus"></i>
+            <span>إنشاء واجب جديد</span>
+        </a>
     </div>
 
     <!-- Filters -->
@@ -68,12 +72,12 @@
                                 @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                <button class="text-primary hover:text-primary/80 transition-colors ml-3" title="التقييم">
+                                <a href="#" class="text-primary hover:text-primary/80 transition-colors ml-3" title="التقييم">
                                     <i class="fa-solid fa-clipboard-check"></i> تقييم
-                                </button>
-                                <button class="text-gray-400 hover:text-gray-500 transition-colors" title="تعديل">
+                                </a>
+                                <a href="{{ route('teacher.assignments.edit', $assignment->id) }}" class="text-gray-400 hover:text-gray-500 transition-colors" title="تعديل">
                                     <i class="fa-solid fa-pen-to-square"></i>
-                                </button>
+                                </a>
                             </td>
                         </tr>
                     @empty

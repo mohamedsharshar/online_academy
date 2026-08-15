@@ -80,6 +80,13 @@ Route::middleware('auth')->group(function () {
 
         // Course Management
         Route::get('/courses', \App\Livewire\Teacher\Courses\CourseManager::class)->name('courses');
+        Route::get('/courses/create', \App\Livewire\Teacher\Courses\CourseForm::class)->name('courses.create');
+        Route::get('/courses/{course}/edit', \App\Livewire\Teacher\Courses\CourseForm::class)->name('courses.edit');
+        
+        // Live Sessions
+        Route::get('/live-sessions', \App\Livewire\Teacher\LiveSessions\SessionManager::class)->name('live-sessions');
+        Route::get('/live-sessions/create', \App\Livewire\Teacher\LiveSessions\SessionForm::class)->name('live-sessions.create');
+        Route::get('/live-sessions/{session}/edit', \App\Livewire\Teacher\LiveSessions\SessionForm::class)->name('live-sessions.edit');
 
         // Lessons & Sections (per course)
         Route::get('/courses/{courseId}/curriculum', \App\Livewire\Teacher\Lessons\LessonManager::class)->name('courses.curriculum');
@@ -92,15 +99,22 @@ Route::middleware('auth')->group(function () {
 
         // Quizzes
         Route::get('/quizzes', \App\Livewire\Teacher\Quiz\QuizBuilder::class)->name('quizzes');
+        Route::get('/quizzes/create', \App\Livewire\Teacher\Quiz\QuizForm::class)->name('quizzes.create');
+        Route::get('/quizzes/{quiz}/edit', \App\Livewire\Teacher\Quiz\QuizForm::class)->name('quizzes.edit');
 
         // Assignments & Grading
         Route::get('/assignments', \App\Livewire\Teacher\Assignment\GradingPanel::class)->name('assignments');
+        Route::get('/assignments/create', \App\Livewire\Teacher\Assignment\AssignmentForm::class)->name('assignments.create');
+        Route::get('/assignments/{assignment}/edit', \App\Livewire\Teacher\Assignment\AssignmentForm::class)->name('assignments.edit');
 
         // Revenue & Earnings
         Route::get('/revenue', \App\Livewire\Teacher\Revenue\RevenueOverview::class)->name('revenue');
 
         // My Students
         Route::get('/students', \App\Livewire\Teacher\Students\StudentsList::class)->name('students');
+        
+        // Certificates
+        Route::get('/certificates', \App\Livewire\Teacher\Certificates\CertificateManager::class)->name('certificates');
     });
 
     // Profile

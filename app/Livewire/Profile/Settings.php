@@ -41,7 +41,7 @@ class Settings extends Component
     {
         $this->validate([
             'name' => 'required|string|max:255',
-            'phone' => 'nullable|string|max:20',
+            'phone' => 'nullable|string|max:20|unique:users,phone,' . Auth::id(),
             'bio' => 'nullable|string',
             'timezone' => 'required|string',
             'language' => 'required|string',
@@ -79,7 +79,14 @@ class Settings extends Component
 
     public function render()
     {
-        $layout = Auth::user() && Auth::user()->hasRole('student') ? 'layouts.student' : 'layouts.app';
+        $layout = 'layouts.app';
+        if (Auth::user()) {
+            if (Auth::user()->hasRole('student')) {
+                $layout = 'layouts.student';
+            } elseif (Auth::user()->hasRole('teacher')) {
+                $layout = 'layouts.teacher';
+            }
+        }
         return view('livewire.profile.settings')->layout($layout);
     }
 }

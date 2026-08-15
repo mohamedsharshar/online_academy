@@ -5,11 +5,11 @@
             <p class="text-gray-500 dark:text-gray-400 mt-1">قم بإدارة الأقسام والدروس الخاصة بهذا الكورس</p>
         </div>
         <div class="flex gap-2">
-            <button class="bg-gray-100 dark:bg-[#0A101A] text-gray-700 dark:text-gray-300 px-6 py-2.5 rounded-3xl font-medium hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors flex items-center gap-2 border border-gray-200 dark:border-gray-800">
+            <button wire:click="openSectionModal" class="bg-gray-100 dark:bg-[#0A101A] text-gray-700 dark:text-gray-300 px-6 py-2.5 rounded-3xl font-medium hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors flex items-center gap-2 border border-gray-200 dark:border-gray-800">
                 <i class="fa-solid fa-plus"></i>
                 <span>إضافة قسم</span>
             </button>
-            <button class="bg-primary text-white px-6 py-2.5 rounded-3xl font-medium hover:bg-primary/90 transition-colors flex items-center gap-2">
+            <button wire:click="openLessonModal" class="bg-primary text-white px-6 py-2.5 rounded-3xl font-medium hover:bg-primary/90 transition-colors flex items-center gap-2">
                 <i class="fa-solid fa-plus"></i>
                 <span>إضافة درس</span>
             </button>
@@ -95,11 +95,90 @@
             </div>
             <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">لا توجد أقسام</h3>
             <p class="text-gray-500 dark:text-gray-400 mb-6 max-w-md mx-auto">لم تقم بإضافة أي أقسام أو دروس لهذا الكورس بعد.</p>
-            <button class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-2xl font-medium hover:bg-primary/90 transition-colors">
+            <button wire:click="openSectionModal" class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-2xl font-medium hover:bg-primary/90 transition-colors">
                 <i class="fa-solid fa-plus"></i>
                 <span>إنشاء قسم جديد</span>
             </button>
         </div>
         @endforelse
     </div>
+
+    <!-- Section Modal -->
+    @if($showSectionModal)
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white dark:bg-[#080C14] rounded-3xl w-full max-w-lg shadow-xl overflow-hidden" @click.away="$wire.closeSectionModal()">
+            <div class="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">إضافة قسم جديد</h3>
+                <button wire:click="closeSectionModal" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">عنوان القسم <span class="text-red-500">*</span></label>
+                    <input wire:model="sectionTitle" type="text" class="w-full bg-gray-50 dark:bg-[#0A101A] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary dark:text-white transition-all">
+                    @error('sectionTitle') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">وصف القسم (اختياري)</label>
+                    <textarea wire:model="sectionDescription" rows="3" class="w-full bg-gray-50 dark:bg-[#0A101A] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary dark:text-white transition-all"></textarea>
+                    @error('sectionDescription') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-2 bg-gray-50 dark:bg-[#0A101A]/50">
+                <button wire:click="closeSectionModal" class="px-6 py-2.5 rounded-2xl text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">إلغاء</button>
+                <button wire:click="saveSection" class="px-6 py-2.5 rounded-2xl bg-primary text-white font-medium hover:bg-primary/90 transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-save"></i> حفظ القسم
+                </button>
+            </div>
+        </div>
+    </div>
+    @endif
+
+    <!-- Lesson Modal -->
+    @if($showLessonModal)
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white dark:bg-[#080C14] rounded-3xl w-full max-w-lg shadow-xl overflow-hidden" @click.away="$wire.closeLessonModal()">
+            <div class="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">إضافة درس جديد</h3>
+                <button wire:click="closeLessonModal" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">القسم التابع له <span class="text-red-500">*</span></label>
+                    <select wire:model="lessonSectionId" class="w-full bg-gray-50 dark:bg-[#0A101A] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary dark:text-white transition-all">
+                        @foreach($sections as $section)
+                            <option value="{{ $section->id }}">{{ $section->title }}</option>
+                        @endforeach
+                    </select>
+                    @error('lessonSectionId') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">عنوان الدرس <span class="text-red-500">*</span></label>
+                    <input wire:model="lessonTitle" type="text" class="w-full bg-gray-50 dark:bg-[#0A101A] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary dark:text-white transition-all">
+                    @error('lessonTitle') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">نوع الدرس <span class="text-red-500">*</span></label>
+                    <select wire:model="lessonType" class="w-full bg-gray-50 dark:bg-[#0A101A] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary dark:text-white transition-all">
+                        <option value="video">فيديو</option>
+                        <option value="document">ملف (PDF/مستند)</option>
+                        <option value="text">نص (مقال)</option>
+                        <option value="quiz">اختبار (Quiz)</option>
+                        <option value="live">بث مباشر (Live)</option>
+                    </select>
+                    @error('lessonType') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-2 bg-gray-50 dark:bg-[#0A101A]/50">
+                <button wire:click="closeLessonModal" class="px-6 py-2.5 rounded-2xl text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">إلغاء</button>
+                <button wire:click="saveLesson" class="px-6 py-2.5 rounded-2xl bg-primary text-white font-medium hover:bg-primary/90 transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-save"></i> إضافة الدرس
+                </button>
+            </div>
+        </div>
+    </div>
+    @endif
 </div>

@@ -137,8 +137,13 @@
                 </a>
 
                 <a href="{{ route('teacher.courses') }}" class="{{ request()->routeIs('teacher.courses*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
-                    <i class="fa-solid fa-layer-group w-5 text-center"></i>
+                    <i class="fa-solid fa-layer-group w-5"></i>
                     <span>إدارة الكورسات</span>
+                </a>
+                
+                <a href="{{ route('teacher.live-sessions') }}" class="{{ request()->routeIs('teacher.live-sessions*') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">
+                    <i class="fa-solid fa-video w-5"></i>
+                    <span>البث المباشر</span>
                 </a>
 
                 <a href="{{ route('teacher.students') }}" class="{{ request()->routeIs('teacher.students') ? 'bg-primary text-white shadow-md shadow-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800 hover:text-primary' }} flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-bold">

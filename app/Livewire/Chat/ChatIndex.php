@@ -41,8 +41,17 @@ class ChatIndex extends Component
     {
         $activeConversation = $this->activeConversationId ? Conversation::find($this->activeConversationId) : null;
         
+        $layout = 'layouts.app';
+        if (auth()->user()) {
+            if (auth()->user()->hasRole('student')) {
+                $layout = 'layouts.student';
+            } elseif (auth()->user()->hasRole('teacher')) {
+                $layout = 'layouts.teacher';
+            }
+        }
+        
         return view('livewire.chat.chat-index', [
             'activeConversation' => $activeConversation
-        ])->layout(auth()->user()->hasRole('student') ? 'layouts.student' : 'layouts.app');
+        ])->layout($layout);
     }
 }
