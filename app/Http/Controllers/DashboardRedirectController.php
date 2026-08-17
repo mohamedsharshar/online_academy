@@ -17,16 +17,16 @@ class DashboardRedirectController extends Controller
     {
         $user = auth()->user();
 
-        if ($user->hasRole(Roles::STUDENT->value)) {
-            return redirect()->route('student.dashboard');
+        if ($user->hasAnyRole([Roles::SUPER_ADMIN->value, Roles::ADMIN->value])) {
+            return redirect()->route('admin.dashboard');
         }
 
-        if ($user->hasRole(Roles::TEACHER->value)) {
+        if ($user->hasRole(Roles::TEACHER->value) || $user->teacher()->exists()) {
             return redirect()->route('teacher.dashboard');
         }
 
-        if ($user->hasAnyRole([Roles::SUPER_ADMIN->value, Roles::ADMIN->value])) {
-            return redirect()->route('admin.dashboard');
+        if ($user->hasRole(Roles::STUDENT->value) || $user->student()->exists()) {
+            return redirect()->route('student.dashboard');
         }
 
         return view('dashboard');

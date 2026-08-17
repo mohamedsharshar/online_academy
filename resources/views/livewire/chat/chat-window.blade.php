@@ -117,11 +117,11 @@
     <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700/50 bg-slate-50 dark:bg-[#0d161e] flex items-center justify-between shadow-sm z-10">
         <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold shadow-sm border border-primary/20">
-                {{ auth()->user()->hasRole('student') ? mb_substr($conversation->teacher->user->name ?? 'T', 0, 1, 'UTF-8') : mb_substr($conversation->student->user->name ?? 'S', 0, 1, 'UTF-8') }}
+                {{ auth()->user()->hasRole('teacher') ? mb_substr($conversation->student->user->name ?? 'S', 0, 1, 'UTF-8') : mb_substr($conversation->teacher->user->name ?? 'T', 0, 1, 'UTF-8') }}
             </div>
             <div>
                 <h3 class="font-bold text-slate-900 dark:text-white">
-                    {{ auth()->user()->hasRole('student') ? ($conversation->teacher->user->name ?? 'Teacher') : ($conversation->student->user->name ?? 'Student') }}
+                    {{ auth()->user()->hasRole('teacher') ? ($conversation->student->user->name ?? 'Student') : ($conversation->teacher->user->name ?? 'Teacher') }}
                 </h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     {{ $conversation->course ? $conversation->course->title : 'General' }}
@@ -134,7 +134,7 @@
     <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-[#f8f9fa] dark:bg-transparent" x-ref="messagesContainer">
         @forelse($messages as $msg)
             @php
-                $senderType = auth()->user()->hasRole('student') ? 'student' : 'teacher';
+                $senderType = auth()->user()->hasRole('teacher') ? 'teacher' : 'student';
                 $isMine = $msg->sender_id === auth()->id() && $msg->sender_type === $senderType;
             @endphp
             <div class="flex {{ $isMine ? 'justify-end' : 'justify-start' }} group/message relative">

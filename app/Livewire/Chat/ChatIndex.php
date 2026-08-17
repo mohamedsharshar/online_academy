@@ -43,10 +43,12 @@ class ChatIndex extends Component
         
         $layout = 'layouts.app';
         if (auth()->user()) {
-            if (auth()->user()->hasRole('student')) {
-                $layout = 'layouts.student';
+            if (auth()->user()->hasRole('admin')) {
+                $layout = 'layouts.admin';
             } elseif (auth()->user()->hasRole('teacher')) {
                 $layout = 'layouts.teacher';
+            } elseif (auth()->user()->hasRole('student')) {
+                $layout = 'layouts.student';
             }
         }
         

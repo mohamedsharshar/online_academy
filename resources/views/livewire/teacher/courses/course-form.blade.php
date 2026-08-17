@@ -291,7 +291,7 @@
                                             @endif
                                         </div>
                                     </label>
-                                    <input id="thumbnail-input" wire:model="thumbnail" type="file" class="sr-only" accept="image/*">
+                                    <input id="thumbnail-input" wire:model="thumbnail" type="file" class="sr-only" accept="image/*" data-draft-ignore>
                                 </div>
                                 <div wire:loading wire:target="thumbnail" class="text-sm text-primary mt-2 flex items-center gap-2"><i class="fa-solid fa-spinner fa-spin"></i> جاري الرفع...</div>
                                 @error('thumbnail') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
@@ -319,7 +319,7 @@
                                             @endif
                                         </div>
                                     </label>
-                                    <input id="cover-input" wire:model="cover" type="file" class="sr-only" accept="image/*">
+                                    <input id="cover-input" wire:model="cover" type="file" class="sr-only" accept="image/*" data-draft-ignore>
                                 </div>
                                 <div wire:loading wire:target="cover" class="text-sm text-primary mt-2 flex items-center gap-2"><i class="fa-solid fa-spinner fa-spin"></i> جاري الرفع...</div>
                                 @error('cover') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror

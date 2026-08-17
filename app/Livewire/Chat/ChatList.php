@@ -31,7 +31,7 @@ class ChatList extends Component
 
         return collect($this->conversations)->filter(function ($conv) use ($term) {
             $user = Auth::user();
-            $otherUser = $user->hasRole('student') ? $conv->teacher->user : $conv->student->user;
+            $otherUser = $user->hasRole('teacher') ? $conv->student->user : $conv->teacher->user;
             $name = strtolower($otherUser->name ?? '');
             $course = strtolower($conv->course->title ?? '');
             
@@ -58,7 +58,14 @@ class ChatList extends Component
         $user = Auth::user();
         if (!$user) return;
 
-        if ($user->hasRole('student')) {
+        if ($user->hasRole('teacher')) {
+            if (!$user->teacher) return;
+            $this->conversations = Conversation::where('teacher_id', $user->teacher->id)
+                ->whereNotNull('course_id')
+                ->with(['student.user', 'course'])
+                ->orderByDesc('last_message_at')
+                ->get();
+        } elseif ($user->hasRole('student')) {
             if (!$user->student) return;
             $this->conversations = Conversation::where('student_id', $user->student->id)
                 ->whereNotNull('course_id')
@@ -70,13 +77,6 @@ class ChatList extends Component
             $this->enrolledCourses = \App\Models\Course::whereHas('enrollments', function ($query) use ($user) {
                 $query->where('student_id', $user->student->id);
             })->with('teacher')->get();
-        } else {
-            if (!$user->teacher) return;
-            $this->conversations = Conversation::where('teacher_id', $user->teacher->id)
-                ->whereNotNull('course_id')
-                ->with(['student.user', 'course'])
-                ->orderByDesc('last_message_at')
-                ->get();
         }
     }
 

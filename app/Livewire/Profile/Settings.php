@@ -82,10 +82,12 @@ class Settings extends Component
     {
         $layout = 'layouts.app';
         if (Auth::user()) {
-            if (Auth::user()->hasRole('student')) {
-                $layout = 'layouts.student';
+            if (Auth::user()->hasRole('admin')) {
+                $layout = 'layouts.admin';
             } elseif (Auth::user()->hasRole('teacher')) {
                 $layout = 'layouts.teacher';
+            } elseif (Auth::user()->hasRole('student')) {
+                $layout = 'layouts.student';
             }
         }
         return view('livewire.profile.settings')->layout($layout);

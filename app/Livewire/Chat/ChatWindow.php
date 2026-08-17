@@ -48,7 +48,7 @@ class ChatWindow extends Component
         if (!$user) return;
 
         // Determine sender type based on user role/guard
-        $senderType = $user->hasRole('student') ? 'student' : 'teacher';
+        $senderType = $user->hasRole('teacher') ? 'teacher' : 'student';
 
         $type = 'text';
         $path = null;
@@ -98,7 +98,7 @@ class ChatWindow extends Component
         if (!$message || $message->conversation_id !== $this->conversation->id) return;
         
         $user = Auth::user();
-        $senderType = $user->hasRole('student') ? 'student' : 'teacher';
+        $senderType = $user->hasRole('teacher') ? 'teacher' : 'student';
         
         if ($message->sender_id === $user->id && $message->sender_type === $senderType) {
             if ($message->attachment_path) {

@@ -23,15 +23,16 @@
         </div>
     @endif
 
-    <div class="space-y-6">
+    <div class="space-y-6" wire:sortable="updateLessonOrder" wire:sortable-group="sections">
         @forelse($sections as $section)
-        <div class="bg-white dark:bg-[#080C14] border border-gray-100 dark:border-gray-800 rounded-3xl overflow-hidden shadow-sm transition-all hover:shadow-md">
-            <div class="bg-gray-50 dark:bg-[#0A101A] px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
+        <div wire:sortable.item="{{ $section->id }}" wire:key="section-{{ $section->id }}" class="bg-white dark:bg-[#080C14] border border-gray-100 dark:border-gray-800 rounded-3xl overflow-hidden shadow-sm transition-all hover:shadow-md">
+            <div wire:sortable.handle class="bg-gray-50 dark:bg-[#0A101A] px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center cursor-move">
                 <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-grip-vertical text-gray-400"></i>
                     <i class="fa-solid fa-folder-open text-primary"></i>
                     <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ $section->title }}</h3>
                 </div>
-                <div class="flex gap-2">
+                <div class="flex gap-2" onmousedown="event.stopPropagation()">
                     <button wire:click="editSection({{ $section->id }})" class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors p-2 rounded-full hover:bg-white dark:hover:bg-[#080C14]">
                         <i class="fa-solid fa-pen"></i>
                     </button>
@@ -41,11 +42,11 @@
                 </div>
             </div>
             
-            <ul class="divide-y divide-gray-100 dark:divide-gray-800" wire:sortable="updateLessonOrder" wire:sortable-group="sections">
+            <ul class="divide-y divide-gray-100 dark:divide-gray-800" wire:sortable-group.item-group="{{ $section->id }}">
                 @forelse($section->lessons as $lesson)
-                <li wire:sortable.item="{{ $lesson->id }}" class="px-6 py-4 flex flex-col md:flex-row md:justify-between md:items-center gap-4 hover:bg-gray-50/50 dark:hover:bg-[#0A101A]/50 transition-colors bg-white dark:bg-[#080C14]">
+                <li wire:sortable-group.item="{{ $lesson->id }}" wire:key="lesson-{{ $lesson->id }}" class="px-6 py-4 flex flex-col md:flex-row md:justify-between md:items-center gap-4 hover:bg-gray-50/50 dark:hover:bg-[#0A101A]/50 transition-colors bg-white dark:bg-[#080C14]">
                     <div class="flex items-center gap-3">
-                        <div wire:sortable.handle class="cursor-move text-gray-300 hover:text-gray-500 dark:text-gray-600 dark:hover:text-gray-400 p-1">
+                        <div wire:sortable-group.handle class="cursor-move text-gray-300 hover:text-gray-500 dark:text-gray-600 dark:hover:text-gray-400 p-1">
                             <i class="fa-solid fa-grip-vertical"></i>
                         </div>
                         <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary">

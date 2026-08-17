@@ -79,13 +79,22 @@ class LessonManager extends Component
 
     public function updateLessonOrder($list, LessonSortingService $sortingService, SectionRepository $sectionRepo)
     {
+        // Extract section IDs and update section order
+        $sectionIds = collect($list)->pluck('value')->toArray();
+        if(!empty($sectionIds)) {
+            $sortingService->reorderSections($sectionIds);
+        }
+
         foreach ($list as $sectionData) {
             $sectionId = $sectionData['value'];
-            $lessonIds = collect($sectionData['items'])->pluck('value')->toArray();
-            $sortingService->reorderLessons($lessonIds, $sectionId);
+            $lessonIds = collect($sectionData['items'] ?? [])->pluck('value')->toArray();
+            
+            if(!empty($lessonIds)) {
+                $sortingService->reorderLessons($lessonIds, $sectionId);
+            }
         }
         $this->loadSections($sectionRepo);
-        session()->flash('message', 'تم تحديث ترتيب الدروس بنجاح.');
+        session()->flash('message', 'تم تحديث الترتيب بنجاح.');
     }
 
     public function openSectionModal()

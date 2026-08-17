@@ -34,7 +34,7 @@
     <div class="flex-1 overflow-y-auto">
         @forelse($this->filteredConversations as $conv)
             @php
-                $otherUser = auth()->user()->hasRole('student') ? $conv->teacher->user : $conv->student->user;
+                $otherUser = auth()->user()->hasRole('teacher') ? $conv->student->user : $conv->teacher->user;
                 $isActive = $activeConversationId === $conv->id;
             @endphp
             <button 

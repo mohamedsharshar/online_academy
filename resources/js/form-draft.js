@@ -386,20 +386,7 @@ function clearFormDraft(pathname) {
 // ── MutationObserver ──────────────────────────────────────────────────────────
 
 const observer = new MutationObserver((mutations) => {
-    let added = false;
-    mutations.forEach(m => {
-        if (m.addedNodes.length > 0) added = true;
-    });
-    
     attachListeners();
-    
-    if (added) {
-        // Debounce restore to avoid thrashing during heavy DOM morphs
-        if (window._draftRestoreTimer) clearTimeout(window._draftRestoreTimer);
-        window._draftRestoreTimer = setTimeout(() => {
-            restoreAll();
-        }, 50);
-    }
 });
 
 // ── Submission auto-clear ─────────────────────────────────────────────────────
