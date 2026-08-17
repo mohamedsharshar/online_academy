@@ -21,12 +21,14 @@ class LessonManager extends Component
     public $sections = [];
 
     // Section Modal
+    #[Url]
     public $showSectionModal = false;
     public $editSectionId = null;
     public $sectionTitle = '';
     public $sectionDescription = '';
 
     // Lesson Modal
+    #[Url]
     public $showLessonModal = false;
     public $editLessonId = null;
     public $lessonTitle = '';
@@ -44,6 +46,11 @@ class LessonManager extends Component
     public $newAttachments = [];
     public $existingAttachments = [];
 
+    // Preview Modal
+    #[Url]
+    public $showPreviewModal = false;
+    public $previewLessonData = null;
+
     // Delete Modal
     public $showDeleteModal = false;
     public $deleteType = ''; // 'section' or 'lesson'
@@ -56,7 +63,7 @@ class LessonManager extends Component
         $course = Course::findOrFail($courseId);
         
         // Authorization check
-        $teacherId = \App\Models\Teacher::where('user_id', auth()->id())->value('id');
+        $teacherId = auth()->id();
         if ($course->teacher_id !== $teacherId) {
             abort(403, 'Unauthorized access to this course.');
         }
@@ -285,6 +292,18 @@ class LessonManager extends Component
         $this->loadSections($sectionRepo);
         $this->dispatch('draft-clear'); // Clear localStorage draft
         session()->flash('message', $message);
+    }
+
+    public function previewLesson($id)
+    {
+        $this->previewLessonData = Lesson::with(['video', 'attachments'])->findOrFail($id);
+        $this->showPreviewModal = true;
+    }
+
+    public function closePreviewModal()
+    {
+        $this->showPreviewModal = false;
+        $this->previewLessonData = null;
     }
 
     public function confirmDelete($type, $id)

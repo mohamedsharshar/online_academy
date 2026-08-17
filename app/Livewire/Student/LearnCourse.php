@@ -40,7 +40,7 @@ class LearnCourse extends Component
         if ($lesson && $lesson->course_id === $this->course->id) {
             $this->activeLesson = $lesson;
         } elseif ($this->enrollment->current_lesson_id) {
-            $savedLesson = Lesson::with('video')->find($this->enrollment->current_lesson_id);
+            $savedLesson = Lesson::with(['video', 'attachments'])->find($this->enrollment->current_lesson_id);
             if ($savedLesson && $savedLesson->course_id === $this->course->id) {
                 $this->activeLesson = $savedLesson;
             }
@@ -65,7 +65,7 @@ class LearnCourse extends Component
 
     public function setActiveLesson($lessonId)
     {
-        $lesson = Lesson::with('video')->find($lessonId);
+        $lesson = Lesson::with(['video', 'attachments'])->find($lessonId);
         if ($lesson && $lesson->course_id === $this->course->id) {
             $this->activeLesson = $lesson;
             $this->enrollment->update(['current_lesson_id' => $lesson->id]);
@@ -255,7 +255,7 @@ class LearnCourse extends Component
 
         $sections = $this->course->sections()->with(['lessons' => function($query) {
             $query->orderBy('sort_order');
-        }, 'lessons.video'])->orderBy('sort_order')->get();
+        }, 'lessons.video', 'lessons.attachments'])->orderBy('sort_order')->get();
         
         // Fetch completed lesson IDs to show checkmarks
         $completedLessonIds = LessonProgress::where('student_id', $student->id)

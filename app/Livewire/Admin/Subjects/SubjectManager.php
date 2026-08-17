@@ -6,12 +6,14 @@ use Livewire\Component;
 use App\Services\SubjectService;
 use App\Services\GradeService;
 use Livewire\WithPagination;
+use Livewire\Attributes\Url;
 
 class SubjectManager extends Component
 {
     use WithPagination;
 
     public $name, $slug, $description, $status = 'active', $grade_id, $subjectId;
+    #[Url]
     public $isModalOpen = false;
 
     public function render(SubjectService $subjectService, GradeService $gradeService)

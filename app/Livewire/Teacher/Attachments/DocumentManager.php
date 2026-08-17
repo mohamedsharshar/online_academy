@@ -19,7 +19,7 @@ class DocumentManager extends Component
         $course = Course::findOrFail($courseId);
         
         // Authorization check
-        $teacherId = \App\Models\Teacher::where('user_id', auth()->id())->value('id');
+        $teacherId = auth()->id();
         if ($course->teacher_id !== $teacherId) {
             abort(403, 'Unauthorized access to this course.');
         }

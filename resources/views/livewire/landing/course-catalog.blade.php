@@ -86,6 +86,37 @@
                         </div>
                     </div>
 
+                    <!-- Filter Group: Category -->
+                    <div class="bg-white dark:bg-darkSurface p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h3 class="font-black text-lg mb-4 text-textColor dark:text-white flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                            الأقسام
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </h3>
+                        <div class="space-y-3 max-h-48 overflow-y-auto custom-scrollbar pr-1">
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <div class="relative flex items-center">
+                                    <button type="button" wire:click="$set('selectedCategories', [])" class="peer sr-only"></button>
+                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded transition-all flex items-center justify-center {{ empty($selectedCategories) ? 'bg-primary border-primary' : 'bg-white dark:bg-darkBg' }}">
+                                        <svg class="w-3 h-3 text-white stroke-white transition-opacity {{ empty($selectedCategories) ? 'opacity-100' : 'opacity-0' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-bold transition-colors {{ empty($selectedCategories) ? 'text-primary' : 'text-slate-600 dark:text-slate-300 group-hover:text-primary' }}">الكل</span>
+                            </label>
+                            @foreach($categories as $category)
+                            <label wire:key="category-{{ $category->id }}" class="flex items-center gap-3 cursor-pointer group">
+                                <div class="relative flex items-center">
+                                    <input type="checkbox" wire:model.live="selectedCategories" value="{{ $category->id }}" class="peer sr-only" />
+                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary transition-all flex items-center justify-center">
+                                        <svg class="w-3 h-3 text-white stroke-white opacity-0 peer-checked:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-bold text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">{{ $category->name }}</span>
+                                <span class="mr-auto text-xs text-slate-400 font-bold bg-slate-100 dark:bg-darkBg px-2 py-0.5 rounded-md">{{ $category->courses_count }}</span>
+                            </label>
+                            @endforeach
+                        </div>
+                    </div>
+
                     <!-- Filter Group: Subject -->
                     <div class="bg-white dark:bg-darkSurface p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                         <h3 class="font-black text-lg mb-4 text-textColor dark:text-white flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -127,8 +158,7 @@
                             <label class="flex items-center gap-3 cursor-pointer group">
                                 <div class="relative flex items-center">
                                     <input type="radio" wire:model.live="priceFilter" value="all" class="peer sr-only" />
-                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded-full bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary transition-all flex items-center justify-center">
-                                        <div class="w-2 h-2 rounded-full bg-white opacity-0 peer-checked:opacity-100"></div>
+                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded-full bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary transition-all flex items-center justify-center before:content-[''] before:w-2 before:h-2 before:rounded-full before:bg-white before:scale-0 peer-checked:before:scale-100 before:transition-transform">
                                     </div>
                                 </div>
                                 <span class="text-sm font-bold text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">الكل</span>
@@ -136,8 +166,7 @@
                             <label class="flex items-center gap-3 cursor-pointer group">
                                 <div class="relative flex items-center">
                                     <input type="radio" wire:model.live="priceFilter" value="paid" class="peer sr-only" />
-                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded-full bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary transition-all flex items-center justify-center">
-                                        <div class="w-2 h-2 rounded-full bg-white opacity-0 peer-checked:opacity-100"></div>
+                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded-full bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary transition-all flex items-center justify-center before:content-[''] before:w-2 before:h-2 before:rounded-full before:bg-white before:scale-0 peer-checked:before:scale-100 before:transition-transform">
                                     </div>
                                 </div>
                                 <span class="text-sm font-bold text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">مدفوع</span>
@@ -145,8 +174,7 @@
                             <label class="flex items-center gap-3 cursor-pointer group">
                                 <div class="relative flex items-center">
                                     <input type="radio" wire:model.live="priceFilter" value="free" class="peer sr-only" />
-                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded-full bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary transition-all flex items-center justify-center">
-                                        <div class="w-2 h-2 rounded-full bg-white opacity-0 peer-checked:opacity-100"></div>
+                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded-full bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary transition-all flex items-center justify-center before:content-[''] before:w-2 before:h-2 before:rounded-full before:bg-white before:scale-0 peer-checked:before:scale-100 before:transition-transform">
                                     </div>
                                 </div>
                                 <span class="text-sm font-bold text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">مجاني</span>
@@ -182,7 +210,7 @@
 
                     <!-- Courses Grid -->
                     @if($courses->count() > 0)
-                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 relative" wire:loading.class="opacity-50" wire:target="searchQuery, selectedGrades, selectedSubjects, priceFilter, sortField">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 relative" wire:loading.class="opacity-50" wire:target="searchQuery, selectedGrades, selectedSubjects, selectedCategories, priceFilter, sortField">
                         @foreach($courses as $course)
                         <div class="bg-white dark:bg-darkSurface rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group flex flex-col relative">
                             @if($course->is_featured)
@@ -263,7 +291,7 @@
                         </div>
                         <h3 class="text-2xl font-black text-textColor dark:text-white mb-2">لا توجد كورسات مطابقة!</h3>
                         <p class="text-slate-500 dark:text-slate-400 mb-6 max-w-md">لم نتمكن من العثور على أي كورسات تطابق معايير البحث والفلترة التي اخترتها. جرب إزالة بعض الفلاتر.</p>
-                        <button wire:click="$set('searchQuery', ''); $set('selectedGrades', []); $set('selectedSubjects', []); $set('priceFilter', '')" class="bg-primary text-white hover:bg-primaryHover font-bold py-3 px-6 rounded-xl transition-colors shadow-sm">
+                        <button wire:click="$set('searchQuery', ''); $set('selectedGrades', []); $set('selectedSubjects', []); $set('selectedCategories', []); $set('priceFilter', 'all')" class="bg-primary text-white hover:bg-primaryHover font-bold py-3 px-6 rounded-xl transition-colors shadow-sm">
                             إعادة ضبط الفلاتر
                         </button>
                     </div>

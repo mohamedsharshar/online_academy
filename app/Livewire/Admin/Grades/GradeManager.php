@@ -5,12 +5,14 @@ namespace App\Livewire\Admin\Grades;
 use Livewire\Component;
 use App\Services\GradeService;
 use Livewire\WithPagination;
+use Livewire\Attributes\Url;
 
 class GradeManager extends Component
 {
     use WithPagination;
 
     public $name, $slug, $description, $status = 'active', $gradeId;
+    #[Url]
     public $isModalOpen = false;
 
     public function render(GradeService $gradeService)

@@ -26,7 +26,7 @@ class StudentsList extends Component
 
     public function render()
     {
-        $teacherId = \App\Models\Teacher::where('user_id', auth()->id())->value('id');
+        $teacherId = auth()->id();
         $teacherCourses = Course::where('teacher_id', $teacherId)->get();
         $teacherCourseIds = $teacherCourses->pluck('id');
 

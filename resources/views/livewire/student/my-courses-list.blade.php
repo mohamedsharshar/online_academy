@@ -24,7 +24,8 @@
             <div wire:key="enrollment-{{ $enrollment->id }}" class="bg-white dark:bg-[#131E32] rounded-3xl border border-gray-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 transition-transform group">
                 <!-- Thumbnail -->
                 <div class="h-48 bg-slate-200 dark:bg-slate-700 relative overflow-hidden shrink-0">
-                    <img src="{{ $enrollment->course->thumbnail ? asset('storage/'.$enrollment->course->thumbnail) : 'https://placehold.co/600x400/1e293b/ffffff?text=Course+Cover' }}" alt="{{ $enrollment->course->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    @php $img = $enrollment->course->thumbnail ?? $enrollment->course->cover; @endphp
+                    <img src="{{ $img ? asset('storage/'.$img) : 'https://placehold.co/600x400/1e293b/ffffff?text=Course+Cover' }}" alt="{{ $enrollment->course->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
 
                     @if($enrollment->status === 'completed')
                         <div class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-lg backdrop-blur-md flex items-center gap-1.5">

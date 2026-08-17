@@ -94,6 +94,11 @@ class AddToCart extends Component
             $student = $user->student()->create([]);
         }
 
+        // Give the user the Student role if they don't have it
+        if (!$user->hasRole(\App\Enums\Roles::STUDENT->value)) {
+            $user->assignRole(\App\Enums\Roles::STUDENT->value);
+        }
+
         Enrollment::create([
             'student_id' => $student->id,
             'course_id' => $course->id,

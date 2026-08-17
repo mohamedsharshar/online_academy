@@ -36,4 +36,9 @@ class Lesson extends Model
     {
         return $this->hasOne(Video::class);
     }
+
+    public function attachments()
+    {
+        return $this->hasMany(Attachment::class);
+    }
 }

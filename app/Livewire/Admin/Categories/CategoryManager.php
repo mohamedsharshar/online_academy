@@ -5,12 +5,14 @@ namespace App\Livewire\Admin\Categories;
 use Livewire\Component;
 use App\Services\CategoryService;
 use Livewire\WithPagination;
+use Livewire\Attributes\Url;
 
 class CategoryManager extends Component
 {
     use WithPagination;
 
     public $name, $slug, $description, $status = 'active', $categoryId;
+    #[Url]
     public $isModalOpen = false;
 
     public function render(CategoryService $categoryService)

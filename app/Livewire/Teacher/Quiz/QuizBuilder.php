@@ -21,7 +21,7 @@ class QuizBuilder extends Component
 
     public function render()
     {
-        $teacherId = \App\Models\Teacher::where('user_id', auth()->id())->value('id');
+        $teacherId = auth()->id();
         $courseIds = Course::where('teacher_id', $teacherId)->pluck('id');
         
         $quizzes = Quiz::whereIn('course_id', $courseIds)

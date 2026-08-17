@@ -70,7 +70,7 @@
                                 <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/{{ $youtubeId }}?rel=0&modestbranding=1&autohide=1&showinfo=0&controls=1" frameborder="0" allowfullscreen></iframe>
                             @elseif($isLocalMp4)
                                 <video class="absolute top-0 left-0 w-full h-full outline-none" controls controlsList="nodownload">
-                                    <source src="{{ asset($videoUrl) }}" type="video/mp4">
+                                    <source src="{{ asset('storage/' . $videoUrl) }}" type="video/mp4">
                                     متصفحك لا يدعم تشغيل الفيديو.
                                 </video>
                             @else
@@ -140,6 +140,39 @@
                         <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm md:text-base">
                             {{ $activeLesson->description ?? 'لا يوجد وصف متاح.' }}
                         </p>
+                        
+                        <!-- Attachments Section -->
+                        @if(isset($activeLesson->attachments) && $activeLesson->attachments->count() > 0)
+                            <div class="mt-8 pt-6 border-t border-slate-200 dark:border-darkBorder">
+                                <h4 class="text-lg font-bold mb-4 text-slate-800 dark:text-slate-200">مرفقات الدرس</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    @foreach($activeLesson->attachments as $attachment)
+                                        <a href="{{ asset('storage/' . $attachment->file_path) }}" target="_blank" class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary hover:bg-primary/5 transition-colors group">
+                                            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                                                @if(in_array(strtolower($attachment->extension), ['pdf']))
+                                                    <i class="fa-solid fa-file-pdf text-lg"></i>
+                                                @elseif(in_array(strtolower($attachment->extension), ['doc', 'docx']))
+                                                    <i class="fa-solid fa-file-word text-lg"></i>
+                                                @elseif(in_array(strtolower($attachment->extension), ['zip', 'rar']))
+                                                    <i class="fa-solid fa-file-zipper text-lg"></i>
+                                                @elseif(in_array(strtolower($attachment->extension), ['png', 'jpg', 'jpeg']))
+                                                    <i class="fa-solid fa-file-image text-lg"></i>
+                                                @else
+                                                    <i class="fa-solid fa-file text-lg"></i>
+                                                @endif
+                                            </div>
+                                            <div class="flex-1 min-w-0">
+                                                <p class="text-sm font-bold text-slate-800 dark:text-slate-200 truncate group-hover:text-primary transition-colors">{{ $attachment->title }}</p>
+                                                <p class="text-xs text-slate-500">{{ round($attachment->file_size / 1024 / 1024, 2) }} MB</p>
+                                            </div>
+                                            <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 group-hover:bg-primary text-slate-400 group-hover:text-white flex items-center justify-center transition-colors">
+                                                <i class="fa-solid fa-download text-xs"></i>
+                                            </div>
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
                     </div>
                 </div>
             @else

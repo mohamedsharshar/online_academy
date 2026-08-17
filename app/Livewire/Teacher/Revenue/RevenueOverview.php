@@ -13,7 +13,7 @@ class RevenueOverview extends Component
 
     public function render()
     {
-        $teacherId = \App\Models\Teacher::where('user_id', auth()->id())->value('id');
+        $teacherId = auth()->id();
         $teacherCourseIds = Course::where('teacher_id', $teacherId)->pluck('id');
         
         $query = OrderItem::whereHas('order', function($q) {

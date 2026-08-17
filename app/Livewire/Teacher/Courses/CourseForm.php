@@ -25,7 +25,7 @@ class CourseForm extends Component
     public $price = 0;
     public $discount = 0;
     public $is_free = false;
-    public $status = 'draft';
+    public $status = 'published';
     
     public $category_id;
     public $grade_id;
@@ -96,7 +96,7 @@ class CourseForm extends Component
         $teacher = \App\Models\Teacher::where('user_id', auth()->id())->first();
 
         $data = [
-            'teacher_id' => $teacher ? $teacher->id : auth()->id(),
+            'teacher_id' => auth()->id(),
             'title' => $this->title,
             'slug' => $this->slug,
             'short_description' => $this->short_description,

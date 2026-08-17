@@ -58,9 +58,9 @@ function trackableFields() {
         'input:not([type=password]):not([type=file]):not([type=hidden])' +
         ':not([type=submit]):not([type=button]):not([type=reset])' +
         ':not([type=checkbox]):not([type=radio])' +
-        ':not([wire\\:model]):not([data-draft-ignore]),' +
-        'textarea:not([wire\\:model]):not([data-draft-ignore]),' +
-        'select:not([wire\\:model]):not([data-draft-ignore])'
+        ':not([data-draft-ignore]),' +
+        'textarea:not([data-draft-ignore]),' +
+        'select:not([data-draft-ignore])'
     );
 }
 
@@ -68,7 +68,7 @@ function trackableFields() {
 function fileFields() {
     return document.querySelectorAll(
         'input[type=file][accept*="image"]:not([data-draft-ignore]),' +
-        'input[type=file][wire\\:model]:not([data-draft-ignore])'
+        'input[type=file]:not([data-draft-ignore])'
     );
 }
 
@@ -385,8 +385,21 @@ function clearFormDraft(pathname) {
 
 // ── MutationObserver ──────────────────────────────────────────────────────────
 
-const observer = new MutationObserver(() => {
+const observer = new MutationObserver((mutations) => {
+    let added = false;
+    mutations.forEach(m => {
+        if (m.addedNodes.length > 0) added = true;
+    });
+    
     attachListeners();
+    
+    if (added) {
+        // Debounce restore to avoid thrashing during heavy DOM morphs
+        if (window._draftRestoreTimer) clearTimeout(window._draftRestoreTimer);
+        window._draftRestoreTimer = setTimeout(() => {
+            restoreAll();
+        }, 50);
+    }
 });
 
 // ── Submission auto-clear ─────────────────────────────────────────────────────
