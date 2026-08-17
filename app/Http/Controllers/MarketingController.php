@@ -23,7 +23,11 @@ class MarketingController extends Controller
 
     public function courseShow($slug)
     {
-        $course = \App\Models\Course::where('slug', $slug)->with(['teacher', 'subject', 'grade', 'sections.lessons'])->firstOrFail();
+        $course = \App\Models\Course::where('slug', $slug)
+            ->where('status', \App\Enums\CourseStatus::PUBLISHED)
+            ->with(['teacher', 'subject', 'grade', 'sections.lessons'])
+            ->firstOrFail();
+            
         return view('landing.course-show', compact('course'));
     }
 

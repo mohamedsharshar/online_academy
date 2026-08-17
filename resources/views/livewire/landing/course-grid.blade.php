@@ -66,7 +66,13 @@
         @forelse($courses as $course)
         <div class="relative bg-white dark:bg-darkSurface rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 overflow-hidden group flex flex-col">
             <div class="relative h-52 bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                <img src="{{ $course->thumbnail ?? 'https://placehold.co/600x400/1e293b/ffffff?text='.urlencode($course->title) }}" alt="{{ $course->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                @if($course->display_image_url)
+                    <img src="{{ $course->display_image_url }}" alt="{{ $course->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                @else
+                    <div class="w-full h-full flex items-center justify-center text-slate-400">
+                        <i class="fa-solid fa-book-open text-5xl opacity-30"></i>
+                    </div>
+                @endif
                 @if($course->is_featured)
                 <div class="absolute top-4 right-4 bg-white/90 dark:bg-darkSurface/90 backdrop-blur text-primary text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">
                     مثبت
@@ -98,8 +104,8 @@
                 <!-- Footer (Instructor & Price) -->
                 <div class="mt-auto pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <img src="{{ $course->teacher->avatar ?? 'https://i.pravatar.cc/150?u='.($course->teacher_id ?? 1) }}" alt="Instructor" class="w-8 h-8 rounded-full object-cover">
-                        <span class="text-sm font-bold text-slate-700 dark:text-slate-300">{{ $course->teacher->name ?? 'مدرس' }}</span>
+                        <img src="{{ $course->teacher?->avatar ? asset('storage/' . $course->teacher->avatar) : 'https://ui-avatars.com/api/?name='.urlencode($course->teacher?->name ?? 'M').'&background=0D8ABC&color=fff' }}" alt="Instructor" class="w-8 h-8 rounded-full object-cover">
+                        <span class="text-sm font-bold text-slate-700 dark:text-slate-300">{{ $course->teacher?->name ?? 'مدرس' }}</span>
                     </div>
                     <div class="text-left flex flex-col">
                         @if($course->is_free)
@@ -118,7 +124,7 @@
                 </div>
             </div>
             <!-- Overlay Link -->
-            <a href="{{ route('courses') }}" class="absolute inset-0 z-10"><span class="sr-only">عرض التفاصيل</span></a>
+            <a href="{{ route('course.show', $course->slug) }}" class="absolute inset-0 z-10"><span class="sr-only">عرض التفاصيل</span></a>
         </div>
         @empty
         <div class="col-span-full py-20 text-center">

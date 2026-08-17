@@ -28,6 +28,10 @@ class QuizForm extends Component
 
     public function mount($quizId = null)
     {
+        if ($quizId instanceof Quiz) {
+            $quizId = $quizId->id;
+        }
+
         if ($quizId) {
             $this->isEdit = true;
             $teacher = \App\Models\Teacher::where('user_id', auth()->id())->first();

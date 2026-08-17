@@ -162,11 +162,8 @@
                     
                     <!-- Video Preview / Thumbnail -->
                     <div class="relative w-full aspect-video bg-slate-800 group border-b border-slate-200 dark:border-slate-800">
-                        @php
-                            $displayImage = $course->cover ?? $course->thumbnail;
-                        @endphp
-                        @if($displayImage)
-                        <img src="{{ asset('storage/' . $displayImage) }}" alt="Preview" class="w-full h-full object-cover">
+                        @if($course->display_image_url)
+                        <img src="{{ $course->display_image_url }}" alt="Preview" class="w-full h-full object-cover">
                         @else
                         <div class="w-full h-full flex items-center justify-center text-slate-500">بدون غلاف</div>
                         @endif

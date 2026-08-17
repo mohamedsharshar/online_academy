@@ -40,11 +40,13 @@ class CourseGrid extends Component
     {
         $grades = Grade::all();
         $subjects = Subject::all();
-        // Load teachers that have active status
+        // Teachers for filter — Teacher.user() belongs to User
         $teachers = Teacher::with('user')->where('status', 1)->get();
 
+        // Course.teacher() already returns User directly (teacher_id = users.id)
+        // DO NOT chain .user — there is no User->user() relationship
         $query = Course::with(['teacher', 'subject', 'grade'])
-            ->where('status', 'published');
+            ->where('status', \App\Enums\CourseStatus::PUBLISHED);
 
         if ($this->selectedGrade) {
             $query->where('grade_id', $this->selectedGrade);

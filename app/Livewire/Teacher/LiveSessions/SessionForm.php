@@ -31,6 +31,10 @@ class SessionForm extends Component
 
     public function mount($sessionId = null)
     {
+        if ($sessionId instanceof LiveSession) {
+            $sessionId = $sessionId->id;
+        }
+
         if ($sessionId) {
             $this->isEdit = true;
             $teacher = \App\Models\Teacher::where('user_id', auth()->id())->first();

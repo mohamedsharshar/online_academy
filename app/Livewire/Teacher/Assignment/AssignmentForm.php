@@ -26,6 +26,10 @@ class AssignmentForm extends Component
 
     public function mount($assignmentId = null)
     {
+        if ($assignmentId instanceof Assignment) {
+            $assignmentId = $assignmentId->id;
+        }
+
         if ($assignmentId) {
             $this->isEdit = true;
             $teacher = \App\Models\Teacher::where('user_id', auth()->id())->first();

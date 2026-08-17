@@ -43,7 +43,7 @@ class CourseCatalog extends Component
         $categories = Category::withCount('courses')->get();
 
         $coursesQuery = Course::with(['teacher', 'subject', 'grade', 'category'])
-            ->where('status', 'published');
+            ->where('status', \App\Enums\CourseStatus::PUBLISHED);
 
         // Text Search
         if (!empty($this->searchQuery)) {

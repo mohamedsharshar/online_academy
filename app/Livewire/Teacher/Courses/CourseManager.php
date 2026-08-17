@@ -18,11 +18,14 @@ class CourseManager extends Component
         $teacherId = auth()->id();
 
         $courses = Course::where('teacher_id', $teacherId)
-            ->when($this->search, function($query) {
+            // Fix N+1: eager load enrollments count & related models in one query
+            ->withCount('enrollments')
+            ->when($this->search, function ($query) {
                 $query->where('title', 'like', '%' . $this->search . '%');
             })
-            ->when($this->statusFilter, function($query) {
-                $query->where('status', $this->statusFilter);
+            ->when($this->statusFilter, function ($query) {
+                $status = $this->statusFilter === 'published' ? \App\Enums\CourseStatus::PUBLISHED : \App\Enums\CourseStatus::DRAFT;
+                $query->where('status', $status);
             })
             ->orderBy('created_at', 'desc')
             ->paginate(10);
@@ -31,13 +34,11 @@ class CourseManager extends Component
                ->layout('layouts.teacher');
     }
 
-    public function delete($id)
+    public function delete($id): void
     {
         $course = Course::findOrFail($id);
-        
-        $teacherId = auth()->id();
-        
-        if ($course->teacher_id !== $teacherId) {
+
+        if ($course->teacher_id !== auth()->id()) {
             abort(403);
         }
 

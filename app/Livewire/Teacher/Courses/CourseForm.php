@@ -2,68 +2,131 @@
 
 namespace App\Livewire\Teacher\Courses;
 
+use App\Enums\CourseStatus;
 use App\Models\Category;
 use App\Models\Course;
 use App\Models\Grade;
 use App\Models\Subject;
 use App\Services\CourseService;
+use Illuminate\Support\Str;
 use Livewire\Component;
 use Livewire\WithFileUploads;
-use Illuminate\Support\Str;
 
 class CourseForm extends Component
 {
     use WithFileUploads;
 
-    public $course;
+    public ?Course $editingCourse = null;
+
     public $isEdit = false;
 
-    // Form Fields
-    public $title;
-    public $slug;
-    public $short_description;
-    public $full_description;
-    public $price = 0;
-    public $discount = 0;
-    public $is_free = false;
-    public $status = 'published';
+    public $isSubmitting = false;
 
+    // Core Info
+    public $title;
+
+    public $slug;
+
+    public $short_description;
+
+    public $full_description;
+
+    // Details
+    public $requirements;
+
+    public $objectives;
+
+    public $level = 'all';
+
+    public $language = 'ar';
+
+    public $duration_hours;
+
+    // Pricing & Status
+    public $price = 0;
+
+    public $discount = 0;
+
+    public $is_free = false;
+
+    public $status = 'draft';
+
+    // Taxonomy
     public $category_id;
+
     public $grade_id;
+
     public $subject_id;
 
+    // Media
     public $thumbnail;
+
     public $cover;
 
-    // Existing image previews (for edit mode)
     public $existing_thumbnail;
+
     public $existing_cover;
 
-    public function mount($courseId = null)
+    // SEO
+    public $seo_title;
+
+    public $seo_description;
+
+    public $meta_keywords;
+
+    public function mount($courseId = null): void
     {
+        if ($courseId instanceof Course) {
+            $courseId = $courseId->id;
+        }
+
         if ($courseId) {
             $this->isEdit = true;
-            $teacher = \App\Models\Teacher::where('user_id', auth()->id())->first();
-            $this->course = Course::where('id', $courseId)
-                ->where('teacher_id', $teacher ? $teacher->id : auth()->id())
-                ->firstOrFail();
 
-            $this->title             = $this->course->title;
-            $this->slug              = $this->course->slug;
-            $this->short_description = $this->course->short_description;
-            $this->full_description  = $this->course->full_description;
-            $this->price             = $this->course->price;
-            $this->discount          = $this->course->discount;
-            $this->is_free           = $this->course->is_free;
-            $this->status            = $this->course->status;
+            $this->editingCourse = Course::query()
+                ->whereKey($courseId)
+                ->where('teacher_id', auth()->id())
+                ->first();
 
-            $this->category_id = $this->course->category_id;
-            $this->grade_id    = $this->course->grade_id;
-            $this->subject_id  = $this->course->subject_id;
+            if (! $this->editingCourse) {
+                abort(403, 'غير مصرح لك بتعديل هذا الكورس.');
+            }
 
-            $this->existing_thumbnail = $this->course->thumbnail;
-            $this->existing_cover     = $this->course->cover;
+            $this->fillFromCourse($this->editingCourse);
+        } else {
+            $this->status = CourseStatus::DRAFT->value;
         }
+    }
+
+    protected function fillFromCourse(Course $course): void
+    {
+        $this->title = $course->title;
+        $this->slug = $course->slug;
+        $this->short_description = $course->short_description;
+        $this->full_description = $course->full_description;
+
+        $this->requirements = $course->requirements;
+        $this->objectives = $course->objectives;
+        $this->level = $course->level ?? 'all';
+        $this->language = $course->language ?? 'ar';
+        $this->duration_hours = $course->duration_hours;
+
+        $this->price = $course->price;
+        $this->discount = $course->discount;
+        $this->is_free = $course->is_free;
+
+        $this->status = $course->getRawOriginal('status') ?? CourseStatus::DRAFT->value;
+
+        $this->category_id = $course->category_id;
+        $this->grade_id = $course->grade_id;
+        $this->subject_id = $course->subject_id;
+
+        $this->seo_title = $course->seo_title;
+        $this->seo_description = $course->seo_description;
+        $this->meta_keywords = $course->meta_keywords;
+
+        $this->existing_thumbnail = $course->thumbnail;
+        $this->existing_cover = $course->cover;
     }
 
     public function updatedTitle($value): void
@@ -76,62 +139,86 @@ class CourseForm extends Component
     public function updatedIsFree($value): void
     {
         if ($value) {
-            $this->price    = 0;
+            $this->price = 0;
             $this->discount = 0;
+            $this->resetValidation(['price', 'discount']);
         }
     }
 
-    public function save(CourseService $courseService): \Illuminate\Http\RedirectResponse
+    public function save(CourseService $courseService)
     {
+        $this->isSubmitting = true;
+
         $this->validate([
-            'title'             => 'required|string|max:255',
-            'slug'              => 'required|string|max:255|unique:courses,slug,' . ($this->isEdit ? $this->course->id : 'NULL'),
+            'title' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255|unique:courses,slug,'.($this->isEdit ? $this->editingCourse->id : 'NULL'),
             'short_description' => 'nullable|string|max:500',
-            'full_description'  => 'nullable|string',
-            'status'            => 'required|in:draft,published',
-            'category_id'       => 'nullable|exists:categories,id',
-            'grade_id'          => 'nullable|exists:grades,id',
-            'subject_id'        => 'nullable|exists:subjects,id',
-            'price'             => 'required_if:is_free,false|numeric|min:0',
-            'discount'          => 'nullable|numeric|min:0',
-            'thumbnail'         => 'nullable|image|max:2048',
-            'cover'             => 'nullable|image|max:5120',
+            'full_description' => 'nullable|string',
+            'requirements' => 'nullable|string',
+            'objectives' => 'nullable|string',
+            'level' => 'nullable|string|max:50',
+            'language' => 'nullable|string|max:10',
+            'duration_hours' => 'nullable|numeric|min:0.5',
+            'status' => 'required|in:draft,published,hidden,archived',
+            'category_id' => 'nullable|exists:categories,id',
+            'grade_id' => 'nullable|exists:grades,id',
+            'subject_id' => 'nullable|exists:subjects,id',
+            'price' => 'required_if:is_free,false|numeric|min:0',
+            'discount' => 'nullable|numeric|min:0|max:100',
+            'thumbnail' => 'nullable|image|max:2048',
+            'cover' => 'nullable|image|max:5120',
+            'seo_title' => 'nullable|string|max:255',
+            'seo_description' => 'nullable|string|max:500',
+            'meta_keywords' => 'nullable|string|max:255',
         ]);
 
         $data = [
-            'teacher_id'        => auth()->id(),
-            'title'             => $this->title,
-            'slug'              => $this->slug,
+            'teacher_id' => auth()->id(),
+            'title' => $this->title,
+            'slug' => $this->slug,
             'short_description' => $this->short_description,
-            'full_description'  => $this->full_description,
-            'price'             => $this->is_free ? 0 : $this->price,
-            'discount'          => $this->is_free ? 0 : ($this->discount ?: 0),
-            'is_free'           => $this->is_free,
-            'status'            => $this->status,
-            'category_id'       => $this->category_id ?: null,
-            'grade_id'          => $this->grade_id ?: null,
-            'subject_id'        => $this->subject_id ?: null,
+            'full_description' => $this->full_description,
+            'requirements' => $this->requirements,
+            'objectives' => $this->objectives,
+            'level' => $this->level,
+            'language' => $this->language,
+            'duration_hours' => $this->duration_hours,
+            'price' => $this->is_free ? 0 : $this->price,
+            'discount' => $this->is_free ? 0 : ($this->discount ?: 0),
+            'is_free' => $this->is_free,
+            'status' => $this->status,
+            'category_id' => $this->category_id ?: null,
+            'grade_id' => $this->grade_id ?: null,
+            'subject_id' => $this->subject_id ?: null,
+            'seo_title' => $this->seo_title,
+            'seo_description' => $this->seo_description,
+            'meta_keywords' => $this->meta_keywords,
         ];
 
-        if ($this->isEdit) {
-            $courseService->updateCourse($this->course, $data, $this->thumbnail, $this->cover);
-            session()->flash('message', 'تم تحديث الكورس بنجاح.');
-        } else {
-            $courseService->createCourse($data, $this->thumbnail, $this->cover);
-            session()->flash('message', 'تم إنشاء الكورس بنجاح.');
+        try {
+            if ($this->isEdit) {
+                $courseService->updateCourse($this->editingCourse, $data, $this->thumbnail, $this->cover);
+                session()->flash('success', 'تم تحديث الكورس بنجاح.');
+            } else {
+                $courseService->storeCourse($data, $this->thumbnail, $this->cover);
+                session()->flash('success', 'تم إنشاء الكورس بنجاح.');
+            }
+
+            $this->dispatch('form-saved');
+
+            return redirect()->route('teacher.courses');
+        } catch (\Exception $e) {
+            $this->isSubmitting = false;
+            session()->flash('error', 'حدث خطأ أثناء الحفظ: '.$e->getMessage());
         }
-
-        $this->dispatch('form-saved');
-
-        return redirect()->route('teacher.courses');
     }
 
     public function render()
     {
         return view('livewire.teacher.courses.course-form', [
             'categories' => Category::all(),
-            'grades'     => Grade::all(),
-            'subjects'   => $this->grade_id
+            'grades' => Grade::all(),
+            'subjects' => $this->grade_id
                 ? Subject::where('grade_id', $this->grade_id)->get()
                 : collect(),
         ])->layout('layouts.teacher');

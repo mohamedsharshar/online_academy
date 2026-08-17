@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\CourseStatus;
 use App\Models\Course;
 use App\Repositories\Interfaces\CourseRepositoryInterface;
 use Illuminate\Http\UploadedFile;
@@ -10,7 +11,7 @@ use Illuminate\Support\Str;
 
 class CourseService
 {
-    protected $repository;
+    protected CourseRepositoryInterface $repository;
 
     public function __construct(CourseRepositoryInterface $repository)
     {
@@ -28,68 +29,79 @@ class CourseService
     }
 
     /**
-     * Create a new course with optional thumbnail and cover images.
-     *
-     * @param  array        $data
-     * @param  mixed|null   $thumbnail  Livewire TemporaryUploadedFile
-     * @param  mixed|null   $cover      Livewire TemporaryUploadedFile
-     * @return Course
+     * Create a new course with file handling and business logic.
      */
-    public function createCourse(array $data, $thumbnail = null, $cover = null): Course
-    {
-        // Auto-generate slug if missing
-        if (empty($data['slug'])) {
+    public function storeCourse(
+        array $data,
+        ?UploadedFile $thumbnail = null,
+        ?UploadedFile $cover = null,
+    ): Course {
+        // Generate slug if not provided
+        if (empty($data['slug']) && ! empty($data['title'])) {
             $data['slug'] = Str::slug($data['title']);
         }
 
-        // Set published_at timestamp when the course is published
-        if (isset($data['status']) && $data['status'] === 'published') {
-            $data['published_at'] = now();
-        }
+        // Ensure unique slug
+        $data['slug'] = $this->ensureUniqueSlug($data['slug']);
 
-        // Store thumbnail image
+        // Handle thumbnail upload
         if ($thumbnail) {
             $data['thumbnail'] = $thumbnail->store('courses/thumbnails', 'public');
         }
 
-        // Store cover image
+        // Handle cover upload
         if ($cover) {
             $data['cover'] = $cover->store('courses/covers', 'public');
         }
 
-        return Course::create($data);
+        // Set published_at when publishing
+        if (isset($data['status']) && $data['status'] === CourseStatus::PUBLISHED->value) {
+            $data['published_at'] = now();
+        }
+
+        // Handle is_free logic
+        if (! empty($data['is_free'])) {
+            $data['price'] = 0;
+            $data['discount'] = 0;
+        }
+
+        return $this->repository->create($data);
     }
 
     /**
-     * Update an existing course, replacing images if new ones are uploaded.
-     *
-     * @param  Course       $course
-     * @param  array        $data
-     * @param  mixed|null   $thumbnail
-     * @param  mixed|null   $cover
-     * @return Course
+     * Update an existing course with file handling and old file cleanup.
      */
-    public function updateCourse(Course $course, array $data, $thumbnail = null, $cover = null): Course
-    {
-        // Set published_at only if transitioning to published for the first time
-        if (isset($data['status']) && $data['status'] === 'published' && empty($course->published_at)) {
-            $data['published_at'] = now();
-        }
-
-        // Replace thumbnail: delete old, store new
+    public function updateCourse(
+        Course $course,
+        array $data,
+        ?UploadedFile $thumbnail = null,
+        ?UploadedFile $cover = null,
+    ): Course {
+        // Handle thumbnail upload with old file cleanup
         if ($thumbnail) {
-            if ($course->thumbnail) {
-                Storage::disk('public')->delete($course->thumbnail);
-            }
+            $this->deleteFileIfExists($course->thumbnail);
             $data['thumbnail'] = $thumbnail->store('courses/thumbnails', 'public');
         }
 
-        // Replace cover: delete old, store new
+        // Handle cover upload with old file cleanup
         if ($cover) {
-            if ($course->cover) {
-                Storage::disk('public')->delete($course->cover);
-            }
+            $this->deleteFileIfExists($course->cover);
             $data['cover'] = $cover->store('courses/covers', 'public');
+        }
+
+        // Set published_at when publishing for the first time
+        if (
+            isset($data['status'])
+            && $data['status'] === CourseStatus::PUBLISHED->value
+            && $course->published_at === null
+        ) {
+            $data['published_at'] = now();
+        }
+
+        // Handle is_free logic
+        if (! empty($data['is_free'])) {
+            $data['price'] = 0;
+            $data['discount'] = 0;
         }
 
         $course->update($data);
@@ -98,40 +110,42 @@ class CourseService
     }
 
     /**
-     * Delete a course and its associated images.
-     *
-     * @param  Course $course
-     * @return bool
+     * Delete a course and clean up its files.
      */
     public function deleteCourse(Course $course): bool
     {
-        if ($course->thumbnail) {
-            Storage::disk('public')->delete($course->thumbnail);
-        }
-
-        if ($course->cover) {
-            Storage::disk('public')->delete($course->cover);
-        }
+        $this->deleteFileIfExists($course->thumbnail);
+        $this->deleteFileIfExists($course->cover);
 
         return $course->delete();
     }
 
-    // ── Legacy compatibility methods ──────────────────────────────────────
-
-    public function create(array $data)
+    /**
+     * Delete a file from storage if it exists.
+     */
+    private function deleteFileIfExists(?string $path): void
     {
-        if (isset($data['name']) && empty($data['slug'])) {
-            $data['slug'] = Str::slug($data['name']);
+        if ($path && Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
         }
-        if (isset($data['title']) && empty($data['slug'])) {
-            $data['slug'] = Str::slug($data['title']);
-        }
-        return $this->repository->create($data);
     }
 
-    public function update($id, array $data)
+    /**
+     * Ensure slug is unique by appending a random suffix if needed.
+     */
+    private function ensureUniqueSlug(string $slug, ?int $excludeId = null): string
     {
-        return $this->repository->update($id, $data);
+        $query = Course::where('slug', $slug);
+
+        if ($excludeId) {
+            $query->where('id', '!=', $excludeId);
+        }
+
+        if ($query->exists()) {
+            return $slug . '-' . Str::random(4);
+        }
+
+        return $slug;
     }
 
     public function delete($id)

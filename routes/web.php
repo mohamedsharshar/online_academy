@@ -81,7 +81,7 @@ Route::middleware('auth')->group(function () {
         // Course Management
         Route::get('/courses', \App\Livewire\Teacher\Courses\CourseManager::class)->name('courses');
         Route::get('/courses/create', \App\Livewire\Teacher\Courses\CourseForm::class)->name('courses.create');
-        Route::get('/courses/{course}/edit', \App\Livewire\Teacher\Courses\CourseForm::class)->name('courses.edit');
+        Route::get('/courses/{courseId}/edit', \App\Livewire\Teacher\Courses\CourseForm::class)->name('courses.edit');
         
         // Live Sessions
         Route::get('/live-sessions', \App\Livewire\Teacher\LiveSessions\SessionManager::class)->name('live-sessions');
