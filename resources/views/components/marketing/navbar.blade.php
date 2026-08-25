@@ -17,9 +17,9 @@
 
                 <!-- Desktop Menu -->
                 <div class="hidden lg:flex items-center gap-6 font-bold text-sm">
-                    <a href="{{ route('home') }}" class="text-primary hover:text-primaryHover transition-colors">الرئيسية</a>
-                    <a href="{{ route('courses') }}" class="text-slate-500 dark:text-slate-300 hover:text-primary transition-colors">الكورسات</a>
-                    <a href="{{ route('teachers') }}" class="text-slate-500 dark:text-slate-300 hover:text-primary transition-colors">المدرسين</a>
+                    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'text-primary' : 'text-slate-500 dark:text-slate-300' }} hover:text-primaryHover transition-colors">الرئيسية</a>
+                    <a href="{{ route('courses') }}" class="{{ request()->routeIs('courses', 'course.show') ? 'text-primary' : 'text-slate-500 dark:text-slate-300' }} hover:text-primary transition-colors">الكورسات</a>
+                    <a href="{{ route('teachers') }}" class="{{ request()->routeIs('teachers') ? 'text-primary' : 'text-slate-500 dark:text-slate-300' }} hover:text-primary transition-colors">المدرسين</a>
                     <a href="#" class="text-slate-500 dark:text-slate-300 hover:text-primary transition-colors">المراجعات النهائية</a>
                 </div>
             </div>
@@ -158,10 +158,10 @@
                          class="absolute top-14 left-0 right-auto sm:right-0 sm:left-auto bg-white dark:bg-darkSurface shadow-2xl rounded-2xl p-6 w-72 flex flex-col gap-1 z-50 border border-slate-100 dark:border-slate-800">
                         
                         <!-- Nav Links -->
-                        <a href="{{ route('home') }}" class="font-bold text-primary py-2.5 px-3 rounded-xl bg-primary/5">الرئيسية</a>
-                        <a href="{{ route('courses') }}" class="font-bold text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5 py-2.5 px-3 rounded-xl transition-colors">الكورسات</a>
-                        <a href="{{ route('teachers') }}" class="font-bold text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5 py-2.5 px-3 rounded-xl transition-colors">المدرسين</a>
-                        <a href="#" class="font-bold text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5 py-2.5 px-3 rounded-xl transition-colors">المراجعات النهائية</a>
+                        <a href="{{ route('home') }}" class="font-bold py-2.5 px-3 rounded-xl transition-colors {{ request()->routeIs('home') ? 'text-primary bg-primary/5' : 'text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5' }}">الرئيسية</a>
+                        <a href="{{ route('courses') }}" class="font-bold py-2.5 px-3 rounded-xl transition-colors {{ request()->routeIs('courses', 'course.show') ? 'text-primary bg-primary/5' : 'text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5' }}">الكورسات</a>
+                        <a href="{{ route('teachers') }}" class="font-bold py-2.5 px-3 rounded-xl transition-colors {{ request()->routeIs('teachers') ? 'text-primary bg-primary/5' : 'text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5' }}">المدرسين</a>
+                        <a href="#" class="font-bold py-2.5 px-3 rounded-xl transition-colors text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5">المراجعات النهائية</a>
                         
                         <hr class="my-3 border-slate-100 dark:border-slate-800">
                         
