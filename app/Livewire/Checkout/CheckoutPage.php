@@ -121,41 +121,6 @@ class CheckoutPage extends Component
             session()->flash('success', 'تم شراء الكورسات بنجاح وإضافتها إلى كورساتي.');
             return redirect()->route('student.my-courses');
 
-        } elseif ($this->paymentMethod === 'fawry') {
-            
-            DB::transaction(function () use ($user, $total) {
-                // Create Pending Order
-                $order = Order::create([
-                    'order_number' => 'ORD-' . strtoupper(Str::random(10)),
-                    'user_id' => $user->id,
-                    'status' => 'pending',
-                    'payment_status' => 'pending',
-                    'payment_method' => 'fawry',
-                    'subtotal' => $total,
-                    'total' => $total,
-                    'discount' => 0,
-                    'tax' => 0,
-                ]);
-
-                // Process Cart Items
-                foreach ($this->cartItems as $item) {
-                    OrderItem::create([
-                        'order_id' => $order->id,
-                        'course_id' => $item->course_id,
-                        'price' => $item->price,
-                        'total' => $item->price,
-                    ]);
-                }
-
-                // Clear Cart
-                CartItem::where('cart_id', $this->cart->id)->delete();
-                $this->cart->update(['total_amount' => 0]);
-            });
-
-            // Generate Dummy Fawry Reference
-            $dummyFawryCode = rand(100000000, 999999999);
-            session()->flash('success', 'تم إنشاء الطلب بنجاح. كود الدفع فوري الخاص بك هو: ' . $dummyFawryCode . ' (قريباً سيتم التحويل التلقائي لدفع فوري).');
-            return redirect()->route('student.purchases');
         }
     }
 

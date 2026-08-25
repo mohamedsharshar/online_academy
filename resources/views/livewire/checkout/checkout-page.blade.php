@@ -63,21 +63,7 @@
                                 </div>
                             </label>
 
-                            <!-- Fawry Option -->
-                            <label class="block cursor-pointer">
-                                <div class="p-4 rounded-xl border-2 transition-all {{ $paymentMethod === 'fawry' ? 'border-yellow-400 bg-yellow-50 dark:bg-yellow-900/10' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-darkBg' }}">
-                                    <div class="flex items-center gap-4">
-                                        <input type="radio" wire:model.live="paymentMethod" value="fawry" class="w-5 h-5 text-yellow-500 bg-white border-slate-300 focus:ring-yellow-500 focus:ring-2">
-                                        <div class="flex-1">
-                                            <div class="font-bold text-textColor dark:text-white flex items-center gap-2">
-                                                <img src="https://fawry.com/wp-content/uploads/2021/11/Fawry-logo.png" alt="Fawry" class="h-5 object-contain grayscale-0 {{ $paymentMethod === 'fawry' ? '' : 'grayscale opacity-60' }}">
-                                                دفع فوري
-                                            </div>
-                                            <p class="text-xs text-slate-500 mt-1 font-bold">ادفع نقداً عبر أي ماكينة فوري أو محفظة فوري باي.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </label>
+
                         </div>
                     </div>
 
