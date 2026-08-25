@@ -3,7 +3,7 @@
 # See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
 
-app = 'restless-meadowbrook-5724'
+app = 'masarat-platform'
 primary_region = 'ams'
 
 [build]
