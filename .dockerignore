@@ -1,0 +1,63 @@
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# Dependencies (rebuilt in Docker)
+node_modules
+vendor
+
+# Built assets (rebuilt in Docker)
+public/build
+public/hot
+
+# Environment files (secrets set via fly secrets)
+.env
+.env.backup
+.env.production
+.env.fly
+
+# IDE & Editor files
+.idea
+.vscode
+.cursor
+.zed
+.nova
+.phpactor.json
+.editorconfig
+
+# Testing
+tests
+.phpunit.result.cache
+.phpunit.cache
+phpunit.xml
+
+# Documentation & scripts
+docs
+scratch
+scripts
+README.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Development tools
+stubs
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+
+# Logs
+storage/logs/*
+*.log
+
+# Agents & config
+.agents
+.qodo
+.codex
+
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
