@@ -24,6 +24,7 @@ public/build
 public/build/**
 public/hot
 public/storage
+bootstrap/cache/*.php
 
 # =============================================================================
 # Environment files (secrets set via fly secrets)
