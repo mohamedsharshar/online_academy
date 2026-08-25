@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>شهادة إتمام</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <style>
         body {
             font-family: 'cairo', sans-serif; /* mPDF usually ships with DejaVu or we can use default */
