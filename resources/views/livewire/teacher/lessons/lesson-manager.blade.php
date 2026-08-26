@@ -130,7 +130,7 @@
                 </div>
             </div>
             <div class="px-6 py-4 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-2 bg-gray-50 dark:bg-[#0A101A]/50">
-                <button wire:click="closeSectionModal" class="px-6 py-2.5 rounded-2xl text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">إلغاء</button>
+                <button type="button" wire:click="closeSectionModal" class="px-6 py-2.5 rounded-2xl text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">إلغاء</button>
                 <button wire:click="saveSection" class="px-6 py-2.5 rounded-2xl bg-primary text-white font-medium hover:bg-primary/90 transition-colors flex items-center gap-2">
                     <i class="fa-solid fa-save"></i> {{ $editSectionId ? 'تحديث القسم' : 'حفظ القسم' }}
                 </button>
@@ -258,7 +258,7 @@
                 </div> <!-- End Grid -->
             </div>
             <div class="px-6 py-4 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-2 bg-gray-50 dark:bg-[#0A101A]/50 shrink-0">
-                <button wire:click="closeLessonModal" class="px-6 py-2.5 rounded-2xl text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">إلغاء</button>
+                <button type="button" wire:click="closeLessonModal" class="px-6 py-2.5 rounded-2xl text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">إلغاء</button>
                 <button wire:click="saveLesson" class="px-6 py-2.5 rounded-2xl bg-primary text-white font-medium hover:bg-primary/90 transition-colors flex items-center gap-2">
                     <i class="fa-solid fa-save"></i> {{ $editLessonId ? 'تحديث الدرس' : 'إضافة الدرس' }}
                 </button>
@@ -370,7 +370,7 @@
             </div>
             
             <div class="px-6 py-4 border-t border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-[#0A101A]/50 shrink-0 flex justify-end">
-                <button wire:click="closePreviewModal" class="px-6 py-2.5 rounded-2xl bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors">إغلاق المعاينة</button>
+                <button type="button" wire:click="closePreviewModal" class="px-6 py-2.5 rounded-2xl bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors">إغلاق المعاينة</button>
             </div>
         </div>
     </div>
@@ -389,7 +389,7 @@
                 @if($deleteType === 'section') <br><span class="text-xs text-red-500 mt-1 block">ملاحظة: سيتم حذف جميع الدروس المرتبطة بهذا القسم أيضاً.</span> @endif
             </p>
             <div class="flex justify-center gap-3">
-                <button wire:click="closeDeleteModal" class="px-6 py-2.5 rounded-2xl bg-gray-100 dark:bg-[#0A101A] text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">إلغاء</button>
+                <button type="button" wire:click="closeDeleteModal" class="px-6 py-2.5 rounded-2xl bg-gray-100 dark:bg-[#0A101A] text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">إلغاء</button>
                 <button wire:click="executeDelete" class="px-6 py-2.5 rounded-2xl bg-red-500 text-white font-medium hover:bg-red-600 transition-colors">
                     نعم، احذف
                 </button>

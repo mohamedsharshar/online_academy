@@ -210,13 +210,13 @@ class LessonManager extends Component
             'lessonSectionId' => 'required|exists:course_sections,id',
             'lessonType' => 'required|in:video,text,document,quiz',
             'lessonDuration' => 'nullable|integer|min:0',
-            'newAttachments.*' => 'nullable|file|max:51200', // max 50MB per file
+            'newAttachments.*' => 'nullable|file|max:512000', // max 500MB per file
         ];
 
         if ($this->lessonType === 'video') {
             $rules['videoProvider'] = 'required|in:youtube,vimeo,local';
             if ($this->videoProvider === 'local') {
-                $rules['videoFile'] = $this->editLessonId ? 'nullable|mimes:mp4,mov,ogg,qt|max:51200' : 'required|mimes:mp4,mov,ogg,qt|max:51200';
+                $rules['videoFile'] = $this->editLessonId ? 'nullable|mimes:mp4,mov,ogg,qt|max:512000' : 'required|mimes:mp4,mov,ogg,qt|max:512000';
             } else {
                 $rules['videoUrl'] = 'required|url';
             }
