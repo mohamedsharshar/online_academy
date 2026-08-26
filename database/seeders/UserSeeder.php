@@ -61,5 +61,28 @@ class UserSeeder extends Seeder
                 }
             }
         }
+
+        // Add Mustafa Ayman as a teacher
+        $mustafa = User::firstOrCreate(
+            ['email' => 'mustafa.ayman776@gmail.com'],
+            [
+                'name' => 'مصطفي ايمن',
+                'password' => bcrypt('@mustafa_ayman.teacher'),
+                'uuid' => (string) Str::uuid(),
+                'status' => 'active',
+                'email_verified_at' => now(),
+            ]
+        );
+
+        if (!$mustafa->hasRole(Roles::TEACHER->value)) {
+            $mustafa->assignRole(Roles::TEACHER->value);
+        }
+
+        if (!$mustafa->teacher) {
+            $mustafa->teacher()->create([
+                'status' => 1,
+                'bio' => 'مدرس البرمجة والإحصاء',
+            ]);
+        }
     }
 }
