@@ -22,14 +22,21 @@ class RegistrationTest extends TestCase
     {
         \Spatie\Permission\Models\Role::create(['name' => 'student']);
 
+        \App\Models\Grade::factory()->create(['id' => 1, 'name' => 'طالب جامعي']);
+
         Livewire::test(Register::class)
-            ->set('name', 'Test User')
+            ->set('first_name', 'Test')
+            ->set('last_name', 'User')
+            ->set('phone', '01000000000')
+            ->set('parent_phone', '01111111111')
+            ->set('governorate', 'القاهرة')
+            ->set('grade_id', 1)
+            ->set('stream', '')
             ->set('email', 'test@example.com')
             ->set('password', 'password')
             ->set('password_confirmation', 'password')
-            ->set('terms', true)
             ->call('register')
-            ->assertRedirect(route('dashboard'));
+            ->assertRedirect(route('home'));
 
         $this->assertAuthenticated();
     }
