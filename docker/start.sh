@@ -11,8 +11,13 @@ echo "=========================================="
 cd /var/www/html
 
 # --------------------------------------------------------------------------
-# 1. Storage Link
+# 1. Storage Directories & Link
 # --------------------------------------------------------------------------
+echo "📁 Initializing storage directories..."
+mkdir -p /var/www/html/storage/app/public
+mkdir -p /var/www/html/storage/app/livewire-tmp
+chown -R www-data:www-data /var/www/html/storage/app
+
 if [ ! -L public/storage ]; then
     echo "📁 Creating storage symlink..."
     php artisan storage:link --force
