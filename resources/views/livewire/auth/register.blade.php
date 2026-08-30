@@ -95,11 +95,11 @@
                 @error('governorate') <span class="bg-rose-400 text-white text-sm px-4 py-2.5 rounded-lg mt-2 block w-full text-right shadow-sm font-bold">- {{ $message }}</span> @enderror
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 {{ !empty($this->availableStreams) ? 'md:grid-cols-2' : '' }} gap-4">
                 <div>
                     <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">الصف الدراسي</label>
                     <div class="relative">
-                        <select wire:model="grade_id" class="w-full bg-white dark:bg-darkSurface border border-slate-200 dark:border-slate-700 rounded-xl py-3 pr-4 pl-10 text-textColor dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all shadow-sm appearance-none cursor-pointer">
+                        <select wire:model.live="grade_id" class="w-full bg-white dark:bg-darkSurface border border-slate-200 dark:border-slate-700 rounded-xl py-3 pr-4 pl-10 text-textColor dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all shadow-sm appearance-none cursor-pointer">
                             <option value="">اختر الصف...</option>
                             @foreach($grades as $grade)
                                 <option value="{{ $grade->id }}">{{ $grade->name }}</option>
@@ -109,20 +109,22 @@
                     </div>
                     @error('grade_id') <span class="bg-rose-400 text-white text-sm px-4 py-2.5 rounded-lg mt-2 block w-full text-right shadow-sm font-bold">- {{ $message }}</span> @enderror
                 </div>
+                
+                @if(!empty($this->availableStreams))
                 <div>
                     <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">الشعبة</label>
                     <div class="relative">
                         <select wire:model="stream" class="w-full bg-white dark:bg-darkSurface border border-slate-200 dark:border-slate-700 rounded-xl py-3 pr-4 pl-10 text-textColor dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all shadow-sm appearance-none cursor-pointer">
                             <option value="">اختر الشعبة...</option>
-                            <option value="علمي علوم">علمي علوم</option>
-                            <option value="علمي رياضه">علمي رياضه</option>
-                            <option value="ادبي">أدبي</option>
-                            <option value="بكالوريا">بكالوريا</option>
+                            @foreach($this->availableStreams as $val => $label)
+                                <option value="{{ $val }}">{{ $label }}</option>
+                            @endforeach
                         </select>
                         <svg class="w-5 h-5 absolute left-3 top-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </div>
                     @error('stream') <span class="bg-rose-400 text-white text-sm px-4 py-2.5 rounded-lg mt-2 block w-full text-right shadow-sm font-bold">- {{ $message }}</span> @enderror
                 </div>
+                @endif
             </div>
         </div>
 

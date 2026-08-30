@@ -6,6 +6,8 @@ use App\Models\Grade;
 use App\Services\Auth\AuthService;
 use Livewire\Component;
 
+use Livewire\Attributes\Computed;
+
 class Register extends Component
 {
     public string $first_name = '';
@@ -20,8 +22,43 @@ class Register extends Component
     public string $password_confirmation = '';
     public bool $terms = false;
 
+    public function updatedGradeId($value)
+    {
+        $this->stream = '';
+    }
+
+    #[Computed]
+    public function availableStreams()
+    {
+        if (!$this->grade_id) {
+            return [];
+        }
+        $grade = Grade::find($this->grade_id);
+        if (!$grade) {
+            return [];
+        }
+        $name = $grade->name;
+        if (str_contains($name, 'الأول الثانوي')) {
+            return ['عام' => 'عام'];
+        } elseif (str_contains($name, 'الثاني الثانوي') || str_contains($name, 'الثالث الثانوي')) {
+            return [
+                'علمي علوم' => 'علمي علوم',
+                'علمي رياضه' => 'علمي رياضه',
+                'ادبي' => 'أدبي',
+                'بكالوريا' => 'بكالوريا'
+            ];
+        }
+        return [];
+    }
+
     public function rules()
     {
+        $streamRules = ['nullable'];
+        $streams = $this->availableStreams;
+        if (!empty($streams)) {
+            $streamRules = ['required', 'string', \Illuminate\Validation\Rule::in(array_keys($streams))];
+        }
+
         return [
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
@@ -29,7 +66,7 @@ class Register extends Component
             'parent_phone' => 'required|string|max:20|different:phone',
             'governorate' => 'required|string|max:100',
             'grade_id' => 'required|exists:grades,id',
-            'stream' => 'required|string|in:علمي علوم,علمي رياضه,ادبي,بكالوريا',
+            'stream' => $streamRules,
             'email' => 'required|email|unique:users',
             'password' => 'required|min:8|confirmed',
         ];
