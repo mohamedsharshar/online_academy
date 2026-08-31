@@ -41,7 +41,7 @@
                 
                 <div>
                     <label for="phone" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">رقم الهاتف</label>
-                    <input wire:model.defer="phone" id="phone" type="text" class="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-slate-700 dark:text-slate-200 text-left dir-ltr" placeholder="+20 100 000 0000" />
+                    <input wire:model.defer="phone" id="phone" type="tel" class="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-slate-700 dark:text-slate-200 text-left dir-ltr" placeholder="01xxxxxxxxx" oninput="this.value = this.value.replace(/[^0-9]/g, '')" maxlength="11" pattern="^01[0125][0-9]{8}$" title="رقم هاتف مصري صحيح (11 رقم يبدأ بـ 01)" />
                     @error('phone') <span class="text-rose-500 text-sm mt-1 block">{{ $message }}</span> @enderror
                 </div>
 

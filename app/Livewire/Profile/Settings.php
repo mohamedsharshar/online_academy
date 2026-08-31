@@ -41,7 +41,7 @@ class Settings extends Component
     {
         $this->validate([
             'name' => 'required|string|max:255',
-            'phone' => 'nullable|string|max:20|unique:users,phone,' . Auth::id(),
+            'phone' => ['nullable', 'string', 'regex:/^01[0125][0-9]{8}$/', 'unique:users,phone,' . Auth::id()],
             'bio' => 'nullable|string',
             'timezone' => 'required|string',
             'language' => 'required|string',

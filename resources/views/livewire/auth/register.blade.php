@@ -60,7 +60,7 @@
                     <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-slate-400">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
                     </div>
-                    <input wire:model="phone" type="tel" placeholder="01xxxxxxxxx" dir="ltr" class="w-full bg-white dark:bg-darkSurface border border-slate-200 dark:border-slate-700 rounded-xl py-3 pr-12 pl-4 text-textColor dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all shadow-sm">
+                    <input wire:model="phone" type="tel" placeholder="01xxxxxxxxx" dir="ltr" oninput="this.value = this.value.replace(/[^0-9]/g, '')" maxlength="11" pattern="^01[0125][0-9]{8}$" title="رقم هاتف مصري صحيح (11 رقم يبدأ بـ 01)" class="w-full bg-white dark:bg-darkSurface border border-slate-200 dark:border-slate-700 rounded-xl py-3 pr-12 pl-4 text-textColor dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all shadow-sm">
                 </div>
                 @error('phone') <span class="bg-rose-400 text-white text-sm px-4 py-2.5 rounded-lg mt-2 block w-full text-right shadow-sm font-bold">- {{ $message }}</span> @enderror
             </div>
@@ -70,7 +70,7 @@
                     <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-slate-400">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
                     </div>
-                    <input wire:model="parent_phone" type="tel" placeholder="01xxxxxxxxx" dir="ltr" class="w-full bg-white dark:bg-darkSurface border border-slate-200 dark:border-slate-700 rounded-xl py-3 pr-12 pl-4 text-textColor dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all shadow-sm">
+                    <input wire:model="parent_phone" type="tel" placeholder="01xxxxxxxxx" dir="ltr" oninput="this.value = this.value.replace(/[^0-9+]/g, '')" maxlength="16" pattern="^\+?[0-9]{7,15}$" title="رقم هاتف صحيح" class="w-full bg-white dark:bg-darkSurface border border-slate-200 dark:border-slate-700 rounded-xl py-3 pr-12 pl-4 text-textColor dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all shadow-sm">
                 </div>
                 @error('parent_phone') <span class="bg-rose-400 text-white text-sm px-4 py-2.5 rounded-lg mt-2 block w-full text-right shadow-sm font-bold">- {{ $message }}</span> @enderror
             </div>
