@@ -21,6 +21,9 @@
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
+    @livewireStyles
+    @livewireScripts
+
     <!-- Livewire Sortable Plugin -->
     <script src="https://cdn.jsdelivr.net/gh/livewire/sortable@v1.x.x/dist/livewire-sortable.js"></script>
 

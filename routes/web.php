@@ -110,6 +110,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/quizzes', \App\Livewire\Teacher\Quiz\QuizBuilder::class)->name('quizzes');
         Route::get('/quizzes/create', \App\Livewire\Teacher\Quiz\QuizForm::class)->name('quizzes.create');
         Route::get('/quizzes/{quiz}/edit', \App\Livewire\Teacher\Quiz\QuizForm::class)->name('quizzes.edit');
+        Route::get('/quizzes/{quiz}/manage', \App\Livewire\Teacher\Quiz\QuizManager::class)->name('quizzes.manage');
 
         // Assignments & Grading
         Route::get('/assignments', \App\Livewire\Teacher\Assignment\GradingPanel::class)->name('assignments');

@@ -13,10 +13,43 @@ class QuizBuilder extends Component
 
     public $search = '';
     public $status = 'all';
+    
+    // Delete Modal State
+    public $showDeleteModal = false;
+    public $deletingQuizId = null;
 
     public function updatingSearch()
     {
         $this->resetPage();
+    }
+
+    public function confirmDelete($id)
+    {
+        $this->deletingQuizId = $id;
+        $this->showDeleteModal = true;
+    }
+
+    public function cancelDelete()
+    {
+        $this->showDeleteModal = false;
+        $this->deletingQuizId = null;
+    }
+
+    public function deleteQuiz()
+    {
+        if ($this->deletingQuizId) {
+            $quiz = Quiz::whereHas('course', function($q) {
+                $q->where('teacher_id', auth()->id());
+            })->findOrFail($this->deletingQuizId);
+            
+            // Delete associated attempts first? Or handled by foreign key cascade.
+            $quiz->delete();
+            
+            $this->showDeleteModal = false;
+            $this->deletingQuizId = null;
+            
+            session()->flash('message', 'تم حذف الاختبار بنجاح.');
+        }
     }
 
     public function render()

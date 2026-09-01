@@ -10,6 +10,16 @@
         </a>
     </div>
 
+    <!-- Flash Message -->
+    @if (session()->has('message'))
+        <div class="mb-6 p-4 rounded-2xl bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-800 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-800 text-green-500 dark:text-green-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <p class="text-green-800 dark:text-green-400 font-medium">{{ session('message') }}</p>
+        </div>
+    @endif
+
     <!-- Filters -->
     <div class="bg-white dark:bg-[#080C14] rounded-3xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
         <div class="flex flex-col sm:flex-row gap-4">
@@ -71,15 +81,18 @@
                                 @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                <button class="text-primary hover:text-primary/80 transition-colors ml-3" title="الأسئلة">
+                                <a href="{{ route('teacher.quizzes.manage', ['quiz' => $quiz->id, 'activeTab' => 'questions']) }}" class="text-primary hover:text-primary/80 transition-colors ml-3" title="الإدارة والأسئلة">
                                     <i class="fa-solid fa-list-check"></i>
-                                </button>
-                                <button class="text-blue-500 hover:text-blue-600 transition-colors ml-3" title="النتائج">
+                                </a>
+                                <a href="{{ route('teacher.quizzes.manage', ['quiz' => $quiz->id, 'activeTab' => 'statistics']) }}" class="text-blue-500 hover:text-blue-600 transition-colors ml-3" title="النتائج والإحصائيات">
                                     <i class="fa-solid fa-chart-simple"></i>
-                                </button>
-                                <a href="{{ route('teacher.quizzes.edit', $quiz->id) }}" class="text-gray-400 hover:text-gray-500 transition-colors" title="تعديل">
+                                </a>
+                                <a href="{{ route('teacher.quizzes.edit', $quiz->id) }}" class="text-gray-400 hover:text-gray-500 transition-colors ml-3" title="تعديل">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </a>
+                                <button wire:click="confirmDelete({{ $quiz->id }})" class="text-red-400 hover:text-red-500 transition-colors" title="حذف">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
                             </td>
                         </tr>
                     @empty
@@ -104,4 +117,36 @@
             </div>
         @endif
     </div>
+
+    <!-- Delete Modal -->
+    @if($showDeleteModal)
+    <div class="fixed inset-0 z-[60] overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:p-0">
+            <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+                <div class="absolute inset-0 bg-gray-900/75 backdrop-blur-sm"></div>
+            </div>
+
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <div class="inline-block align-bottom bg-white dark:bg-[#080C14] rounded-3xl text-right overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full border border-gray-100 dark:border-gray-800">
+                <div class="p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-500 flex items-center justify-center mx-auto mb-4 text-2xl">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">تأكيد الحذف</h3>
+                    <p class="text-gray-500 dark:text-gray-400 mb-6">هل أنت متأكد من رغبتك في حذف هذا الاختبار؟ سيؤدي ذلك إلى حذف جميع الأسئلة المرتبطة به. هذا الإجراء لا يمكن التراجع عنه.</p>
+                    
+                    <div class="flex justify-center gap-3">
+                        <button wire:click="cancelDelete" class="px-5 py-2.5 rounded-xl font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                            إلغاء
+                        </button>
+                        <button wire:click="deleteQuiz" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2.5 rounded-xl font-medium transition-colors">
+                            نعم، احذف الاختبار
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
 </div>
