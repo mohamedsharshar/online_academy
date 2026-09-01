@@ -4,6 +4,8 @@ namespace App\Livewire\Auth;
 
 use Livewire\Component;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Validation\ValidationException;
 
 class ForgotPassword extends Component
 {
@@ -18,13 +20,33 @@ class ForgotPassword extends Component
     {
         $this->validate();
 
-        $status = Password::broker()->sendResetLink(['email' => $this->email]);
+        $this->ensureIsNotRateLimited();
 
-        if ($status === Password::RESET_LINK_SENT) {
-            $this->status = __($status);
-        } else {
-            $this->addError('email', __($status));
+        // We ignore the status to prevent user enumeration
+        Password::broker()->sendResetLink(['email' => $this->email]);
+
+        // Always show success message
+        $this->status = 'تم إرسال رابط استعادة كلمة المرور إذا كان البريد الإلكتروني مسجلاً لدينا.';
+        
+        RateLimiter::hit($this->throttleKey());
+    }
+
+    protected function ensureIsNotRateLimited(): void
+    {
+        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 3)) {
+            return;
         }
+
+        $seconds = RateLimiter::availableIn($this->throttleKey());
+
+        throw ValidationException::withMessages([
+            'email' => 'محاولات استعادة كثيرة جداً. يرجى المحاولة بعد ' . ceil($seconds / 60) . ' دقيقة.',
+        ]);
+    }
+
+    protected function throttleKey(): string
+    {
+        return 'forgot-password|'.request()->ip();
     }
 
     public function render()

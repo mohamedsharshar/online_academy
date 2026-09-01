@@ -42,6 +42,7 @@ class AuthService
     public function login(array $credentials, bool $remember = false): bool
     {
         if (Auth::attempt($credentials, $remember)) {
+            request()->session()->regenerate();
             $this->updateLoginTracking(Auth::user());
             return true;
         }

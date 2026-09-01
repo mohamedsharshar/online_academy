@@ -5,6 +5,8 @@ namespace App\Livewire\Auth;
 use Livewire\Component;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Str;
 
 class ResetPassword extends Component
@@ -30,6 +32,8 @@ class ResetPassword extends Component
     {
         $this->validate();
 
+        $this->ensureIsNotRateLimited();
+
         $status = Password::broker()->reset(
             [
                 'email' => $this->email,
@@ -47,10 +51,31 @@ class ResetPassword extends Component
         );
 
         if ($status === Password::PASSWORD_RESET) {
+            RateLimiter::clear($this->throttleKey());
             return redirect()->route('login')->with('status', __($status));
         }
 
+        RateLimiter::hit($this->throttleKey());
+
         $this->addError('email', __($status));
+    }
+
+    protected function ensureIsNotRateLimited(): void
+    {
+        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+            return;
+        }
+
+        $seconds = RateLimiter::availableIn($this->throttleKey());
+
+        throw ValidationException::withMessages([
+            'email' => 'محاولات استعادة كثيرة جداً. يرجى المحاولة بعد ' . ceil($seconds / 60) . ' دقيقة.',
+        ]);
+    }
+
+    protected function throttleKey(): string
+    {
+        return Str::transliterate(Str::lower($this->email).'|'.request()->ip());
     }
 
     public function render()

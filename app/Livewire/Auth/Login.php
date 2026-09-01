@@ -4,6 +4,8 @@ namespace App\Livewire\Auth;
 
 use App\Services\Auth\AuthService;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Livewire\Component;
 
 class Login extends Component
@@ -30,13 +32,36 @@ class Login extends Component
     {
         $this->validate();
 
+        $this->ensureIsNotRateLimited();
+
         if ($authService->login(['email' => $this->email, 'password' => $this->password], $this->remember)) {
+            RateLimiter::clear($this->throttleKey());
             return redirect()->intended(route('home'));
         }
 
+        RateLimiter::hit($this->throttleKey());
+
         throw ValidationException::withMessages([
-            'email' => 'البريد الإلكتروني أو كلمة السر غلط',
+            'email' => 'بيانات تسجيل الدخول غير صحيحة.',
         ]);
+    }
+
+    protected function ensureIsNotRateLimited(): void
+    {
+        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+            return;
+        }
+
+        $seconds = RateLimiter::availableIn($this->throttleKey());
+
+        throw ValidationException::withMessages([
+            'email' => 'محاولات تسجيل دخول كثيرة جداً. يرجى المحاولة بعد ' . ceil($seconds / 60) . ' دقيقة.',
+        ]);
+    }
+
+    protected function throttleKey(): string
+    {
+        return Str::transliterate(Str::lower($this->email).'|'.request()->ip());
     }
 
     public function render()

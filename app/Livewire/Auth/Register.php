@@ -6,6 +6,7 @@ use App\Models\Grade;
 use App\Services\Auth\AuthService;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
@@ -229,6 +230,8 @@ class Register extends Component
             throw $e;
         }
 
+        $this->ensureIsNotRateLimited();
+
         $user = $authService->register([
             'name'         => $this->first_name . ' ' . $this->last_name,
             'email'        => $this->email,
@@ -242,9 +245,30 @@ class Register extends Component
 
         auth()->login($user);
 
+        RateLimiter::clear($this->throttleKey());
+
         $this->dispatch('form-saved'); // Clear localStorage draft after successful registration
 
         return redirect()->route('home');
+    }
+
+    protected function ensureIsNotRateLimited(): void
+    {
+        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 3)) {
+            RateLimiter::hit($this->throttleKey());
+            return;
+        }
+
+        $seconds = RateLimiter::availableIn($this->throttleKey());
+
+        throw ValidationException::withMessages([
+            'email' => 'محاولات تسجيل كثيرة جداً. يرجى المحاولة بعد ' . ceil($seconds / 60) . ' دقيقة.',
+        ]);
+    }
+
+    protected function throttleKey(): string
+    {
+        return 'register|'.request()->ip();
     }
 
     // ── Render ───────────────────────────────────────────────────────────
