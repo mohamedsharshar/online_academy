@@ -1,4 +1,15 @@
-<div>
+<div x-data="{ 
+    deleteModal: false, 
+    sessionToDelete: null,
+    openDeleteModal(id) {
+        this.sessionToDelete = id;
+        this.deleteModal = true;
+    },
+    closeDeleteModal() {
+        this.deleteModal = false;
+        this.sessionToDelete = null;
+    }
+}">
     <div class="p-6">
         <!-- Header -->
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
@@ -86,7 +97,7 @@
                             <a href="{{ route('teacher.live-sessions.edit', $session->id) }}" class="bg-gray-50 text-gray-700 hover:bg-gray-100 dark:bg-[#0A101A] dark:text-gray-300 dark:hover:bg-gray-800 px-4 py-2.5 rounded-2xl text-center transition-colors">
                                 <i class="fa-solid fa-pen"></i>
                             </a>
-                            <button wire:click="delete({{ $session->id }})" wire:confirm="هل أنت متأكد من حذف هذا البث؟" class="bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-900/10 dark:hover:bg-red-900/20 px-4 py-2.5 rounded-2xl text-center transition-colors">
+                            <button @click="openDeleteModal({{ $session->id }})" type="button" class="bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-900/10 dark:hover:bg-red-900/20 px-4 py-2.5 rounded-2xl text-center transition-colors">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
                         </div>
@@ -111,5 +122,32 @@
                 </a>
             </div>
         @endif
+    <!-- Delete Confirmation Modal -->
+    <div x-cloak x-show="deleteModal" class="relative z-50" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div x-show="deleteModal" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-gray-500/75 dark:bg-gray-900/80 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+            <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                <div x-show="deleteModal" @click.away="closeDeleteModal()" @keydown.escape.window="closeDeleteModal()" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" class="relative transform overflow-hidden rounded-3xl bg-white dark:bg-[#080C14] text-right shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-gray-100 dark:border-gray-800">
+                    <div class="bg-white dark:bg-[#080C14] px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                        <div class="sm:flex sm:items-start gap-4">
+                            <div class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/20 sm:mx-0 sm:h-10 sm:w-10">
+                                <i class="fa-solid fa-triangle-exclamation text-red-600 dark:text-red-500"></i>
+                            </div>
+                            <div class="mt-3 text-center sm:mt-0 sm:text-right">
+                                <h3 class="text-base font-semibold leading-6 text-gray-900 dark:text-white" id="modal-title">تأكيد حذف البث المباشر</h3>
+                                <div class="mt-2">
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">هل أنت متأكد من رغبتك في حذف هذا البث المباشر؟ لا يمكن التراجع عن هذا الإجراء، وسيتم إزالة البث وتفاصيله بشكل دائم من المنصة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-[#0A101A] px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-gray-100 dark:border-gray-800">
+                        <button type="button" @click="$wire.delete(sessionToDelete); closeDeleteModal()" class="inline-flex w-full justify-center rounded-xl bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 sm:ml-3 sm:w-auto transition-colors">نعم، احذف البث</button>
+                        <button type="button" @click="closeDeleteModal()" class="mt-3 inline-flex w-full justify-center rounded-xl bg-white dark:bg-[#131E32] px-3 py-2 text-sm font-semibold text-gray-900 dark:text-gray-300 shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-700 hover:bg-gray-50 dark:hover:bg-slate-800 sm:mt-0 sm:w-auto transition-colors">إلغاء</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
