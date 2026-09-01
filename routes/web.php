@@ -13,6 +13,7 @@ use App\Http\Controllers\DashboardRedirectController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Controllers\Teacher\DashboardController as TeacherDashboardController;
 use App\Http\Controllers\DevController;
+use App\Http\Controllers\Student\VideoProgressController;
 
 // Marketing Routes
 Route::get('/', [MarketingController::class, 'home'])->name('home');
@@ -72,6 +73,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/live-sessions', \App\Livewire\Student\LiveSessionsList::class)->name('live-sessions');
         Route::get('/live-sessions/{session:uuid}', \App\Livewire\Student\LiveRoom::class)->name('live-sessions.room');
         Route::get('/course/{course:slug}/learn/{lesson:slug?}', \App\Livewire\Student\LearnCourse::class)->name('course.learn');
+
+        // Video Progress Tracking
+        Route::post('/video-progress', [VideoProgressController::class, 'store'])->name('video-progress.store');
+        Route::get('/video-progress/{lesson}', [VideoProgressController::class, 'show'])->name('video-progress.show');
     });
 
     // Teacher Routes

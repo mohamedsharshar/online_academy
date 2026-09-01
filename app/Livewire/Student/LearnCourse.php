@@ -22,6 +22,10 @@ class LearnCourse extends Component
     public bool $mobileSidebar = false;
     public array $openSections = [];
 
+    // Video Progress Resume
+    public int $lastPosition = 0;
+    public bool $lessonCompleted = false;
+
     // Chat Integration
     public bool $showChatModal = false;
     public ?\App\Models\Conversation $conversation = null;
@@ -57,6 +61,9 @@ class LearnCourse extends Component
             $this->enrollment->update(['current_lesson_id' => $this->activeLesson->id]);
         }
 
+        // Load saved video progress for resume
+        $this->loadSavedProgress();
+
         // Initialize sections open state to true
         foreach ($sections as $section) {
             $this->openSections[$section->id] = true;
@@ -70,6 +77,37 @@ class LearnCourse extends Component
             $this->activeLesson = $lesson;
             $this->enrollment->update(['current_lesson_id' => $lesson->id]);
             $this->reset(['noteContent', 'questionContent']);
+
+            // Load progress for the new lesson and notify JS
+            $this->loadSavedProgress();
+            $this->dispatch('lesson-changed', [
+                'lessonId' => $lesson->id,
+                'lastPosition' => $this->lastPosition,
+                'completed' => $this->lessonCompleted,
+            ]);
+        }
+    }
+
+    /**
+     * Load the saved video progress (last_position) for the active lesson.
+     */
+    private function loadSavedProgress(): void
+    {
+        $this->lastPosition = 0;
+        $this->lessonCompleted = false;
+
+        if (!$this->activeLesson) {
+            return;
+        }
+
+        $student = auth()->user()->student;
+        $progress = LessonProgress::where('student_id', $student->id)
+            ->where('lesson_id', $this->activeLesson->id)
+            ->first();
+
+        if ($progress) {
+            $this->lastPosition = (int) ($progress->last_position ?? 0);
+            $this->lessonCompleted = (bool) $progress->completed;
         }
     }
 

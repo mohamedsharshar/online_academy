@@ -53,7 +53,12 @@
             
             @if($activeLesson)
                 <div class="w-full bg-slate-100 dark:bg-black flex items-center justify-center relative shadow-sm dark:shadow-2xl">
-                    <div class="w-full max-w-5xl mx-auto aspect-video relative bg-black shadow-2xl">
+                    <div class="w-full max-w-5xl mx-auto aspect-video relative bg-black shadow-2xl"
+                         id="video-container"
+                         data-lesson-id="{{ $activeLesson->id }}"
+                         data-last-position="{{ $lastPosition }}"
+                         data-lesson-completed="{{ $lessonCompleted ? '1' : '0' }}"
+                         wire:ignore>
                         @if($activeLesson->lesson_type === 'video' && $activeLesson->video)
                             @php
                                 $youtubeId = '';
@@ -67,9 +72,9 @@
                             @endphp
                             
                             @if($youtubeId)
-                                <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/{{ $youtubeId }}?rel=0&modestbranding=1&autohide=1&showinfo=0&controls=1" frameborder="0" allowfullscreen></iframe>
+                                <div id="youtube-player" class="absolute top-0 left-0 w-full h-full" data-video-id="{{ $youtubeId }}"></div>
                             @elseif($isLocalMp4)
-                                <video class="absolute top-0 left-0 w-full h-full outline-none" controls controlsList="nodownload">
+                                <video id="html5-player" class="absolute top-0 left-0 w-full h-full outline-none" controls controlsList="nodownload">
                                     <source src="{{ asset('storage/' . $videoUrl) }}" type="video/mp4">
                                     متصفحك لا يدعم تشغيل الفيديو.
                                 </video>
@@ -448,6 +453,389 @@
 
     @script
     <script>
+        /**
+         * VideoProgressTracker — Tracks and persists video playback position.
+         *
+         * Supports both HTML5 <video> and YouTube IFrame API players.
+         * Saves progress via throttled POST requests and sendBeacon on unload.
+         */
+        class VideoProgressTracker {
+            constructor() {
+                this.lessonId = null;
+                this.lastPosition = 0;
+                this.videoDuration = 0;
+                this.isCompleted = false;
+                this.playerType = null; // 'html5' | 'youtube'
+                this.ytPlayer = null;
+                this.html5Player = null;
+                this.saveInterval = null;
+                this.ytPollInterval = null;
+                this.lastSavedPosition = -1;
+                this.isSaving = false;
+                this.saveUrl = '{{ route("student.video-progress.store") }}';
+                this.csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+                this.SAVE_INTERVAL_MS = 10000; // Save every 10 seconds
+                this.MIN_POSITION_CHANGE = 2;   // Minimum seconds change to trigger save
+                this.NEAR_END_THRESHOLD = 5;     // Seconds from end to consider "near end"
+            }
+
+            /**
+             * Initialize the tracker by reading data attributes and setting up the player.
+             */
+            init() {
+                const container = document.getElementById('video-container');
+                if (!container) return;
+
+                this.lessonId = parseInt(container.dataset.lessonId, 10);
+                this.lastPosition = parseInt(container.dataset.lastPosition, 10) || 0;
+                this.isCompleted = container.dataset.lessonCompleted === '1';
+
+                // Detect player type
+                const ytDiv = document.getElementById('youtube-player');
+                const html5El = document.getElementById('html5-player');
+
+                if (ytDiv && ytDiv.dataset.videoId) {
+                    this.playerType = 'youtube';
+                    this.initYouTubePlayer(ytDiv.dataset.videoId);
+                } else if (html5El) {
+                    this.playerType = 'html5';
+                    this.html5Player = html5El;
+                    this.initHTML5Player();
+                }
+
+                // Bind page lifecycle events for saving on leave
+                this.bindLifecycleEvents();
+            }
+
+            /**
+             * Set up HTML5 <video> event listeners and restore position.
+             */
+            initHTML5Player() {
+                const video = this.html5Player;
+                if (!video) return;
+
+                video.addEventListener('loadedmetadata', () => {
+                    this.videoDuration = video.duration;
+                    this.restorePosition(video);
+                });
+
+                // If metadata already loaded (cached video)
+                if (video.readyState >= 1) {
+                    this.videoDuration = video.duration;
+                    this.restorePosition(video);
+                }
+
+                video.addEventListener('play', () => this.startPeriodicSave());
+                video.addEventListener('pause', () => {
+                    this.saveCurrentPosition();
+                    this.stopPeriodicSave();
+                });
+                video.addEventListener('ended', () => {
+                    this.saveCurrentPosition();
+                    this.stopPeriodicSave();
+                });
+                video.addEventListener('seeked', () => this.saveCurrentPosition());
+            }
+
+            /**
+             * Restore saved position on an HTML5 video element.
+             * Avoids setting position if lesson is completed and near the end.
+             */
+            restorePosition(videoEl) {
+                if (!this.lastPosition || this.lastPosition <= 0) return;
+                if (!this.videoDuration || this.videoDuration <= 0) return;
+
+                let position = this.lastPosition;
+
+                // Clamp to valid range
+                position = Math.max(0, Math.min(position, this.videoDuration));
+
+                // If near end and completed, start from beginning
+                if (this.isCompleted && (this.videoDuration - position) < this.NEAR_END_THRESHOLD) {
+                    return; // Start from 0
+                }
+
+                // If near end but not completed, back up slightly
+                if ((this.videoDuration - position) < this.NEAR_END_THRESHOLD) {
+                    position = Math.max(0, this.videoDuration - this.NEAR_END_THRESHOLD);
+                }
+
+                videoEl.currentTime = position;
+            }
+
+            /**
+             * Load YouTube IFrame API and initialize the player.
+             */
+            initYouTubePlayer(videoId) {
+                // Load the API script if not already loaded
+                if (!window.YT || !window.YT.Player) {
+                    const tag = document.createElement('script');
+                    tag.src = 'https://www.youtube.com/iframe_api';
+                    const firstScript = document.getElementsByTagName('script')[0];
+                    firstScript.parentNode.insertBefore(tag, firstScript);
+
+                    window.onYouTubeIframeAPIReady = () => this.createYTPlayer(videoId);
+                } else {
+                    this.createYTPlayer(videoId);
+                }
+            }
+
+            /**
+             * Create the YT.Player instance with event hooks.
+             */
+            createYTPlayer(videoId) {
+                const self = this;
+                this.ytPlayer = new YT.Player('youtube-player', {
+                    videoId: videoId,
+                    playerVars: {
+                        rel: 0,
+                        modestbranding: 1,
+                        showinfo: 0,
+                        controls: 1,
+                        enablejsapi: 1,
+                        origin: window.location.origin,
+                    },
+                    events: {
+                        onReady: (event) => self.onYTPlayerReady(event),
+                        onStateChange: (event) => self.onYTStateChange(event),
+                    },
+                });
+            }
+
+            /**
+             * When YouTube player is ready, get duration and restore position.
+             */
+            onYTPlayerReady(event) {
+                this.videoDuration = event.target.getDuration();
+
+                if (this.lastPosition > 0 && this.videoDuration > 0) {
+                    let position = Math.max(0, Math.min(this.lastPosition, this.videoDuration));
+
+                    if (this.isCompleted && (this.videoDuration - position) < this.NEAR_END_THRESHOLD) {
+                        return;
+                    }
+
+                    if ((this.videoDuration - position) < this.NEAR_END_THRESHOLD) {
+                        position = Math.max(0, this.videoDuration - this.NEAR_END_THRESHOLD);
+                    }
+
+                    event.target.seekTo(position, true);
+                }
+            }
+
+            /**
+             * Handle YouTube player state changes (playing, paused, ended).
+             */
+            onYTStateChange(event) {
+                const state = event.data;
+
+                if (state === YT.PlayerState.PLAYING) {
+                    this.startPeriodicSave();
+                    this.startYTPoll();
+                } else if (state === YT.PlayerState.PAUSED) {
+                    this.saveCurrentPosition();
+                    this.stopPeriodicSave();
+                    this.stopYTPoll();
+                } else if (state === YT.PlayerState.ENDED) {
+                    this.saveCurrentPosition();
+                    this.stopPeriodicSave();
+                    this.stopYTPoll();
+                }
+            }
+
+            /**
+             * Start polling YouTube player for current time (YT has no timeupdate event).
+             */
+            startYTPoll() {
+                this.stopYTPoll();
+                this.ytPollInterval = setInterval(() => {
+                    if (this.ytPlayer && typeof this.ytPlayer.getCurrentTime === 'function') {
+                        this.lastPosition = this.ytPlayer.getCurrentTime();
+                    }
+                }, 1000);
+            }
+
+            stopYTPoll() {
+                if (this.ytPollInterval) {
+                    clearInterval(this.ytPollInterval);
+                    this.ytPollInterval = null;
+                }
+            }
+
+            /**
+             * Get the current playback position from whichever player is active.
+             */
+            getCurrentPosition() {
+                if (this.playerType === 'html5' && this.html5Player) {
+                    return this.html5Player.currentTime || 0;
+                } else if (this.playerType === 'youtube' && this.ytPlayer && typeof this.ytPlayer.getCurrentTime === 'function') {
+                    return this.ytPlayer.getCurrentTime() || 0;
+                }
+                return 0;
+            }
+
+            /**
+             * Get the video duration from whichever player is active.
+             */
+            getDuration() {
+                if (this.playerType === 'html5' && this.html5Player) {
+                    return this.html5Player.duration || this.videoDuration;
+                } else if (this.playerType === 'youtube' && this.ytPlayer && typeof this.ytPlayer.getDuration === 'function') {
+                    return this.ytPlayer.getDuration() || this.videoDuration;
+                }
+                return this.videoDuration;
+            }
+
+            /**
+             * Start the periodic save interval (every 10 seconds while playing).
+             */
+            startPeriodicSave() {
+                this.stopPeriodicSave();
+                this.saveInterval = setInterval(() => this.saveCurrentPosition(), this.SAVE_INTERVAL_MS);
+            }
+
+            stopPeriodicSave() {
+                if (this.saveInterval) {
+                    clearInterval(this.saveInterval);
+                    this.saveInterval = null;
+                }
+            }
+
+            /**
+             * Save the current position to the server.
+             * Skips if the position hasn't changed significantly or a save is in flight.
+             */
+            saveCurrentPosition() {
+                const position = this.getCurrentPosition();
+                const duration = this.getDuration();
+
+                if (!this.isValidPosition(position, duration)) return;
+                if (this.isSaving) return;
+
+                // Skip if position hasn't changed enough
+                if (Math.abs(position - this.lastSavedPosition) < this.MIN_POSITION_CHANGE) return;
+
+                this.isSaving = true;
+                this.lastSavedPosition = position;
+
+                const payload = {
+                    lesson_id: this.lessonId,
+                    current_position: Math.round(position),
+                    video_duration: Math.round(duration),
+                };
+
+                fetch(this.saveUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': this.csrfToken,
+                        'Accept': 'application/json',
+                    },
+                    body: JSON.stringify(payload),
+                })
+                .catch(() => {}) // Silently fail — will retry on next interval
+                .finally(() => {
+                    this.isSaving = false;
+                });
+            }
+
+            /**
+             * Save progress using sendBeacon (reliable for tab close / navigation).
+             */
+            saveViaBeacon() {
+                const position = this.getCurrentPosition();
+                const duration = this.getDuration();
+
+                if (!this.isValidPosition(position, duration)) return;
+                if (Math.abs(position - this.lastSavedPosition) < this.MIN_POSITION_CHANGE) return;
+
+                const payload = new FormData();
+                payload.append('lesson_id', this.lessonId);
+                payload.append('current_position', Math.round(position));
+                payload.append('video_duration', Math.round(duration));
+                payload.append('_token', this.csrfToken);
+
+                navigator.sendBeacon(this.saveUrl, payload);
+            }
+
+            /**
+             * Validate that a position value is safe to save.
+             */
+            isValidPosition(position, duration) {
+                if (!this.lessonId || this.lessonId <= 0) return false;
+                if (typeof position !== 'number' || !isFinite(position)) return false;
+                if (typeof duration !== 'number' || !isFinite(duration) || duration <= 0) return false;
+                if (position < 0 || position > duration) return false;
+                return true;
+            }
+
+            /**
+             * Bind browser lifecycle events to save on leave / close / navigate.
+             */
+            bindLifecycleEvents() {
+                // beforeunload — fires when tab/window closes or navigates away
+                this._onBeforeUnload = () => this.saveViaBeacon();
+                window.addEventListener('beforeunload', this._onBeforeUnload);
+
+                // pagehide — more reliable on mobile and modern browsers
+                this._onPageHide = (e) => {
+                    if (e.persisted) return; // bfcache, don't double-save
+                    this.saveViaBeacon();
+                };
+                window.addEventListener('pagehide', this._onPageHide);
+
+                // visibilitychange — fires when user switches tabs
+                this._onVisibilityChange = () => {
+                    if (document.visibilityState === 'hidden') {
+                        this.saveViaBeacon();
+                    }
+                };
+                document.addEventListener('visibilitychange', this._onVisibilityChange);
+            }
+
+            /**
+             * Clean up all intervals and event listeners.
+             */
+            destroy() {
+                this.saveViaBeacon();
+                this.stopPeriodicSave();
+                this.stopYTPoll();
+
+                window.removeEventListener('beforeunload', this._onBeforeUnload);
+                window.removeEventListener('pagehide', this._onPageHide);
+                document.removeEventListener('visibilitychange', this._onVisibilityChange);
+
+                if (this.ytPlayer && typeof this.ytPlayer.destroy === 'function') {
+                    try { this.ytPlayer.destroy(); } catch (e) {}
+                }
+                this.ytPlayer = null;
+                this.html5Player = null;
+            }
+        }
+
+        // Initialize the tracker
+        let tracker = new VideoProgressTracker();
+        tracker.init();
+
+        // Re-initialize when Livewire switches lessons
+        $wire.on('lesson-changed', (params) => {
+            // Destroy old tracker cleanly
+            if (tracker) {
+                tracker.destroy();
+            }
+
+            // Small delay to let Livewire re-render the DOM
+            setTimeout(() => {
+                tracker = new VideoProgressTracker();
+                tracker.init();
+            }, 300);
+        });
+
+        // Clean up on Livewire navigate-away
+        document.addEventListener('livewire:navigating', () => {
+            if (tracker) tracker.destroy();
+        });
+
         // Livewire toast listener
         $wire.on('notify', (params) => {
             const container = document.getElementById('toastContainer');
