@@ -21,7 +21,7 @@ class SessionForm extends Component
     public $course_id;
     public $subject_id;
     public $starts_at;
-    public $meeting_provider = 'zoom';
+    public $meeting_provider = 'daily';
     public $meeting_url;
     public $recorded_url;
     public $status = 'upcoming'; // upcoming, live, recorded, cancelled
@@ -65,13 +65,24 @@ class SessionForm extends Component
             'course_id' => 'nullable|exists:courses,id',
             'subject_id' => 'nullable|exists:subjects,id',
             'starts_at' => 'required|date',
-            'meeting_provider' => 'required|string|in:zoom,google_meet,teams,other',
+            'meeting_provider' => 'required|string|in:daily,zoom,google_meet,teams,other',
             'meeting_url' => 'nullable|url',
-            'recorded_url' => 'nullable|url',
             'thumbnail' => 'nullable|image|max:2048',
         ]);
 
         $teacher = \App\Models\Teacher::where('user_id', auth()->id())->first();
+        
+        $providerRoomId = null;
+        $meetingUrl = $this->meeting_url;
+        
+        if ($this->meeting_provider === 'daily' && !$this->isEdit) {
+            $dailyService = new \App\Services\DailyStreamingService();
+            $room = $dailyService->createRoom('session_' . uniqid());
+            if ($room && isset($room['url'])) {
+                $meetingUrl = $room['url'];
+                $providerRoomId = $room['name'];
+            }
+        }
 
         $data = [
             'teacher_id' => $teacher ? $teacher->id : auth()->id(),
@@ -81,10 +92,15 @@ class SessionForm extends Component
             'subject_id' => $this->subject_id ?: null,
             'starts_at' => $this->starts_at,
             'meeting_provider' => $this->meeting_provider,
-            'meeting_url' => $this->meeting_url,
-            'recorded_url' => $this->recorded_url,
             'status' => $this->status,
         ];
+        
+        if ($meetingUrl) {
+            $data['meeting_url'] = $meetingUrl;
+        }
+        if ($providerRoomId) {
+            $data['provider_room_id'] = $providerRoomId;
+        }
 
         if ($this->thumbnail) {
             $data['thumbnail'] = $this->thumbnail->store('live-sessions/thumbnails', 'public');

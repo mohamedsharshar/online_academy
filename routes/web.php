@@ -73,6 +73,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/exams/{quiz}/take', \App\Livewire\Student\TakeExam::class)->name('exams.take');
         Route::get('/live-sessions', \App\Livewire\Student\LiveSessionsList::class)->name('live-sessions');
         Route::get('/live-sessions/{session:uuid}', \App\Livewire\Student\LiveRoom::class)->name('live-sessions.room');
+        Route::get('/live-sessions/{session:uuid}/recording', \App\Livewire\Student\LiveRecording::class)->name('live-sessions.recording');
         Route::get('/course/{course:slug}/learn/{lesson:slug?}', \App\Livewire\Student\LearnCourse::class)->name('course.learn');
 
         // Video Progress Tracking
@@ -96,6 +97,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/live-sessions', \App\Livewire\Teacher\LiveSessions\SessionManager::class)->name('live-sessions');
         Route::get('/live-sessions/create', \App\Livewire\Teacher\LiveSessions\SessionForm::class)->name('live-sessions.create');
         Route::get('/live-sessions/{session}/edit', \App\Livewire\Teacher\LiveSessions\SessionForm::class)->name('live-sessions.edit');
+        Route::get('/live-sessions/{id}/control', \App\Livewire\Teacher\LiveSessions\LiveControl::class)->name('live-sessions.control');
 
         // Lessons & Sections (per course)
         Route::get('/courses/{courseId}/curriculum', \App\Livewire\Teacher\Lessons\LessonManager::class)->name('courses.curriculum');
@@ -140,6 +142,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/reports/teachers', \App\Livewire\Admin\Reports\TeacherReports::class)->name('reports.teachers');
         Route::get('/reports/courses', \App\Livewire\Admin\Reports\CourseReports::class)->name('reports.courses');
         Route::get('/reports/payments', \App\Livewire\Admin\Reports\PaymentReports::class)->name('reports.payments');
+        
+        // Live Sessions Management
+        Route::get('/live-sessions', \App\Livewire\Admin\LiveSessions\SessionManager::class)->name('live-sessions');
+        
         Route::get('/system/health', \App\Livewire\Admin\SystemHealthDashboard::class)->name('system.health');
     });
 });

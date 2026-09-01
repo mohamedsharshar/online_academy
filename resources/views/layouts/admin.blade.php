@@ -58,6 +58,15 @@
                     <i data-lucide="grid" class="w-5 h-5"></i>
                     التصنيفات
                 </a>
+
+                <div class="pt-4 pb-2">
+                    <span class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">البث المباشر</span>
+                </div>
+
+                <a href="{{ route('admin.live-sessions') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium {{ request()->routeIs('admin.live-sessions') ? 'bg-sahaba-dark text-white' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50' }}">
+                    <i data-lucide="video" class="w-5 h-5"></i>
+                    إدارة البثوث
+                </a>
             </nav>
 
         </aside>

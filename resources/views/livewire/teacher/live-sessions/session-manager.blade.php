@@ -75,8 +75,8 @@
                         
                         <div class="mt-6 flex gap-2">
                             @if($session->status === 'live' || $session->status === 'upcoming')
-                                <a href="{{ $session->meeting_url ?? '#' }}" target="_blank" class="flex-1 bg-primary text-white hover:bg-primary/90 px-4 py-2.5 rounded-2xl text-center text-sm font-medium transition-colors">
-                                    <i class="fa-solid fa-play ml-1"></i> الدخول للبث
+                                <a href="{{ route('teacher.live-sessions.control', $session->id) }}" class="flex-1 bg-primary text-white hover:bg-primary/90 px-4 py-2.5 rounded-2xl text-center text-sm font-medium transition-colors">
+                                    <i class="fa-solid fa-play ml-1"></i> إدارة البث
                                 </a>
                             @else
                                 <a href="{{ $session->recorded_url ?? '#' }}" target="_blank" class="flex-1 bg-gray-50 dark:bg-[#0A101A] hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-2.5 rounded-2xl text-center text-sm font-medium transition-colors">

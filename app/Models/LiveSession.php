@@ -30,6 +30,8 @@ class LiveSession extends Model
         'meeting_url',
         'recorded_url',
         'viewers_count',
+        'provider_room_id',
+        'recording_status',
     ];
 
     protected $casts = [
@@ -52,6 +54,11 @@ class LiveSession extends Model
     public function subject()
     {
         return $this->belongsTo(Subject::class);
+    }
+
+    public function recordings()
+    {
+        return $this->hasMany(LiveSessionRecording::class);
     }
 
     public function getDynamicStatusAttribute()
