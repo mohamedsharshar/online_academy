@@ -34,8 +34,8 @@ class QuizForm extends Component
 
         if ($quizId) {
             $this->isEdit = true;
-            $teacher = \App\Models\Teacher::where('user_id', auth()->id())->first();
-            $teacherId = $teacher ? $teacher->id : auth()->id();
+            // courses.teacher_id references users.id, not teachers.id.
+            $teacherId = auth()->id();
             
             // Validate the quiz belongs to a course owned by the teacher
             $this->quiz = Quiz::where('id', $quizId)
@@ -75,8 +75,8 @@ class QuizForm extends Component
         ]);
 
         // Validate teacher owns this course
-        $teacher = \App\Models\Teacher::where('user_id', auth()->id())->first();
-        $teacherId = $teacher ? $teacher->id : auth()->id();
+        // courses.teacher_id references users.id, not teachers.id.
+        $teacherId = auth()->id();
         $course = Course::where('id', $this->course_id)->where('teacher_id', $teacherId)->firstOrFail();
 
         $data = [
@@ -110,11 +110,10 @@ class QuizForm extends Component
 
     public function render()
     {
-        $teacher = \App\Models\Teacher::where('user_id', auth()->id())->first();
-        $teacherId = $teacher ? $teacher->id : auth()->id();
-        
         return view('livewire.teacher.quiz.quiz-form', [
-            'courses' => Course::where('teacher_id', $teacherId)->get()
+            'courses' => Course::where('teacher_id', auth()->id())
+                ->orderBy('title')
+                ->get(),
         ])->layout('layouts.teacher');
     }
 }

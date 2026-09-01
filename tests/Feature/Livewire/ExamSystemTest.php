@@ -4,6 +4,7 @@ namespace Tests\Feature\Livewire;
 
 use App\Livewire\Student\ExamsAssignmentsList;
 use App\Livewire\Student\TakeExam;
+use App\Livewire\Teacher\Quiz\QuizForm;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Question;
@@ -104,6 +105,21 @@ class ExamSystemTest extends TestCase
 
         Livewire::test(TakeExam::class, ['quiz' => $this->quiz])
             ->assertSet('timeLeft', fn ($timeLeft) => is_int($timeLeft) && $timeLeft >= 0);
+    }
+
+    public function test_teacher_quiz_form_lists_courses_owned_by_the_authenticated_user(): void
+    {
+        $course = Course::factory()->create([
+            'teacher_id' => $this->user->id,
+            'title' => 'My linked course',
+        ]);
+        $otherCourse = Course::factory()->create(['title' => 'Another teacher course']);
+
+        $this->actingAs($this->user);
+
+        Livewire::test(QuizForm::class)
+            ->assertSee($course->title)
+            ->assertDontSee($otherCourse->title);
     }
 
     public function test_auto_submit_on_3_warnings()
