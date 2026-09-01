@@ -87,74 +87,77 @@
                 <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
                 <!-- Modal Panel -->
-                <div class="relative inline-block align-bottom bg-white dark:bg-[#080C14] rounded-3xl text-right overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl w-full border border-gray-100 dark:border-gray-800">
-                    <div class="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ $isEdit ? 'تعديل السؤال' : 'إضافة سؤال جديد' }}</h3>
-                        <button wire:click="$set('showModal', false)" class="text-gray-400 hover:text-gray-500 transition-colors">
-                            <i class="fa-solid fa-xmark text-xl"></i>
+                <div class="relative inline-block align-bottom bg-white dark:bg-slate-900 rounded-3xl text-right overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl w-full border border-slate-200 dark:border-slate-800">
+                    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50">
+                        <h3 class="text-xl font-black text-slate-800 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-file-circle-question text-primary"></i>
+                            {{ $isEdit ? 'تعديل السؤال' : 'إضافة سؤال جديد' }}
+                        </h3>
+                        <button wire:click="$set('showModal', false)" class="w-8 h-8 flex items-center justify-center rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200 dark:hover:text-slate-300 dark:hover:bg-slate-700 transition-all">
+                            <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
                 
                 <div class="p-6">
                     <div class="space-y-6">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">نوع السؤال</label>
-                                <select wire:model.live="type" class="form-select block w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-[#0A101A] dark:text-gray-300 focus:ring-primary focus:border-primary">
+                                <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">نوع السؤال</label>
+                                <select wire:model.live="type" class="block w-full rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary dark:text-slate-200 transition-all shadow-sm">
                                     <option value="multiple_choice">اختيارات متعددة</option>
                                     <option value="true_false">صح / خطأ</option>
                                     <option value="short_answer">إجابة قصيرة</option>
                                 </select>
-                                @error('type') <span class="text-red-500 text-xs mt-1">{{ $message }}</span> @enderror
+                                @error('type') <span class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</span> @enderror
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">النقاط</label>
-                                <input type="number" wire:model="points" min="1" class="form-input block w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-[#0A101A] dark:text-gray-300 focus:ring-primary focus:border-primary">
-                                @error('points') <span class="text-red-500 text-xs mt-1">{{ $message }}</span> @enderror
+                                <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">النقاط</label>
+                                <input type="number" wire:model="points" min="1" class="block w-full rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary dark:text-slate-200 transition-all shadow-sm">
+                                @error('points') <span class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</span> @enderror
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">نص السؤال <span class="text-red-500">*</span></label>
-                            <textarea wire:model="questionText" rows="3" class="form-textarea block w-full rounded-2xl border-gray-200 dark:border-gray-700 dark:bg-[#0A101A] dark:text-gray-300 focus:ring-primary focus:border-primary"></textarea>
-                            @error('questionText') <span class="text-red-500 text-xs mt-1">{{ $message }}</span> @enderror
+                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">نص السؤال <span class="text-red-500">*</span></label>
+                            <textarea wire:model="questionText" rows="3" class="block w-full rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary dark:text-slate-200 transition-all shadow-sm placeholder:text-slate-400" placeholder="اكتب نص السؤال هنا..."></textarea>
+                            @error('questionText') <span class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</span> @enderror
                         </div>
 
-                        <div class="bg-gray-50 dark:bg-gray-800/30 rounded-2xl p-5 border border-gray-100 dark:border-gray-800">
-                            <div class="flex justify-between items-center mb-4">
-                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">الإجابات / الخيارات</label>
+                        <div class="bg-slate-50/50 dark:bg-slate-800/30 rounded-2xl p-5 border border-slate-200 dark:border-slate-700/50 shadow-inner">
+                            <div class="flex justify-between items-center mb-5">
+                                <label class="block text-sm font-bold text-slate-700 dark:text-slate-300">الإجابات والخيارات</label>
                                 @if($type === 'multiple_choice' || $type === 'short_answer')
-                                <button wire:click="addOption" type="button" class="text-sm text-primary hover:text-primary/80 font-medium">
-                                    <i class="fa-solid fa-plus ml-1"></i> إضافة خيار
+                                <button wire:click="addOption" type="button" class="text-xs text-primary hover:text-primary/80 font-bold bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                                    <i class="fa-solid fa-plus"></i> إضافة خيار
                                 </button>
                                 @endif
                             </div>
 
                             @error('options')
-                                <div class="mb-4 p-3 rounded-xl bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400 text-sm">
-                                    <i class="fa-solid fa-circle-exclamation ml-1"></i> {{ $message }}
+                                <div class="mb-4 p-3 rounded-xl bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400 text-sm font-medium border border-red-100 dark:border-red-500/20 flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-exclamation"></i> {{ $message }}
                                 </div>
                             @enderror
 
-                            <div class="space-y-3">
+                            <div class="space-y-2">
                                 @foreach($options as $index => $option)
-                                    <div class="flex items-center gap-3">
+                                    <div class="flex items-center gap-3 p-2 rounded-xl border transition-all {{ $option['is_correct'] ? 'border-green-500 bg-green-50/50 dark:border-green-500/30 dark:bg-green-500/10' : 'border-transparent hover:border-slate-200 dark:hover:border-slate-700/80' }}">
                                         @if($type === 'multiple_choice' || $type === 'true_false')
                                             <div class="flex-shrink-0">
-                                                <button type="button" wire:click="setCorrectOption({{ $index }})" class="w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors {{ $option['is_correct'] ? 'border-green-500 bg-green-500 text-white' : 'border-gray-300 dark:border-gray-600 text-transparent hover:border-green-400' }}">
-                                                    <i class="fa-solid fa-check text-sm"></i>
+                                                <button type="button" wire:click="setCorrectOption({{ $index }})" class="w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all focus:outline-none {{ $option['is_correct'] ? 'border-green-500 bg-green-500 text-white shadow-md shadow-green-500/20' : 'border-slate-300 dark:border-slate-600 text-transparent hover:border-green-400 dark:hover:border-green-500' }}" title="تحديد كإجابة صحيحة">
+                                                    <i class="fa-solid fa-check text-[10px]"></i>
                                                 </button>
                                             </div>
                                         @endif
                                         
-                                        <div class="flex-1">
-                                            <input type="text" wire:model="options.{{ $index }}.text" placeholder="نص الإجابة..." class="form-input block w-full rounded-xl border-gray-200 dark:border-gray-700 dark:bg-[#0A101A] dark:text-gray-300 focus:ring-primary focus:border-primary {{ $option['is_correct'] ? 'border-green-500 dark:border-green-500 focus:border-green-500 focus:ring-green-500' : '' }}" {{ $type === 'true_false' ? 'readonly' : '' }}>
-                                            @error('options.'.$index.'.text') <span class="text-red-500 text-xs mt-1">{{ $message }}</span> @enderror
+                                        <div class="flex-1 relative">
+                                            <input type="text" wire:model="options.{{ $index }}.text" placeholder="اكتب الخيار هنا..." class="block w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50 px-3 py-2 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary dark:text-slate-200 transition-all {{ $option['is_correct'] ? '!border-green-500/50 focus:!border-green-500 focus:!ring-green-500/20' : '' }}" {{ $type === 'true_false' ? 'readonly' : '' }}>
+                                            @error('options.'.$index.'.text') <span class="text-red-500 text-xs mt-1 font-medium absolute -bottom-5 right-0">{{ $message }}</span> @enderror
                                         </div>
 
                                         @if(($type === 'multiple_choice' || $type === 'short_answer') && count($options) > 2)
-                                            <button type="button" wire:click="removeOption({{ $index }})" class="flex-shrink-0 w-10 h-10 rounded-xl bg-red-50 text-red-500 hover:bg-red-500 hover:text-white dark:bg-red-900/30 dark:text-red-400 dark:hover:bg-red-500 transition-colors flex items-center justify-center">
-                                                <i class="fa-solid fa-trash"></i>
+                                            <button type="button" wire:click="removeOption({{ $index }})" class="flex-shrink-0 w-8 h-8 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors flex items-center justify-center focus:outline-none" title="حذف الخيار">
+                                                <i class="fa-solid fa-trash text-sm"></i>
                                             </button>
                                         @endif
                                     </div>
@@ -164,11 +167,12 @@
                     </div>
                 </div>
                 
-                <div class="bg-gray-50 dark:bg-[#0A101A] px-6 py-4 border-t border-gray-100 dark:border-gray-800 flex justify-end gap-3">
-                    <button wire:click="$set('showModal', false)" class="px-5 py-2.5 rounded-xl font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                <div class="bg-slate-50/80 dark:bg-slate-800/50 px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3 rounded-b-3xl">
+                    <button wire:click="$set('showModal', false)" class="px-5 py-2.5 rounded-xl font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
                         إلغاء
                     </button>
-                    <button wire:click="saveQuestion" class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-xl font-medium transition-colors shadow-sm shadow-primary/30">
+                    <button wire:click="saveQuestion" class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-xl font-bold transition-all shadow-lg shadow-primary/30 flex items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i>
                         حفظ السؤال
                     </button>
                 </div>
