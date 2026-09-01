@@ -152,7 +152,7 @@
                                 <h4 class="text-lg font-bold mb-4 text-slate-800 dark:text-slate-200">مرفقات الدرس</h4>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     @foreach($activeLesson->attachments as $attachment)
-                                        <a href="{{ asset('storage/' . $attachment->file_path) }}" target="_blank" class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary hover:bg-primary/5 transition-colors group">
+                                        <a href="{{ route('student.course.lesson.attachment.download', ['course' => $course->slug, 'lesson' => $activeLesson->id, 'attachment' => $attachment->id]) }}" class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary hover:bg-primary/5 transition-colors group">
                                             <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
                                                 @if(in_array(strtolower($attachment->extension), ['pdf']))
                                                     <i class="fa-solid fa-file-pdf text-lg"></i>

@@ -14,6 +14,7 @@ use App\Http\Controllers\Student\DashboardController as StudentDashboardControll
 use App\Http\Controllers\Teacher\DashboardController as TeacherDashboardController;
 use App\Http\Controllers\DevController;
 use App\Http\Controllers\Student\VideoProgressController;
+use App\Http\Controllers\Student\AttachmentDownloadController;
 
 // Marketing Routes
 Route::get('/', [MarketingController::class, 'home'])->name('home');
@@ -77,6 +78,9 @@ Route::middleware('auth')->group(function () {
         // Video Progress Tracking
         Route::post('/video-progress', [VideoProgressController::class, 'store'])->name('video-progress.store');
         Route::get('/video-progress/{lesson}', [VideoProgressController::class, 'show'])->name('video-progress.show');
+
+        // Secure Attachment Downloads
+        Route::get('/course/{course:slug}/lessons/{lesson}/attachments/{attachment}/download', [AttachmentDownloadController::class, 'download'])->name('course.lesson.attachment.download');
     });
 
     // Teacher Routes
