@@ -48,8 +48,10 @@ class TakeExam extends Component
 
         // Calculate time left based on started_at and quiz duration
         if ($this->quiz->duration) {
-            $elapsedSeconds = now()->diffInSeconds($this->attempt->started_at);
-            $totalDurationSeconds = $this->quiz->duration * 60;
+            // Carbon returns fractional values by default; the countdown uses
+            // whole seconds so it can be rendered as HH:MM:SS.
+            $elapsedSeconds = (int) floor($this->attempt->started_at->diffInSeconds(now()));
+            $totalDurationSeconds = (int) $this->quiz->duration * 60;
             $this->timeLeft = max(0, $totalDurationSeconds - $elapsedSeconds);
             
             if ($this->timeLeft <= 0) {
@@ -130,7 +132,7 @@ class TakeExam extends Component
             'percentage' => $percentage,
             'status' => $status,
             'finished_at' => now(),
-            'duration' => now()->diffInSeconds($this->attempt->started_at),
+            'duration' => (int) floor($this->attempt->started_at->diffInSeconds(now())),
         ]);
 
         $this->isFinished = true;

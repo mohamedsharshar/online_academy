@@ -98,6 +98,14 @@ class ExamSystemTest extends TestCase
         ]);
     }
 
+    public function test_exam_timer_is_an_integer_number_of_seconds(): void
+    {
+        $this->actingAs($this->user);
+
+        Livewire::test(TakeExam::class, ['quiz' => $this->quiz])
+            ->assertSet('timeLeft', fn ($timeLeft) => is_int($timeLeft) && $timeLeft >= 0);
+    }
+
     public function test_auto_submit_on_3_warnings()
     {
         $this->actingAs($this->user);
