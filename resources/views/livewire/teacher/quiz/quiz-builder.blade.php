@@ -120,29 +120,31 @@
 
     <!-- Delete Modal -->
     @if($showDeleteModal)
-    <div class="fixed inset-0 z-[60] overflow-y-auto">
-        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:p-0">
-            <div class="fixed inset-0 transition-opacity" aria-hidden="true">
-                <div class="absolute inset-0 bg-gray-900/75 backdrop-blur-sm"></div>
-            </div>
+    <div class="relative z-[60]" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-gray-900/75 backdrop-blur-sm transition-opacity" aria-hidden="true"></div>
 
-            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+                <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
-            <div class="inline-block align-bottom bg-white dark:bg-[#080C14] rounded-3xl text-right overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full border border-gray-100 dark:border-gray-800">
-                <div class="p-6 text-center">
-                    <div class="w-16 h-16 rounded-full bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-500 flex items-center justify-center mx-auto mb-4 text-2xl">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">تأكيد الحذف</h3>
-                    <p class="text-gray-500 dark:text-gray-400 mb-6">هل أنت متأكد من رغبتك في حذف هذا الاختبار؟ سيؤدي ذلك إلى حذف جميع الأسئلة المرتبطة به. هذا الإجراء لا يمكن التراجع عنه.</p>
-                    
-                    <div class="flex justify-center gap-3">
-                        <button wire:click="cancelDelete" class="px-5 py-2.5 rounded-xl font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-                            إلغاء
-                        </button>
-                        <button wire:click="deleteQuiz" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2.5 rounded-xl font-medium transition-colors">
-                            نعم، احذف الاختبار
-                        </button>
+                <!-- Modal Panel -->
+                <div class="relative inline-block align-bottom bg-white dark:bg-[#080C14] rounded-3xl text-right overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full border border-gray-100 dark:border-gray-800">
+                    <div class="p-6 text-center">
+                        <div class="w-16 h-16 rounded-full bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-500 flex items-center justify-center mx-auto mb-4 text-2xl">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">تأكيد الحذف</h3>
+                        <p class="text-gray-500 dark:text-gray-400 mb-6">هل أنت متأكد من رغبتك في حذف هذا الاختبار؟ سيؤدي ذلك إلى حذف جميع الأسئلة المرتبطة به. هذا الإجراء لا يمكن التراجع عنه.</p>
+                        
+                        <div class="flex justify-center gap-3">
+                            <button wire:click="cancelDelete" class="px-5 py-2.5 rounded-xl font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                                إلغاء
+                            </button>
+                            <button wire:click="deleteQuiz" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2.5 rounded-xl font-medium transition-colors">
+                                نعم، احذف الاختبار
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
