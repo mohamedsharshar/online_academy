@@ -21,24 +21,24 @@ class AttachmentDownloadController extends Controller
         $student = $request->user()->student;
         
         if (!$student || !$student->enrollments()->where('course_id', $course->id)->exists()) {
-            abort(403, 'You are not enrolled in this course.');
+            return response('Error 403: You are not enrolled in this course.', 403);
         }
 
         // 2. Verify lesson belongs to course
         if ($lesson->course_id !== $course->id) {
-            abort(404, 'Lesson not found in this course.');
+            return response('Error 404: Lesson not found in this course.', 404);
         }
 
         // 3. Verify attachment belongs to lesson
         if ($attachment->lesson_id !== $lesson->id) {
-            abort(404, 'Attachment not found in this lesson.');
+            return response("Error 404: Attachment (ID: {$attachment->id}) lesson_id is {$attachment->lesson_id}, but requested lesson is {$lesson->id}.", 404);
         }
 
         // 4. Verify file physically exists on the disk
         $disk = $attachment->disk ?? 'public';
         
         if (!Storage::disk($disk)->exists($attachment->file_path)) {
-            abort(404, 'File not found on the server.');
+            return response("Error 404: File physically not found on disk '{$disk}'. Path: {$attachment->file_path}", 404);
         }
 
         // 5. Serve the file for download securely
