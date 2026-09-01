@@ -71,9 +71,7 @@ class Course extends Model
      */
     public function getThumbnailUrlAttribute(): ?string
     {
-        return $this->thumbnail
-            ? asset('storage/' . $this->thumbnail)
-            : null;
+        return $this->publicMediaUrl($this->thumbnail);
     }
 
     /**
@@ -81,9 +79,7 @@ class Course extends Model
      */
     public function getCoverUrlAttribute(): ?string
     {
-        return $this->cover
-            ? asset('storage/' . $this->cover)
-            : null;
+        return $this->publicMediaUrl($this->cover);
     }
 
     /**
@@ -92,6 +88,21 @@ class Course extends Model
     public function getDisplayImageUrlAttribute(): ?string
     {
         return $this->cover_url ?? $this->thumbnail_url;
+    }
+
+    /**
+     * Return a public-media URL only when its persisted file exists.
+     *
+     * This avoids emitting broken /storage URLs for records whose old upload
+     * no longer exists on the persistent volume.
+     */
+    private function publicMediaUrl(?string $path): ?string
+    {
+        if (!$path || !Storage::disk('public')->exists($path)) {
+            return null;
+        }
+
+        return Storage::disk('public')->url($path);
     }
 
     /**
