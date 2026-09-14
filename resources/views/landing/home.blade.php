@@ -154,23 +154,15 @@
                     </div>
                     <h3 class="text-xl font-bold mb-1">أ. مصطفي ايمن</h3>
                     <p class="text-sm text-primary font-medium mb-4">البرمجه والاحصاء</p>
-                    <div class="flex justify-center gap-4 text-sm font-bold text-slate-500 dark:text-slate-400">
-                        <div class="bg-white dark:bg-darkSurface rounded-lg px-3 py-1.5 border border-slate-100 dark:border-slate-800">8 كورسات</div>
-                        <div class="bg-white dark:bg-darkSurface rounded-lg px-3 py-1.5 border border-slate-100 dark:border-slate-800">176 طالب</div>
-                    </div>
                 </div>
 
                 <!-- Teacher 2 -->
                 <div class="bg-lightBg dark:bg-darkBg rounded-3xl p-8 text-center shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer border border-slate-100 dark:border-slate-800">
                     <div class="relative w-28 h-28 mx-auto mb-6">
-                        <img src="https://i.pravatar.cc/150?img=52" alt="Teacher" class="w-full h-full rounded-full object-cover border-4 border-white dark:border-darkSurface shadow-lg">
+                        <img src="{{ asset('images/ibrahim_mustafa.jpeg') }}" alt="أ. ابراهيم مصطفي" class="w-full h-full rounded-full object-cover border-4 border-white dark:border-darkSurface shadow-lg">
                     </div>
-                    <h3 class="text-xl font-bold mb-1">هير خالد الشرقاوي</h3>
-                    <p class="text-sm text-primary font-medium mb-4">اللغة الألمانية</p>
-                    <div class="flex justify-center gap-4 text-sm font-bold text-slate-500 dark:text-slate-400">
-                        <div class="bg-white dark:bg-darkSurface rounded-lg px-3 py-1.5 border border-slate-100 dark:border-slate-800">8 كورسات</div>
-                        <div class="bg-white dark:bg-darkSurface rounded-lg px-3 py-1.5 border border-slate-100 dark:border-slate-800">+1.5k طالب</div>
-                    </div>
+                    <h3 class="text-xl font-bold mb-1">أ. ابراهيم مصطفي</h3>
+                    <p class="text-sm text-primary font-medium mb-4">احياء وجيولوجيا</p>
                 </div>
 
                 <!-- Teacher 3 -->
@@ -180,10 +172,6 @@
                     </div>
                     <h3 class="text-xl font-bold mb-1">أ. محمد جابر</h3>
                     <p class="text-sm text-primary font-medium mb-4">الإحصاء والرياضيات</p>
-                    <div class="flex justify-center gap-4 text-sm font-bold text-slate-500 dark:text-slate-400">
-                        <div class="bg-white dark:bg-darkSurface rounded-lg px-3 py-1.5 border border-slate-100 dark:border-slate-800">22 كورس</div>
-                        <div class="bg-white dark:bg-darkSurface rounded-lg px-3 py-1.5 border border-slate-100 dark:border-slate-800">+5k طالب</div>
-                    </div>
                 </div>
 
                 <!-- Teacher 4 -->
@@ -193,10 +181,6 @@
                     </div>
                     <h3 class="text-xl font-bold mb-1">د. زياد محمود</h3>
                     <p class="text-sm text-primary font-medium mb-4">العلوم المتكاملة</p>
-                    <div class="flex justify-center gap-4 text-sm font-bold text-slate-500 dark:text-slate-400">
-                        <div class="bg-white dark:bg-darkSurface rounded-lg px-3 py-1.5 border border-slate-100 dark:border-slate-800">10 كورسات</div>
-                        <div class="bg-white dark:bg-darkSurface rounded-lg px-3 py-1.5 border border-slate-100 dark:border-slate-800">+3k طالب</div>
-                    </div>
                 </div>
             </div>
         </div>
