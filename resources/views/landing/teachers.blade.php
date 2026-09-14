@@ -5,7 +5,7 @@
 
     <!-- Header Section -->
     <div class="pt-32 pb-12 bg-slate-50 dark:bg-[#0A101A]">
-        <div class="max-w-7xl mx-auto px-4 text-center" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto px-4 text-center">
             <h1 class="text-4xl md:text-5xl font-extrabold text-sahaba-dark dark:text-white mb-6">نخبة المدرسين</h1>
             <p class="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">تعلم مع أفضل الكفاءات التعليمية المتخصصة لضمان تفوقك</p>
         </div>
