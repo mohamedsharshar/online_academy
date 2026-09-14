@@ -75,8 +75,8 @@
                             <label wire:key="grade-{{ $grade->id }}" class="flex items-center gap-3 cursor-pointer group">
                                 <div class="relative flex items-center">
                                     <input type="checkbox" wire:model.live="selectedGrades" value="{{ $grade->id }}" class="peer sr-only" />
-                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary dark:peer-checked:bg-primary dark:peer-checked:border-primary transition-all flex items-center justify-center">
-                                        <svg class="w-3 h-3 text-white stroke-white opacity-0 peer-checked:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary dark:peer-checked:bg-primary dark:peer-checked:border-primary peer-checked:[&>svg]:opacity-100 transition-all flex items-center justify-center">
+                                        <svg class="w-3 h-3 text-white stroke-white opacity-0 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                                     </div>
                                 </div>
                                 <span class="text-sm font-bold text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">{{ $grade->name }}</span>
@@ -106,8 +106,8 @@
                             <label wire:key="category-{{ $category->id }}" class="flex items-center gap-3 cursor-pointer group">
                                 <div class="relative flex items-center">
                                     <input type="checkbox" wire:model.live="selectedCategories" value="{{ $category->id }}" class="peer sr-only" />
-                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary dark:peer-checked:bg-primary dark:peer-checked:border-primary transition-all flex items-center justify-center">
-                                        <svg class="w-3 h-3 text-white stroke-white opacity-0 peer-checked:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary dark:peer-checked:bg-primary dark:peer-checked:border-primary peer-checked:[&>svg]:opacity-100 transition-all flex items-center justify-center">
+                                        <svg class="w-3 h-3 text-white stroke-white opacity-0 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                                     </div>
                                 </div>
                                 <span class="text-sm font-bold text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">{{ $category->name }}</span>
@@ -137,8 +137,8 @@
                             <label wire:key="subject-{{ $subject->id }}" class="flex items-center gap-3 cursor-pointer group">
                                 <div class="relative flex items-center">
                                     <input type="checkbox" wire:model.live="selectedSubjects" value="{{ $subject->id }}" class="peer sr-only" />
-                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary dark:peer-checked:bg-primary dark:peer-checked:border-primary transition-all flex items-center justify-center">
-                                        <svg class="w-3 h-3 text-white stroke-white opacity-0 peer-checked:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                    <div class="w-5 h-5 border-2 border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-darkBg peer-checked:bg-primary peer-checked:border-primary dark:peer-checked:bg-primary dark:peer-checked:border-primary peer-checked:[&>svg]:opacity-100 transition-all flex items-center justify-center">
+                                        <svg class="w-3 h-3 text-white stroke-white opacity-0 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                                     </div>
                                 </div>
                                 <span class="text-sm font-bold text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">{{ $subject->name }}</span>
