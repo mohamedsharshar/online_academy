@@ -213,13 +213,11 @@ class CourseForm extends Component
         }
     }
 
-    public function save(CourseService $courseService)
+    public function rules(): array
     {
-        $this->isSubmitting = true;
-
-        $this->validate([
+        return [
             'title' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255|unique:courses,slug,'.($this->isEdit ? $this->editingCourse->id : 'NULL'),
+            'slug' => 'nullable|string|max:255|unique:courses,slug,'.($this->isEdit && $this->editingCourse ? $this->editingCourse->id : 'NULL'),
             'short_description' => 'nullable|string|max:500',
             'full_description' => 'nullable|string',
             'requirements' => 'nullable|string',
@@ -238,7 +236,14 @@ class CourseForm extends Component
             'seo_title' => 'nullable|string|max:255',
             'seo_description' => 'nullable|string|max:500',
             'meta_keywords' => 'nullable|string|max:255',
-        ]);
+        ];
+    }
+
+    public function save(CourseService $courseService)
+    {
+        $this->isSubmitting = true;
+
+        $this->validate();
 
         $data = [
             'teacher_id' => auth()->id(),
