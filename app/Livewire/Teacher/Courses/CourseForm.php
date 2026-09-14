@@ -11,6 +11,7 @@ use App\Services\CourseService;
 use Illuminate\Support\Str;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Livewire\Attributes\Computed;
 
 class CourseForm extends Component
 {
@@ -144,7 +145,8 @@ class CourseForm extends Component
     /**
      * Get the calculated discount amount in EGP based on price and discount percentage.
      */
-    public function getCalculatedDiscountAmountProperty(): float
+    #[Computed]
+    public function calculatedDiscountAmount(): float
     {
         $price = (float) ($this->price ?: 0);
         $discount = (float) ($this->discount ?: 0);
@@ -159,7 +161,8 @@ class CourseForm extends Component
     /**
      * Get the final course selling price after applying discount percentage.
      */
-    public function getCalculatedFinalPriceProperty(): float
+    #[Computed]
+    public function calculatedFinalPrice(): float
     {
         $price = (float) ($this->price ?: 0);
         $discount = (float) ($this->discount ?: 0);
