@@ -1,17 +1,47 @@
 <x-marketing-layout>
     <x-slot:seo>
-        <x-seo title="{{ ucfirst($page) }} | EduPlatform" />
+        <x-seo title="{{ $page == 'terms' ? 'شروط الاستخدام' : 'سياسة الخصوصية' }} | منصة مسارات" />
     </x-slot:seo>
 
-    <div class="pt-32 pb-20 max-w-4xl mx-auto px-4">
-        <div class="prose max-w-none" data-aos="fade-up">
-            <h1>{{ $page == 'terms' ? 'Terms of Service' : 'Privacy Policy' }}</h1>
-            <p>Last updated: {{ date('F j, Y') }}</p>
-            <p>This is a placeholder for the {{ $page }} document. Real content will be provided by the legal team.</p>
-            <h2>1. Introduction</h2>
-            <p>Welcome to EduPlatform. By accessing our website, you agree to these terms.</p>
-            <h2>2. User Content</h2>
-            <p>You retain all rights to the content you post, but grant us a license to use it.</p>
+    <div class="pt-32 pb-20 bg-slate-50 dark:bg-[#0A101A] min-h-[60vh]">
+        <div class="max-w-4xl mx-auto px-4">
+            
+            <div class="bg-white dark:bg-darkSurface p-8 md:p-12 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-sahaba-dark dark:text-white mb-4">
+                    {{ $page == 'terms' ? 'شروط الاستخدام' : 'سياسة الخصوصية' }}
+                </h1>
+                <p class="text-sm text-slate-500 mb-10 border-b border-slate-100 dark:border-slate-800 pb-4">
+                    آخر تحديث: {{ date('Y-m-d') }}
+                </p>
+
+                <div class="prose prose-slate dark:prose-invert max-w-none prose-h2:text-primary prose-h2:text-2xl prose-h2:mb-4 prose-p:leading-relaxed prose-p:text-slate-600 dark:prose-p:text-slate-400">
+                    
+                    @if($page == 'terms')
+                        <h2>1. مقدمة</h2>
+                        <p>مرحباً بك في منصة مسارات. باستخدامك لهذه المنصة، فإنك توافق على الالتزام بالشروط والأحكام الموضحة أدناه. يرجى قراءتها بعناية قبل البدء في استخدام خدماتنا.</p>
+                        
+                        <h2>2. حساب المستخدم</h2>
+                        <p>أنت مسؤول عن الحفاظ على سرية بيانات حسابك وكلمة المرور الخاصة بك. يمنع منعاً باتاً مشاركة حسابك مع أشخاص آخرين، وأي نشاط يحدث تحت حسابك هو مسؤوليتك بالكامل.</p>
+                        
+                        <h2>3. حقوق الملكية الفكرية</h2>
+                        <p>جميع المحتويات المتوفرة على المنصة، بما في ذلك الفيديوهات، الملفات، والاختبارات، هي ملك لمنصة مسارات والمعلمين، ومحمية بموجب قوانين حقوق الملكية الفكرية. لا يُسمح بتسجيل أو تحميل أو مشاركة أي محتوى خارج المنصة بدون إذن مسبق.</p>
+                        
+                        <h2>4. سياسة استرداد الأموال</h2>
+                        <p>نظراً لطبيعة المنتجات الرقمية، لا نقوم بإرجاع الأموال بعد تفعيل الكورس أو مشاهدة المحتوى إلا في حالات استثنائية يقررها فريق الدعم الفني بعد دراسة الحالة.</p>
+                    @else
+                        <h2>1. جمع المعلومات</h2>
+                        <p>نقوم بجمع المعلومات التي تقدمها لنا مباشرة عند التسجيل في المنصة، مثل اسمك، رقم هاتفك، والبريد الإلكتروني، بالإضافة إلى بيانات عن استخدامك للمنصة للمساعدة في تحسين تجربتك التعليمية.</p>
+
+                        <h2>2. استخدام المعلومات</h2>
+                        <p>تُستخدم معلوماتك فقط لتوفير الخدمات المطلوبة، مثل إتاحة الدروس لك، إرسال الإشعارات الهامة، وحل أي مشاكل تقنية قد تواجهها. لا نقوم ببيع أو تأجير بياناتك الشخصية لأي طرف ثالث.</p>
+
+                        <h2>3. حماية البيانات</h2>
+                        <p>نتخذ إجراءات أمنية صارمة لحماية بياناتك الشخصية من الوصول غير المصرح به أو الاستخدام أو الكشف. يتم تشفير كلمات المرور والبيانات الحساسة لضمان أقصى درجات الأمان.</p>
+                    @endif
+
+                </div>
+            </div>
+
         </div>
     </div>
 </x-marketing-layout>

@@ -16,12 +16,6 @@ class MarketingController extends Controller
         return view('landing.about');
     }
 
-    public function teachers()
-    {
-        $teachers = \App\Models\Teacher::with('user')->where('status', 1)->get();
-        return view('landing.teachers', compact('teachers'));
-    }
-
     public function teacherProfile(\App\Models\User $user)
     {
         $teacher = \App\Models\Teacher::with('user')->where('user_id', $user->id)->where('status', 1)->firstOrFail();

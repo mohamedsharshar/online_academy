@@ -19,7 +19,7 @@ use App\Http\Controllers\Student\AttachmentDownloadController;
 // Marketing Routes
 Route::get('/', [MarketingController::class, 'home'])->name('home');
 Route::get('/about', [MarketingController::class, 'about'])->name('about');
-Route::get('/teachers', [MarketingController::class, 'teachers'])->name('teachers');
+Route::get('/teachers', \App\Livewire\Landing\TeacherDirectory::class)->name('teachers');
 Route::get('/teachers/{user}', [MarketingController::class, 'teacherProfile'])->name('teacher.profile');
 Route::get('/courses', \App\Livewire\Landing\CourseCatalog::class)->name('courses');
 Route::get('/courses/{course:slug}', [MarketingController::class, 'courseShow'])->name('course.show');
