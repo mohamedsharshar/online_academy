@@ -20,7 +20,7 @@
                     <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'text-primary' : 'text-slate-500 dark:text-slate-300' }} hover:text-primaryHover transition-colors">الرئيسية</a>
                     <a href="{{ route('courses') }}" class="{{ request()->routeIs('courses', 'course.show') ? 'text-primary' : 'text-slate-500 dark:text-slate-300' }} hover:text-primary transition-colors">الكورسات</a>
                     <a href="{{ route('teachers') }}" class="{{ request()->routeIs('teachers') ? 'text-primary' : 'text-slate-500 dark:text-slate-300' }} hover:text-primary transition-colors">المدرسين</a>
-                    <a href="#" class="text-slate-500 dark:text-slate-300 hover:text-primary transition-colors">المراجعات النهائية</a>
+                    <a href="{{ route('courses', ['q' => 'مراجعة']) }}" class="{{ request()->fullUrlIs(route('courses', ['q' => 'مراجعة'])) ? 'text-primary' : 'text-slate-500 dark:text-slate-300' }} hover:text-primary transition-colors">المراجعات النهائية</a>
                 </div>
             </div>
 
@@ -173,7 +173,7 @@
                         <a href="{{ route('home') }}" class="font-bold py-2.5 px-3 rounded-xl transition-colors {{ request()->routeIs('home') ? 'text-primary bg-primary/5' : 'text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5' }}">الرئيسية</a>
                         <a href="{{ route('courses') }}" class="font-bold py-2.5 px-3 rounded-xl transition-colors {{ request()->routeIs('courses', 'course.show') ? 'text-primary bg-primary/5' : 'text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5' }}">الكورسات</a>
                         <a href="{{ route('teachers') }}" class="font-bold py-2.5 px-3 rounded-xl transition-colors {{ request()->routeIs('teachers') ? 'text-primary bg-primary/5' : 'text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5' }}">المدرسين</a>
-                        <a href="#" class="font-bold py-2.5 px-3 rounded-xl transition-colors text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5">المراجعات النهائية</a>
+                        <a href="{{ route('courses', ['q' => 'مراجعة']) }}" class="font-bold py-2.5 px-3 rounded-xl transition-colors {{ request()->fullUrlIs(route('courses', ['q' => 'مراجعة'])) ? 'text-primary bg-primary/5' : 'text-slate-600 dark:text-slate-300 hover:text-primary hover:bg-primary/5' }}">المراجعات النهائية</a>
                         
                         <hr class="my-3 border-slate-100 dark:border-slate-800">
                         
