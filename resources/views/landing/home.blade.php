@@ -205,7 +205,7 @@
                         "منصة مسارات غيرت طريقتي في المذاكرة. الكورسات منظمة جداً والامتحانات بتدربك على شكل أسئلة النظام الجديد بصورة ممتازة."
                     </p>
                     <div class="flex items-center gap-4 border-t border-slate-100 dark:border-slate-800 pt-4">
-                        <img src="https://i.pravatar.cc/150?img=32" alt="Student" class="w-12 h-12 rounded-full">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Student" class="w-12 h-12 rounded-full">
                         <div>
                             <h4 class="font-bold text-sm">محمود حسن</h4>
                             <p class="text-xs text-slate-500">الصف الثالث الثانوي - علمي علوم</p>
@@ -223,7 +223,7 @@
                         "ميزة تصميم الباقة وفرت عليا كتير، قدرت اختار المواد اللي انا ضعيفة فيها بس وبسعر ممتاز. شكراً لمجهود المدرسين."
                     </p>
                     <div class="flex items-center gap-4 border-t border-slate-100 dark:border-slate-800 pt-4">
-                        <img src="https://i.pravatar.cc/150?img=44" alt="Student" class="w-12 h-12 rounded-full">
+                        <img src="https://i.pravatar.cc/150?img=5" alt="Student" class="w-12 h-12 rounded-full">
                         <div>
                             <h4 class="font-bold text-sm">سارة أحمد</h4>
                             <p class="text-xs text-slate-500">الصف الأول الثانوي</p>
@@ -241,7 +241,7 @@
                         "أفضل حاجة في المنصة هي المتابعة المستمرة والدعم الفني السريع لو واجهتني أي مشكلة في تشغيل الفيديوهات."
                     </p>
                     <div class="flex items-center gap-4 border-t border-slate-100 dark:border-slate-800 pt-4">
-                        <img src="https://i.pravatar.cc/150?img=15" alt="Student" class="w-12 h-12 rounded-full">
+                        <img src="https://i.pravatar.cc/150?img=68" alt="Student" class="w-12 h-12 rounded-full">
                         <div>
                             <h4 class="font-bold text-sm">كريم طارق</h4>
                             <p class="text-xs text-slate-500">الصف الثاني الثانوي - أدبي</p>
