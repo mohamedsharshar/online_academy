@@ -215,8 +215,8 @@
                         <div class="bg-white dark:bg-darkSurface rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group flex flex-col relative">
                             @if($course->is_featured)
                             <div class="absolute top-4 left-4 z-10 bg-yellow-400 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">الأكثر مبيعاً</div>
-                            @elseif($course->discount > 0 && !$course->is_free)
-                            <div class="absolute top-4 left-4 z-10 bg-rose-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">خصم متاح</div>
+                            @elseif($course->has_discount)
+                            <div class="absolute top-4 left-4 z-10 bg-rose-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm">خصم {{ rtrim(rtrim(number_format($course->discount, 2), '0'), '.') }}%</div>
                             @endif
 
                             <div class="relative aspect-video bg-slate-200 dark:bg-slate-800 overflow-hidden shrink-0">
@@ -261,9 +261,9 @@
                                             <span class="text-xl font-black text-emerald-500">مجانـاً</span>
                                         @else
                                             <div class="flex flex-col">
-                                                <span class="text-xl font-black text-textColor dark:text-white">{{ number_format($course->price, 0) }} <span class="text-xs font-bold text-slate-400">ج.م</span></span>
-                                                @if($course->discount > 0)
-                                                <span class="text-xs font-medium text-slate-400 line-through">{{ number_format($course->price + $course->discount, 0) }} ج.م</span>
+                                                <span class="text-xl font-black text-textColor dark:text-white">{{ number_format($course->final_price, 0) }} <span class="text-xs font-bold text-slate-400">ج.م</span></span>
+                                                @if($course->has_discount)
+                                                <span class="text-xs font-medium text-slate-400 line-through">{{ number_format($course->price, 0) }} ج.م</span>
                                                 @endif
                                             </div>
                                         @endif

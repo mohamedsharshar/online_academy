@@ -111,9 +111,9 @@ class CourseForm extends Component
         $this->language = $course->language ?? 'ar';
         $this->duration_hours = $course->duration_hours;
 
-        $this->price = $course->price;
-        $this->discount = $course->discount;
-        $this->is_free = $course->is_free;
+        $this->price = (float) ($course->price ?? 0);
+        $this->discount = $course->discount !== null ? (float) $course->discount : 0;
+        $this->is_free = (bool) $course->is_free;
 
         $this->status = $course->getRawOriginal('status') ?? CourseStatus::DRAFT->value;
 
@@ -129,10 +129,75 @@ class CourseForm extends Component
         $this->existing_cover = $course->cover;
     }
 
+    protected function messages(): array
+    {
+        return [
+            'price.required_if' => 'حقل السعر مطلوب عندما لا يكون الكورس مجانياً.',
+            'price.numeric' => 'يرجى إدخال سعر صالح بالأرقام.',
+            'price.min' => 'يجب ألا يقل السعر عن 0 ج.م.',
+            'discount.numeric' => 'يرجى إدخال نسبة مئوية صحيحة للخصم.',
+            'discount.min' => 'نسبة الخصم لا يمكن أن تقل عن 0%.',
+            'discount.max' => 'نسبة الخصم لا يمكن أن تتجاوز 100%. (أدخل نسبة مئوية % مثل 40 وليس مبالغ نقدية).',
+        ];
+    }
+
+    /**
+     * Get the calculated discount amount in EGP based on price and discount percentage.
+     */
+    public function getCalculatedDiscountAmountProperty(): float
+    {
+        $price = (float) ($this->price ?: 0);
+        $discount = (float) ($this->discount ?: 0);
+
+        if ($price > 0 && $discount > 0 && $discount <= 100) {
+            return round($price * ($discount / 100), 2);
+        }
+
+        return 0.0;
+    }
+
+    /**
+     * Get the final course selling price after applying discount percentage.
+     */
+    public function getCalculatedFinalPriceProperty(): float
+    {
+        $price = (float) ($this->price ?: 0);
+        $discount = (float) ($this->discount ?: 0);
+
+        if ($price > 0 && $discount > 0 && $discount <= 100) {
+            return round($price - ($price * ($discount / 100)), 2);
+        }
+
+        return round($price, 2);
+    }
+
+    /**
+     * Quick discount percentage preset selector.
+     */
+    public function setDiscountPreset(int $percent): void
+    {
+        $this->discount = $percent;
+        $this->validateOnly('discount');
+    }
+
     public function updatedTitle($value): void
     {
         if (! $this->isEdit) {
             $this->slug = Str::slug($value);
+        }
+    }
+
+    public function updatedPrice(): void
+    {
+        if (! $this->is_free && $this->price !== '') {
+            $this->validateOnly('price');
+        }
+    }
+
+    public function updatedDiscount(): void
+    {
+        if (! $this->is_free && $this->discount !== '') {
+            $this->validateOnly('discount');
         }
     }
 

@@ -3,15 +3,15 @@
 namespace App\Models;
 
 use App\Enums\CourseStatus;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Support\Facades\Storage;
 
 class Course extends Model
 {
-    use HasFactory, SoftDeletes, HasUuids;
+    use HasFactory, HasUuids, SoftDeletes;
 
     public function uniqueIds(): array
     {
@@ -98,11 +98,53 @@ class Course extends Model
      */
     private function publicMediaUrl(?string $path): ?string
     {
-        if (!$path || !Storage::disk('public')->exists($path)) {
+        if (! $path || ! Storage::disk('public')->exists($path)) {
             return null;
         }
 
         return Storage::disk('public')->url($path);
+    }
+
+    /**
+     * Determine if the course currently has a valid discount.
+     */
+    public function getHasDiscountAttribute(): bool
+    {
+        return ! $this->is_free && (float) ($this->discount ?? 0) > 0 && (float) ($this->discount ?? 0) <= 100;
+    }
+
+    /**
+     * Get the final selling price after applying discount percentage.
+     */
+    public function getFinalPriceAttribute(): float
+    {
+        if ($this->is_free) {
+            return 0.0;
+        }
+
+        $price = (float) $this->price;
+        $discount = (float) ($this->discount ?? 0);
+
+        if ($discount > 0 && $discount <= 100) {
+            return round($price - ($price * ($discount / 100)), 2);
+        }
+
+        return round($price, 2);
+    }
+
+    /**
+     * Get the monetary amount saved by the discount.
+     */
+    public function getDiscountAmountAttribute(): float
+    {
+        if (! $this->has_discount) {
+            return 0.0;
+        }
+
+        $price = (float) $this->price;
+        $discount = (float) $this->discount;
+
+        return round($price * ($discount / 100), 2);
     }
 
     /**
@@ -114,7 +156,7 @@ class Course extends Model
             return 'مجاناً';
         }
 
-        return number_format((float) $this->price, 0) . ' ج.م';
+        return number_format($this->final_price, 0).' ج.م';
     }
 
     // ─────────────────────────────────────

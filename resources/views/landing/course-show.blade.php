@@ -177,15 +177,16 @@
                             </div>
                         @else
                             <div class="flex items-end gap-3 mb-6">
-                                <span class="text-4xl font-black text-textColor dark:text-white">{{ number_format($course->price, 0) }} <span class="text-xl font-bold text-slate-400">ج.م</span></span>
-                                @if($course->discount > 0)
-                                <span class="text-lg font-bold text-slate-400 line-through mb-1">{{ number_format($course->price + $course->discount, 0) }} ج.م</span>
+                                <span class="text-4xl font-black text-textColor dark:text-white">{{ number_format($course->final_price, 0) }} <span class="text-xl font-bold text-slate-400">ج.م</span></span>
+                                @if($course->has_discount)
+                                <span class="text-lg font-bold text-slate-400 line-through mb-1">{{ number_format($course->price, 0) }} ج.م</span>
+                                <span class="bg-rose-500/10 text-rose-500 text-xs font-bold px-2.5 py-1 rounded-full mb-1">وفر {{ rtrim(rtrim(number_format($course->discount, 2), '0'), '.') }}%</span>
                                 @endif
                             </div>
-                            @if($course->discount > 0)
+                            @if($course->has_discount)
                             <div class="flex items-center gap-2 text-rose-500 text-sm font-bold mb-6">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                خصم متوفر على هذا الكورس!
+                                خصم {{ rtrim(rtrim(number_format($course->discount, 2), '0'), '.') }}% متاح لفترة محدودة! (وفرت {{ number_format($course->discount_amount, 0) }} ج.م)
                             </div>
                             @endif
                         @endif

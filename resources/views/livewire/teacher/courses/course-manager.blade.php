@@ -209,8 +209,15 @@
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <i class="fa-solid fa-money-bill"></i>
-                                <span class="font-semibold text-gray-900 dark:text-white">
-                                    {{ $course->is_free ? 'مجاني' : (number_format((float)$course->price, 0) . ' ج.م') }}
+                                <span class="font-semibold text-gray-900 dark:text-white flex items-center gap-1">
+                                    @if($course->is_free)
+                                        مجاني
+                                    @elseif($course->has_discount)
+                                        <span>{{ number_format((float)$course->final_price, 0) }} ج.م</span>
+                                        <span class="text-[10px] bg-rose-500/10 text-rose-500 font-bold px-1.5 py-0.5 rounded">خصم {{ rtrim(rtrim(number_format($course->discount, 2), '0'), '.') }}%</span>
+                                    @else
+                                        {{ number_format((float)$course->price, 0) }} ج.م
+                                    @endif
                                 </span>
                             </div>
                         </div>

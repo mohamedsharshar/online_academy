@@ -239,7 +239,10 @@
 
                     <!-- Pricing Card -->
                     <div class="bg-white dark:bg-[#080C14] rounded-3xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
-                        <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4 border-b border-gray-100 dark:border-gray-800 pb-3">التسعير</h2>
+                        <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4 border-b border-gray-100 dark:border-gray-800 pb-3 flex items-center justify-between">
+                            <span>التسعير والخصومات</span>
+                            <i class="fa-solid fa-tags text-primary/60 text-sm"></i>
+                        </h2>
 
                         <div class="space-y-4">
                             <label class="flex items-center gap-3 cursor-pointer p-3 border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-[#0A101A] hover:border-primary transition-colors">
@@ -248,18 +251,120 @@
                             </label>
 
                             @if(!$is_free)
-                                <div class="grid grid-cols-2 gap-4 mt-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                                    {{-- Original Price Input --}}
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">السعر (ج.م) *</label>
-                                        <input wire:model="price" type="number" step="0.01" min="0" class="w-full bg-gray-50 dark:bg-[#0A101A] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-primary dark:text-white">
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                            السعر الأساسي (ج.م) <span class="text-rose-500">*</span>
+                                        </label>
+                                        <div class="relative rounded-xl shadow-sm">
+                                            <input wire:model.live.debounce.300ms="price"
+                                                   type="number"
+                                                   step="0.01"
+                                                   min="0"
+                                                   class="w-full bg-gray-50 dark:bg-[#0A101A] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 pl-12 focus:ring-2 focus:ring-primary dark:text-white text-base font-semibold transition-all placeholder:text-gray-400"
+                                                   placeholder="مثال: 2500">
+                                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-xs font-bold text-gray-400">
+                                                ج.م
+                                            </div>
+                                        </div>
                                         @error('price') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
                                     </div>
+
+                                    {{-- Discount Percentage Input --}}
                                     <div>
-                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">الخصم (ج.م)</label>
-                                        <input wire:model="discount" type="number" step="0.01" min="0" class="w-full bg-gray-50 dark:bg-[#0A101A] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-primary dark:text-white">
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 flex items-center justify-between">
+                                            <span>نسبة الخصم (%)</span>
+                                            <span class="text-[11px] text-primary font-normal">بالنسبة المئوية %</span>
+                                        </label>
+                                        <div class="relative rounded-xl shadow-sm">
+                                            <input wire:model.live.debounce.300ms="discount"
+                                                   type="number"
+                                                   step="1"
+                                                   min="0"
+                                                   max="100"
+                                                   class="w-full bg-gray-50 dark:bg-[#0A101A] border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 pl-10 focus:ring-2 focus:ring-primary dark:text-white text-base font-semibold transition-all placeholder:text-gray-400"
+                                                   placeholder="مثال: 40">
+                                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-sm font-bold text-primary">
+                                                %
+                                            </div>
+                                        </div>
                                         @error('discount') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
+
+                                {{-- Quick Discount Presets --}}
+                                <div>
+                                    <span class="text-xs text-gray-500 dark:text-gray-400 block mb-1.5">خصومات سريعة جاهزة:</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        @foreach([10, 20, 25, 30, 40, 50, 70] as $preset)
+                                            <button type="button"
+                                                    wire:click="setDiscountPreset({{ $preset }})"
+                                                    class="px-2.5 py-1 text-xs font-bold rounded-lg border transition-all {{ (float)$discount === (float)$preset ? 'bg-primary text-white border-primary shadow-sm shadow-primary/20' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-transparent hover:border-primary/40' }}">
+                                                {{ $preset }}%
+                                            </button>
+                                        @endforeach
+                                        @if((float)$discount > 0)
+                                            <button type="button"
+                                                    wire:click="setDiscountPreset(0)"
+                                                    class="px-2.5 py-1 text-xs font-bold rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 transition-all">
+                                                إلغاء الخصم
+                                            </button>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                {{-- Real-time Price Breakdown Card --}}
+                                @if((float)$price > 0)
+                                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#0A101A] border border-slate-200 dark:border-slate-800/80 transition-all">
+                                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200/70 dark:border-slate-800">
+                                            <span class="text-xs font-bold text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
+                                                <i class="fa-solid fa-calculator text-primary text-[11px]"></i>
+                                                تفاصيل السعر المحسوب:
+                                            </span>
+                                            @if((float)$discount > 0 && (float)$discount <= 100)
+                                                <span class="inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                                    <i class="fa-solid fa-bolt text-[10px]"></i>
+                                                    خصم {{ (float)$discount }}% فعال
+                                                </span>
+                                            @else
+                                                <span class="text-xs text-gray-400 font-medium">بدون خصم</span>
+                                            @endif
+                                        </div>
+
+                                        <div class="space-y-2 text-sm">
+                                            @if((float)$discount > 0 && (float)$discount <= 100)
+                                                <div class="flex justify-between items-center text-xs text-gray-600 dark:text-gray-400">
+                                                    <span>السعر قبل الخصم:</span>
+                                                    <span class="line-through font-bold text-gray-400">{{ number_format((float)$price, 2) }} ج.م</span>
+                                                </div>
+
+                                                <div class="flex justify-between items-center text-xs text-rose-500 font-semibold">
+                                                    <span>قيمة الخصم المقتطعة ({{ (float)$discount }}%):</span>
+                                                    <span class="font-bold">- {{ number_format($this->calculatedDiscountAmount, 2) }} ج.م</span>
+                                                </div>
+
+                                                <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
+                                                    <span class="font-bold text-gray-900 dark:text-white">السعر النهائي للبيع:</span>
+                                                    <span class="text-xl font-black text-primary">{{ number_format($this->calculatedFinalPrice, 2) }} ج.م</span>
+                                                </div>
+
+                                                <div class="mt-1 p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 text-xs font-medium flex items-center gap-2">
+                                                    <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                                    <span>سيدفع الطالب <strong>{{ number_format($this->calculatedFinalPrice, 2) }} ج.م</strong> بدلاً من <strong>{{ number_format((float)$price, 2) }} ج.م</strong> (وفرت {{ number_format($this->calculatedDiscountAmount, 2) }} ج.م).</span>
+                                                </div>
+                                            @else
+                                                <div class="flex justify-between items-center">
+                                                    <span class="text-xs text-gray-600 dark:text-gray-400 font-medium">السعر النهائي للبيع:</span>
+                                                    <span class="text-lg font-black text-primary">{{ number_format((float)$price, 2) }} ج.م</span>
+                                                </div>
+                                                <p class="text-[11px] text-gray-400 leading-relaxed">
+                                                    💡 أدخل نسبة مئوية في خانة الخصم (مثلاً <strong>40</strong> تعني خصم 40%) ليتم احتساب قيمة الخصم والسعر النهائي فورياً.
+                                                </p>
+                                            @endif
+                                        </div>
+                                    </div>
+                                @endif
                             @endif
                         </div>
                     </div>
