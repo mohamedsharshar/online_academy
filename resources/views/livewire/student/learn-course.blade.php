@@ -53,12 +53,12 @@
             
             @if($activeLesson)
                 <div class="w-full bg-slate-100 dark:bg-black flex items-center justify-center relative shadow-sm dark:shadow-2xl">
-                    <div class="w-full max-w-5xl mx-auto aspect-video relative bg-black shadow-2xl"
+                    <div wire:key="video-{{ $activeLesson->id }}"
+                         class="w-full max-w-5xl mx-auto aspect-video relative bg-black shadow-2xl"
                          id="video-container"
                          data-lesson-id="{{ $activeLesson->id }}"
                          data-last-position="{{ $lastPosition }}"
-                         data-lesson-completed="{{ $lessonCompleted ? '1' : '0' }}"
-                         wire:ignore>
+                         data-lesson-completed="{{ $lessonCompleted ? '1' : '0' }}">
                         @if($activeLesson->lesson_type === 'video' && $activeLesson->video)
                             @php
                                 $youtubeId = '';
