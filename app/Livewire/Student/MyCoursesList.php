@@ -23,7 +23,15 @@ class MyCoursesList extends Component
     {
         $student = auth()->user()->student;
 
-        $query = $student->enrollments()->with(['course.subject']);
+        if (!$student) {
+            return view('livewire.student.my-courses-list', [
+                'enrollments' => collect()
+            ]);
+        }
+
+        $query = $student->enrollments()
+            ->whereHas('course')
+            ->with(['course.subject']);
 
         if ($this->filter === 'active') {
             $query->where('status', 'active');
