@@ -38,8 +38,8 @@ class LearnCourse extends Component
         $this->enrollment = $student->enrollments()->where('course_id', $this->course->id)->firstOrFail();
 
         $sections = $this->course->sections()->with(['lessons' => function($query) {
-            $query->orderBy('sort_order');
-        }, 'lessons.video'])->orderBy('sort_order')->get();
+            $query->orderBy('sort_order')->orderBy('id');
+        }, 'lessons.video'])->orderBy('sort_order')->orderBy('id')->get();
 
         if ($lesson && $lesson->course_id === $this->course->id) {
             $this->activeLesson = $lesson;
@@ -195,8 +195,8 @@ class LearnCourse extends Component
     public function goToNextLesson(int $currentLessonId)
     {
         $sections = $this->course->sections()->with(['lessons' => function($query) {
-            $query->orderBy('sort_order');
-        }])->orderBy('sort_order')->get();
+            $query->orderBy('sort_order')->orderBy('id');
+        }])->orderBy('sort_order')->orderBy('id')->get();
 
         $allLessons = collect();
         foreach ($sections as $section) {
@@ -292,13 +292,14 @@ class LearnCourse extends Component
         $student = auth()->user()->student;
 
         $sections = $this->course->sections()->with(['lessons' => function($query) {
-            $query->orderBy('sort_order');
-        }, 'lessons.video', 'lessons.attachments'])->orderBy('sort_order')->get();
+            $query->orderBy('sort_order')->orderBy('id');
+        }, 'lessons.video', 'lessons.attachments'])->orderBy('sort_order')->orderBy('id')->get();
         
         // Fetch completed lesson IDs to show checkmarks
+        $sectionIds = $sections->pluck('id');
         $completedLessonIds = LessonProgress::where('student_id', $student->id)
-            ->whereIn('lesson_id', function($query) {
-                $query->select('id')->from('lessons')->where('course_id', $this->course->id);
+            ->whereIn('lesson_id', function($query) use ($sectionIds) {
+                $query->select('id')->from('lessons')->whereIn('section_id', $sectionIds);
             })
             ->where('completed', true)
             ->pluck('lesson_id')

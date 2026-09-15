@@ -6,8 +6,8 @@
         <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">إدارة رصيدك وعمليات الدفع بسهولة وأمان.</p>
     </div>
 
-    <!-- Top Cards (Balance & Recharge) -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Top Cards (Balance) -->
+    <div class="max-w-2xl">
         
         <!-- Current Balance Card -->
         <div class="bg-gradient-to-br from-primary to-primaryDark text-white p-8 rounded-3xl shadow-xl relative overflow-hidden flex flex-col justify-between min-h-[220px]">
@@ -37,43 +37,6 @@
                     <span class="text-sm font-bold">{{ $wallet->status === 'active' ? 'نشط' : 'غير نشط' }}</span>
                 </div>
             </div>
-        </div>
-
-        <!-- Recharge Card -->
-        <div class="bg-white dark:bg-darkCard rounded-3xl border border-gray-100 dark:border-slate-800 p-8 shadow-sm flex flex-col justify-between min-h-[220px]">
-            <div>
-                <h4 class="text-xl font-bold dark:text-white mb-2">إضافة رصيد (شحن)</h4>
-                <p class="text-sm text-slate-500 dark:text-slate-400 font-medium mb-6">اختر مبلغ الشحن أو أدخل مبلغاً مخصصاً لشحن محفظتك عبر فوري.</p>
-                
-                <!-- Quick Amount Chips -->
-                <div class="flex flex-wrap gap-3 mb-6">
-                    @foreach($predefinedAmounts as $amt)
-                    <button wire:click="setAmount({{ $amt }})" type="button" class="px-5 py-2 rounded-xl border-2 transition-all font-bold text-sm {{ $amount == $amt ? 'border-primary bg-primary/10 text-primary' : 'border-gray-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-primary/50 hover:bg-gray-50 dark:hover:bg-slate-800/50' }}">
-                        {{ $amt }} جنيه
-                    </button>
-                    @endforeach
-                </div>
-            </div>
-
-            <!-- Custom Amount & Action -->
-            <form wire:submit.prevent="prepareFawryPayment" class="flex flex-col sm:flex-row gap-4">
-                <div class="relative flex-1">
-                    <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-slate-400">
-                        <i class="fa-solid fa-coins"></i>
-                    </div>
-                    <input type="number" wire:model.live="amount" min="10" placeholder="أدخل المبلغ (مثال: 150)" class="w-full bg-gray-50 dark:bg-slate-800 border @error('amount') border-red-500 @else border-gray-200 dark:border-slate-700 @enderror text-slate-800 dark:text-white text-sm rounded-xl focus:ring-primary focus:border-primary block p-3.5 pr-10 transition-colors font-bold" required>
-                    @error('amount') <span class="absolute -bottom-5 right-2 text-xs text-red-500 font-bold">{{ $message }}</span> @enderror
-                </div>
-                
-                <button type="submit" class="bg-[#FCAF17] hover:bg-[#e09a12] text-black px-6 py-3.5 rounded-xl font-black transition-all shadow-md flex items-center justify-center gap-2 min-w-[160px]" wire:loading.attr="disabled">
-                    <span wire:loading.remove wire:target="prepareFawryPayment">
-                        شحن بفوري <i class="fa-solid fa-bolt text-sm"></i>
-                    </span>
-                    <span wire:loading wire:target="prepareFawryPayment" class="flex items-center gap-2">
-                        <i class="fa-solid fa-circle-notch fa-spin"></i> جاري...
-                    </span>
-                </button>
-            </form>
         </div>
 
     </div>
