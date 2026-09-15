@@ -7,7 +7,7 @@
     </div>
 
     <!-- Top Cards (Balance) -->
-    <div class="max-w-2xl">
+    <div class="w-full">
         
         <!-- Current Balance Card -->
         <div class="bg-gradient-to-br from-primary to-primaryDark text-white p-8 rounded-3xl shadow-xl relative overflow-hidden flex flex-col justify-between min-h-[220px]">
